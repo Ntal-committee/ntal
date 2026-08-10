@@ -1,0 +1,29 @@
+{
+  "values": [
+    "ntal:climbing_vine_end_stone",
+    "ntal:shale",
+    "ntal:dense_shale",
+    "ntal:shale_nitre_ore",
+    "ntal:dense_shale_nitre_ore",
+    "ntal:shale_coal_ore",
+    "ntal:dense_shale_coal_ore",
+    "ntal:shale_iron_ore",
+    "ntal:dense_shale_iron_ore",
+    "ntal:shale_copper_ore",
+    "ntal:dense_shale_copper_ore",
+    "ntal:shale_gold_ore",
+    "ntal:dense_shale_gold_ore",
+    "ntal:shale_redstone_ore",
+    "ntal:dense_shale_redstone_ore",
+    "ntal:shale_lapis_lazuli_ore",
+    "ntal:dense_shale_lapis_lazuli_ore",
+    "ntal:shale_diamond_ore",
+    "ntal:dense_shale_diamond_ore",
+    "ntal:shale_emerald_ore",
+    "ntal:dense_shale_emerald_ore",
+    "ntal:budding_stemnquartz",
+    "ntal:small_stemnquartz_bud",
+    "ntal:large_stemnquartz_bud",
+    "ntal:stemnquartz_bud"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "tooltip.ntal.undead_extra_damage": "-Extra damage to undead: %s",
+  "tooltip.ntal.undead_effect": "-Hitting undead applies %s %s for %s seconds",
+  "tooltip.ntal.blood_silver_energy": "-Grants Blood Silver Energy while worn; attacking with Blood Silver tools builds energy to unleash Blood Fury",
+  "tooltip.ntal.blood_fury_active": "-Blood Fury increases attack speed and reach, and restores health on hit",
+  "tooltip.ntal.toughness_set_bonus": "-Wearing the full Toughness set grants powerful damage reduction"
+}

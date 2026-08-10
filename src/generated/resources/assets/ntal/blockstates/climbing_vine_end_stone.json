@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "growth=0": {
+      "model": "ntal:block/climbing_vine_end_stone"
+    },
+    "growth=1": {
+      "model": "ntal:block/climbing_vine_end_stone"
+    },
+    "growth=2": {
+      "model": "ntal:block/climbing_vine_end_stone"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+plugins {
+    id 'eclipse'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = '1.0-Alpha1'
+base.archivesName = "Ntal-26.1.2-neoforge"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+neoForge {
+    version = "26.1.2.93"
+
+    runs {
+        client {
+            client()
+
+            def mcreatorJvmOptions = System.getenv('MCREATOR_JVM_OPTIONS')
+            if (mcreatorJvmOptions) {
+                mcreatorJvmOptions.split("\\s+").findAll { it.trim() }.each { arg ->
+                    jvmArgument(arg)
+                }
+            }
+        }
+        server {
+            server()
+        }
+        data {
+            clientData()
+            programArguments.addAll '--mod', 'ntal', '--all',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        mcreator {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+tasks.named('downloadAssets').configure {
+    javaExecutable = file('D:/mc/bin/java.exe')
+}
+
+apply from: 'mcreator.gradle'
+
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+tasks.withType(ProcessResources).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
+repositories {
+    maven {
+        url "https://maven.blamejared.com"
+    }
+}
+dependencies {
+    // 编译时可用，但不打包进最终 jar
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+}

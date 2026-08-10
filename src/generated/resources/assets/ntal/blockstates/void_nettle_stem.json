@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "top=false": {
+      "model": "ntal:block/void_nettle_stem"
+    },
+    "top=true": {
+      "model": "ntal:block/void_nettle_stem_top"
+    }
+  }
+}

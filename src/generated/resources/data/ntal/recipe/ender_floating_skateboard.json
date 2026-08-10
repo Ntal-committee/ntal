@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:saddle",
+    "L": "ntal:void_canvas",
+    "S": "minecraft:end_stone_brick_slab"
+  },
+  "pattern": [
+    "LSL",
+    "LAL",
+    "LSL"
+  ],
+  "result": {
+    "id": "ntal:ender_floating_skateboard"
+  }
+}

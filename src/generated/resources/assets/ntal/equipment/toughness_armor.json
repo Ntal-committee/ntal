@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "ntal:toughness_armor"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "ntal:toughness_armor"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "ntal:toughness_armor"
+      }
+    ]
+  }
+}

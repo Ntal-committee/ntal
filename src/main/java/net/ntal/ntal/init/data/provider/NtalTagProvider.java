@@ -1,0 +1,242 @@
+package net.ntal.ntal.init.data.provider;
+
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.ntal.ntal.NtalMod;
+import net.ntal.ntal.init.registry.ModBlocks;
+import net.ntal.ntal.init.registry.ModItems;
+
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * Ntal 标签 Provider。
+ *
+ * <p>模仿 {@code AvaritiaTagProvider}：同时维护物品标签和方块标签两个
+ * {@code IntrinsicHolderTagsProvider}，输出到
+ * {@code data/ntal/tags/} 以及原版标签命名空间下。</p>
+ */
+public class NtalTagProvider implements DataProvider {
+
+    private final IntrinsicHolderTagsProvider<Item> itemTags;
+    private final IntrinsicHolderTagsProvider<Block> blockTags;
+
+    public NtalTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
+        this.itemTags = new IntrinsicHolderTagsProvider<>(
+                output,
+                Registries.ITEM,
+                lookup,
+                item -> item.builtInRegistryHolder().key(),
+                NtalMod.MODID
+        ) {
+            @Override
+            protected void addTags(HolderLookup.Provider provider) {
+                tag(ItemTags.SWORDS).add(ModItems.BLOOD_SILVER_SWORD.get());
+                tag(ItemTags.PICKAXES).add(ModItems.BLOOD_SILVER_PICKAXE.get());
+                tag(ItemTags.AXES).add(ModItems.BLOOD_SILVER_AXE.get());
+                tag(ItemTags.SHOVELS).add(ModItems.BLOOD_SILVER_SHOVEL.get());
+                tag(ItemTags.HOES).add(ModItems.BLOOD_SILVER_HOE.get());
+                tag(ItemTags.SPEARS).add(ModItems.BLOOD_SILVER_SPEAR.get());
+
+                tag(ItemTags.HEAD_ARMOR)
+                        .add(ModItems.BLOOD_SILVER_HELMET.get(), ModItems.TOUGHNESS_HELMET.get());
+                tag(ItemTags.CHEST_ARMOR)
+                        .add(ModItems.BLOOD_SILVER_CHESTPLATE.get(), ModItems.TOUGHNESS_CHESTPLATE.get());
+                tag(ItemTags.LEG_ARMOR)
+                        .add(ModItems.BLOOD_SILVER_LEGGINGS.get(), ModItems.TOUGHNESS_LEGGINGS.get());
+                tag(ItemTags.FOOT_ARMOR)
+                        .add(ModItems.BLOOD_SILVER_BOOTS.get(), ModItems.TOUGHNESS_BOOTS.get());
+
+                tag(ItemTags.TRIMMABLE_ARMOR)
+                        .add(
+                                ModItems.BLOOD_SILVER_HELMET.get(),
+                                ModItems.BLOOD_SILVER_CHESTPLATE.get(),
+                                ModItems.BLOOD_SILVER_LEGGINGS.get(),
+                                ModItems.BLOOD_SILVER_BOOTS.get(),
+                                ModItems.TOUGHNESS_HELMET.get(),
+                                ModItems.TOUGHNESS_CHESTPLATE.get(),
+                                ModItems.TOUGHNESS_LEGGINGS.get(),
+                                ModItems.TOUGHNESS_BOOTS.get()
+                        );
+
+                tag(ItemTags.MELEE_WEAPON_ENCHANTABLE)
+                        .add(
+                                ModItems.BLOOD_SILVER_SWORD.get(),
+                                ModItems.BLOOD_SILVER_AXE.get(),
+                                ModItems.BLOOD_SILVER_SPEAR.get(),
+                                ModItems.BLOOD_SILVER_WHIP.get()
+                        );
+                tag(ItemTags.WEAPON_ENCHANTABLE)
+                        .add(
+                                ModItems.BLOOD_SILVER_SWORD.get(),
+                                ModItems.BLOOD_SILVER_AXE.get(),
+                                ModItems.BLOOD_SILVER_PICKAXE.get(),
+                                ModItems.BLOOD_SILVER_SHOVEL.get(),
+                                ModItems.BLOOD_SILVER_HOE.get(),
+                                ModItems.BLOOD_SILVER_SPEAR.get(),
+                                ModItems.BLOOD_SILVER_WHIP.get()
+                        );
+                tag(ItemTags.SHARP_WEAPON_ENCHANTABLE)
+                        .add(
+                                ModItems.BLOOD_SILVER_SWORD.get(),
+                                ModItems.BLOOD_SILVER_AXE.get(),
+                                ModItems.BLOOD_SILVER_SPEAR.get(),
+                                ModItems.BLOOD_SILVER_WHIP.get()
+                        );
+                tag(ItemTags.SWEEPING_ENCHANTABLE).add(ModItems.BLOOD_SILVER_SWORD.get());
+                tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).add(ModItems.BLOOD_SILVER_SWORD.get());
+                tag(ItemTags.MINING_ENCHANTABLE)
+                        .add(
+                                ModItems.BLOOD_SILVER_PICKAXE.get(),
+                                ModItems.BLOOD_SILVER_AXE.get(),
+                                ModItems.BLOOD_SILVER_SHOVEL.get(),
+                                ModItems.BLOOD_SILVER_HOE.get()
+                        );
+                tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(
+                        ModItems.BLOOD_SILVER_PICKAXE.get(),
+                        ModItems.BLOOD_SILVER_AXE.get(),
+                        ModItems.BLOOD_SILVER_SHOVEL.get(),
+                        ModItems.BLOOD_SILVER_HOE.get()
+                );
+                tag(ItemTags.DURABILITY_ENCHANTABLE)
+                        .add(
+                                ModItems.BLOOD_SILVER_SWORD.get(),
+                                ModItems.BLOOD_SILVER_PICKAXE.get(),
+                                ModItems.BLOOD_SILVER_AXE.get(),
+                                ModItems.BLOOD_SILVER_SHOVEL.get(),
+                                ModItems.BLOOD_SILVER_HOE.get(),
+                                ModItems.BLOOD_SILVER_SPEAR.get(),
+                                ModItems.BLOOD_SILVER_WHIP.get(),
+                                ModItems.BLOOD_SILVER_HELMET.get(),
+                                ModItems.BLOOD_SILVER_CHESTPLATE.get(),
+                                ModItems.BLOOD_SILVER_LEGGINGS.get(),
+                                ModItems.BLOOD_SILVER_BOOTS.get(),
+                                ModItems.TOUGHNESS_HELMET.get(),
+                                ModItems.TOUGHNESS_CHESTPLATE.get(),
+                                ModItems.TOUGHNESS_LEGGINGS.get(),
+                                ModItems.TOUGHNESS_BOOTS.get()
+                        );
+                tag(ItemTags.VANISHING_ENCHANTABLE)
+                        .add(
+                                ModItems.BLOOD_SILVER_SWORD.get(),
+                                ModItems.BLOOD_SILVER_PICKAXE.get(),
+                                ModItems.BLOOD_SILVER_AXE.get(),
+                                ModItems.BLOOD_SILVER_SHOVEL.get(),
+                                ModItems.BLOOD_SILVER_HOE.get(),
+                                ModItems.BLOOD_SILVER_SPEAR.get(),
+                                ModItems.BLOOD_SILVER_WHIP.get(),
+                                ModItems.BLOOD_SILVER_HELMET.get(),
+                                ModItems.BLOOD_SILVER_CHESTPLATE.get(),
+                                ModItems.BLOOD_SILVER_LEGGINGS.get(),
+                                ModItems.BLOOD_SILVER_BOOTS.get(),
+                                ModItems.TOUGHNESS_HELMET.get(),
+                                ModItems.TOUGHNESS_CHESTPLATE.get(),
+                                ModItems.TOUGHNESS_LEGGINGS.get(),
+                                ModItems.TOUGHNESS_BOOTS.get()
+                        );
+                tag(ItemTags.HEAD_ARMOR_ENCHANTABLE)
+                        .add(ModItems.BLOOD_SILVER_HELMET.get(), ModItems.TOUGHNESS_HELMET.get());
+                tag(ItemTags.CHEST_ARMOR_ENCHANTABLE)
+                        .add(ModItems.BLOOD_SILVER_CHESTPLATE.get(), ModItems.TOUGHNESS_CHESTPLATE.get());
+                tag(ItemTags.LEG_ARMOR_ENCHANTABLE)
+                        .add(ModItems.BLOOD_SILVER_LEGGINGS.get(), ModItems.TOUGHNESS_LEGGINGS.get());
+                tag(ItemTags.FOOT_ARMOR_ENCHANTABLE)
+                        .add(ModItems.BLOOD_SILVER_BOOTS.get(), ModItems.TOUGHNESS_BOOTS.get());
+                tag(ItemTags.ARMOR_ENCHANTABLE)
+                        .add(
+                                ModItems.BLOOD_SILVER_HELMET.get(),
+                                ModItems.BLOOD_SILVER_CHESTPLATE.get(),
+                                ModItems.BLOOD_SILVER_LEGGINGS.get(),
+                                ModItems.BLOOD_SILVER_BOOTS.get(),
+                                ModItems.TOUGHNESS_HELMET.get(),
+                                ModItems.TOUGHNESS_CHESTPLATE.get(),
+                                ModItems.TOUGHNESS_LEGGINGS.get(),
+                                ModItems.TOUGHNESS_BOOTS.get()
+                        );
+                tag(ItemTags.EQUIPPABLE_ENCHANTABLE)
+                        .add(
+                                ModItems.BLOOD_SILVER_HELMET.get(),
+                                ModItems.BLOOD_SILVER_CHESTPLATE.get(),
+                                ModItems.BLOOD_SILVER_LEGGINGS.get(),
+                                ModItems.BLOOD_SILVER_BOOTS.get(),
+                                ModItems.TOUGHNESS_HELMET.get(),
+                                ModItems.TOUGHNESS_CHESTPLATE.get(),
+                                ModItems.TOUGHNESS_LEGGINGS.get(),
+                                ModItems.TOUGHNESS_BOOTS.get()
+                        );
+            }
+        };
+
+        this.blockTags = new IntrinsicHolderTagsProvider<>(
+                output,
+                Registries.BLOCK,
+                lookup,
+                block -> block.builtInRegistryHolder().key(),
+                NtalMod.MODID
+        ) {
+            @Override
+            protected void addTags(HolderLookup.Provider provider) {
+                tag(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("minecraft", "end_stone")))
+                        .add(ModBlocks.CLIMBING_VINE_END_STONE.get());
+                tag(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("minecraft", "shears_mineable")))
+                        .add(ModBlocks.VOID_NETTLE_ROOT.get(), ModBlocks.VOID_NETTLE_STEM.get());
+                tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                        .add(
+                                ModBlocks.CLIMBING_VINE_END_STONE.get(),
+                                ModBlocks.SHALE.get(),
+                                ModBlocks.DENSE_SHALE.get(),
+                                ModBlocks.SHALE_NITRE_ORE.get(),
+                                ModBlocks.DENSE_SHALE_NITRE_ORE.get(),
+                                ModBlocks.SHALE_COAL_ORE.get(),
+                                ModBlocks.DENSE_SHALE_COAL_ORE.get(),
+                                ModBlocks.SHALE_IRON_ORE.get(),
+                                ModBlocks.DENSE_SHALE_IRON_ORE.get(),
+                                ModBlocks.SHALE_COPPER_ORE.get(),
+                                ModBlocks.DENSE_SHALE_COPPER_ORE.get(),
+                                ModBlocks.SHALE_GOLD_ORE.get(),
+                                ModBlocks.DENSE_SHALE_GOLD_ORE.get(),
+                                ModBlocks.SHALE_REDSTONE_ORE.get(),
+                                ModBlocks.DENSE_SHALE_REDSTONE_ORE.get(),
+                                ModBlocks.SHALE_LAPIS_LAZULI_ORE.get(),
+                                ModBlocks.DENSE_SHALE_LAPIS_LAZULI_ORE.get(),
+                                ModBlocks.SHALE_DIAMOND_ORE.get(),
+                                ModBlocks.DENSE_SHALE_DIAMOND_ORE.get(),
+                                ModBlocks.SHALE_EMERALD_ORE.get(),
+                                ModBlocks.DENSE_SHALE_EMERALD_ORE.get(),
+                                ModBlocks.BUDDING_STEMQUARTZ.get(),
+                                ModBlocks.SMALL_STEMQUARTZ_BUD.get(),
+                                ModBlocks.LARGE_STEMQUARTZ_BUD.get(),
+                                ModBlocks.STEMQUARTZ_BUD.get()
+                        );
+                tag(BlockTags.NEEDS_STONE_TOOL)
+                        .add(
+                                ModBlocks.DENSE_SHALE.get(),
+                                ModBlocks.SHALE_NITRE_ORE.get(),
+                                ModBlocks.DENSE_SHALE_NITRE_ORE.get()
+                        );
+            }
+        };
+    }
+
+    @Override
+    public CompletableFuture<?> run(CachedOutput output) {
+        return CompletableFuture.allOf(
+                this.itemTags.run(output),
+                this.blockTags.run(output)
+        );
+    }
+
+    @Override
+    public String getName() {
+        return "Ntal Tags";
+    }
+}

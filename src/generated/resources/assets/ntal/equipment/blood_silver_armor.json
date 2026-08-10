@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "ntal:blood_silver_armor"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "ntal:blood_silver_armor"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "ntal:blood_silver_armor"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_blood_silver_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ntal:blood_silver_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.ntal.main.root.desc"
+    },
+    "icon": {
+      "id": "ntal:blood_silver_sword"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.ntal.main.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_blood_silver_sword"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

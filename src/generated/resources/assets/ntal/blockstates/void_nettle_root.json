@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "top=false,growth=0": {
+      "model": "ntal:block/void_nettle_root"
+    },
+    "top=false,growth=1": {
+      "model": "ntal:block/void_nettle_root"
+    },
+    "top=false,growth=2": {
+      "model": "ntal:block/void_nettle_root"
+    },
+    "top=true,growth=0": {
+      "model": "ntal:block/void_nettle_root_top"
+    },
+    "top=true,growth=1": {
+      "model": "ntal:block/void_nettle_root_top"
+    },
+    "top=true,growth=2": {
+      "model": "ntal:block/void_nettle_root_top"
+    }
+  }
+}

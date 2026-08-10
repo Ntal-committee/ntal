@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "ntal:block/ores/dense_shale_copper_ore"
+  }
+}

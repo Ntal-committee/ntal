@@ -1,0 +1,33 @@
+{
+  "parent": "ntal:main/root",
+  "criteria": {
+    "has_toughness_helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ntal:toughness_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.ntal.main.toughness.desc"
+    },
+    "hidden": true,
+    "icon": {
+      "id": "ntal:toughness_helmet"
+    },
+    "title": {
+      "translate": "advancements.ntal.main.toughness.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_toughness_helmet"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
