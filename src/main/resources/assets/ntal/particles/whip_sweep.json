@@ -1,12 +1,17 @@
 {
   "textures": [
-    "ntal:whip_sweep_0",
-    "ntal:whip_sweep_1",
-    "ntal:whip_sweep_2",
-    "ntal:whip_sweep_3",
-    "ntal:whip_sweep_4",
-    "ntal:whip_sweep_5",
-    "ntal:whip_sweep_6",
-    "ntal:whip_sweep_7"
+    "ntal:whip_sweep_01",
+    "ntal:whip_sweep_02",
+    "ntal:whip_sweep_03",
+    "ntal:whip_sweep_04",
+    "ntal:whip_sweep_05",
+    "ntal:whip_sweep_06",
+    "ntal:whip_sweep_07",
+    "ntal:whip_sweep_08",
+    "ntal:whip_sweep_09",
+    "ntal:whip_sweep_10",
+    "ntal:whip_sweep_11",
+    "ntal:whip_sweep_12",
+    "ntal:whip_sweep_13"
   ]
 }
