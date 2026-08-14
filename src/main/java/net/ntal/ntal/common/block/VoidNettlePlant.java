@@ -3,8 +3,11 @@ package net.ntal.ntal.common.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.Direction;
 import net.ntal.ntal.init.registry.ModBlocks;
 
 public final class VoidNettlePlant {
@@ -29,7 +32,7 @@ public final class VoidNettlePlant {
             return false;
         }
         growPlantNaturally(level, pos, random);
-        ((ServerLevel) level).levelEvent(2005, pos, 0);
+        ((ServerLevel) level).levelEvent(null, LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, pos, 0);
         return true;
     }
 
@@ -41,22 +44,86 @@ public final class VoidNettlePlant {
         int up = random.nextInt(MAX_ROOT_HEIGHT + 1);
         int down = random.nextInt(MAX_STEM_HEIGHT + 1);
 
-        BlockPos cursor = pos.above();
-        for (int i = 0; i < up; i++) {
-            if (!level.isEmptyBlock(cursor)) {
-                break;
-            }
-            level.setBlock(cursor, ModBlocks.VOID_NETTLE_ROOT.get().defaultBlockState(), 3);
+        growRoots(level, pos, up);
+        growStems(level, pos, down);
+    }
+
+    private static void growRoots(Level level, BlockPos pos, int maxGrowth) {
+        BlockPos cursor = pos;
+        while (level.getBlockState(cursor).is(ModBlocks.VOID_NETTLE_ROOT.get())) {
+            cursor = cursor.above();
+        }
+        cursor = cursor.above();
+
+        BlockPos previousTop = null;
+        if (level.getBlockState(cursor.below()).is(ModBlocks.VOID_NETTLE_ROOT.get())) {
+            previousTop = cursor.below();
+        }
+
+        BlockPos placed = null;
+        for (int i = 0; i < maxGrowth && level.isEmptyBlock(cursor); i++) {
+            level.setBlock(
+                    cursor,
+                    ModBlocks.VOID_NETTLE_ROOT.get().defaultBlockState()
+                            .setValue(VoidNettleRootBlock.TOP, false)
+                            .setValue(VoidNettleRootBlock.GROWTH, 0),
+                    3
+            );
+            placed = cursor;
             cursor = cursor.above();
         }
 
-        cursor = pos.below();
-        for (int i = 0; i < down; i++) {
-            if (!level.isEmptyBlock(cursor)) {
-                break;
+        if (placed != null) {
+            if (previousTop != null) {
+                level.setBlock(previousTop, level.getBlockState(previousTop).setValue(VoidNettleRootBlock.TOP, false), 3);
             }
-            level.setBlock(cursor, ModBlocks.VOID_NETTLE_STEM.get().defaultBlockState(), 3);
+            level.setBlock(placed, level.getBlockState(placed).setValue(VoidNettleRootBlock.TOP, true), 3);
+        }
+    }
+
+    private static void growStems(Level level, BlockPos pos, int maxGrowth) {
+        BlockPos cursor = pos;
+        while (level.getBlockState(cursor).is(ModBlocks.VOID_NETTLE_STEM.get())) {
             cursor = cursor.below();
+        }
+        cursor = cursor.below();
+
+        BlockPos previousTop = null;
+        if (level.getBlockState(cursor.above()).is(ModBlocks.VOID_NETTLE_STEM.get())) {
+            previousTop = cursor.above();
+        }
+
+        BlockPos placed = null;
+        for (int i = 0; i < maxGrowth && level.isEmptyBlock(cursor); i++) {
+            level.setBlock(
+                    cursor,
+                    ModBlocks.VOID_NETTLE_STEM.get().defaultBlockState()
+                            .setValue(VoidNettleStemBlock.TOP, false),
+                    3
+            );
+            placed = cursor;
+            cursor = cursor.below();
+        }
+
+        if (placed != null) {
+            if (previousTop != null) {
+                level.setBlock(previousTop, level.getBlockState(previousTop).setValue(VoidNettleStemBlock.TOP, false), 3);
+            }
+            level.setBlock(placed, level.getBlockState(placed).setValue(VoidNettleStemBlock.TOP, true), 3);
+        }
+    }
+
+    public static void naturalSpread(Level level, BlockPos pos) {
+        if (level.isClientSide() || level.getRandom().nextFloat() > 0.35F) {
+            return;
+        }
+
+        for (Direction direction : Direction.values()) {
+            BlockPos neighbor = pos.relative(direction);
+            if (level.getBlockState(neighbor).is(Blocks.END_STONE)) {
+                level.setBlock(neighbor, ModBlocks.CLIMBING_VINE_END_STONE.get().defaultBlockState(), 3);
+                return;
+            }
         }
     }
 

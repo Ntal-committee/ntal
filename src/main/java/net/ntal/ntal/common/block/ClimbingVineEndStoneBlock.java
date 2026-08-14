@@ -32,17 +32,13 @@ public class ClimbingVineEndStoneBlock extends Block {
     }
 
     @Override
-    protected boolean isRandomlyTicking(BlockState state) {
-        return true;
-    }
-
-    @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         level.scheduleTick(pos, this, SPREAD_INTERVAL_TICKS);
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        VoidNettlePlant.naturalSpread(level, pos);
         int growth = state.getValue(GROWTH_COUNT);
         if (growth >= 2) {
             level.setBlock(pos, state.setValue(GROWTH_COUNT, 0), 3);

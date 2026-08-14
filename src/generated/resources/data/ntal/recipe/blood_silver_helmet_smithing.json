@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "ntal:blood_silver_ingot",
+  "base": "minecraft:iron_helmet",
+  "result": {
+    "id": "ntal:blood_silver_helmet"
+  },
+  "template": "ntal:blood_silver_upgrade_smithing_template"
+}

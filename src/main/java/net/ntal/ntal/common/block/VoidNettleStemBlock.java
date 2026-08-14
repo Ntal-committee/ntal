@@ -18,11 +18,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.ntal.ntal.init.registry.ModBlocks;
 import net.ntal.ntal.init.registry.ModItems;
+
+import javax.annotation.Nullable;
 
 public class VoidNettleStemBlock extends Block {
 
@@ -44,10 +47,32 @@ public class VoidNettleStemBlock extends Block {
         return SHAPE;
     }
 
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockPos pos = context.getClickedPos();
+        Level level = context.getLevel();
+
+        // 下方不是茎 → 这是最下面（尖端，TOP=true）
+        boolean isTop = !level.getBlockState(pos.below()).is(ModBlocks.VOID_NETTLE_STEM);
+
+        return this.defaultBlockState()
+                .setValue(TOP, isTop);
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        BlockPos above = pos.above();
+        BlockState aboveState = level.getBlockState(above);
+        if (aboveState.is(ModBlocks.VOID_NETTLE_STEM.get()) && aboveState.getValue(TOP)) {
+            level.setBlock(above, aboveState.setValue(TOP, false), 3);
+        }
+    }
+
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        BlockState below = level.getBlockState(pos.below());
-        return below.is(ModBlocks.CLIMBING_VINE_END_STONE.get()) || below.is(ModBlocks.VOID_NETTLE_STEM.get());
+        BlockState above = level.getBlockState(pos.above());
+        return above.is(ModBlocks.CLIMBING_VINE_END_STONE.get()) || above.is(ModBlocks.VOID_NETTLE_STEM.get());
     }
 
     @Override

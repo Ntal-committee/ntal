@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ntal:item/tools/bloodsliver/blood_sliver_boots"
+    "layer0": "ntal:item/armor/blood_silver/blood_sliver_boots"
   }
 }

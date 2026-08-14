@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ntal:block/void_nettle_stem"
+    "model": "ntal:item/void_nettle_stem"
   }
 }

@@ -1,7 +1,5 @@
 {
-  "tooltip.ntal.undead_extra_damage": "-对亡灵额外伤害：%s 点",
-  "tooltip.ntal.undead_effect": "-命中亡灵附加 %s %s 级，持续 %s 秒",
-  "tooltip.ntal.blood_silver_energy": "-装备血银盔甲后获得能量，使用血银工具攻击可积攒能量并激活仇神血怒",
-  "tooltip.ntal.blood_fury_active": "-激活仇神血怒后提升攻速与攻击距离，命中敌人可回复生命",
-  "tooltip.ntal.toughness_set_bonus": "-集齐韧性防护盔甲后获得强大的减伤能力"
+  "tooltip.ntal.blood_silver_energy": "装备血银盔甲后获得能量，使用血银工具攻击可积攒能量并激活仇神血怒",
+  "tooltip.ntal.blood_fury_active": "激活仇神血怒后提升攻速与攻击距离，命中敌人可回复生命",
+  "tooltip.ntal.toughness_set_bonus": "集齐韧性防护盔甲后获得强大的减伤能力"
 }

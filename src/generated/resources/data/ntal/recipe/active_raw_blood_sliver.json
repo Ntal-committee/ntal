@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ntal:raw_blood_sliver",
+    "ntal:blood_bottle",
+    "ntal:blood_bottle",
+    "ntal:blood_bottle"
+  ],
+  "result": {
+    "id": "ntal:active_raw_blood_sliver"
+  }
+}

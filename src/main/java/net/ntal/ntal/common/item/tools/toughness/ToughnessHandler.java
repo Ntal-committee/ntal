@@ -1,5 +1,9 @@
 package net.ntal.ntal.common.item.tools.toughness;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -7,6 +11,9 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.ntal.ntal.NtalMod;
 import net.ntal.ntal.init.component.data.ToughnessSetBonus;
+import net.ntal.ntal.init.component.type.ModDataComponents;
+
+import static net.ntal.ntal.common.item.tools.toughness.ToughnessAbilities.isFullSet;
 
 /**
  * ToughnessHandler类，用于处理 toughness（韧性）相关的游戏事件
@@ -41,9 +48,34 @@ public class ToughnessHandler {
             return; // 如果不是玩家，直接返回
         }
         // 检查玩家是否穿戴完整的韧性装备，并且当前伤害大于最大承受伤害
-        if (ToughnessAbilities.isFullSet(player) && event.getNewDamage() > ToughnessSetBonus.MAX_DAMAGE) {
+        if (isFullSet(player) && event.getNewDamage() > ToughnessSetBonus.MAX_DAMAGE) {
             // 将伤害值调整为最大承受伤害值
             event.setNewDamage(ToughnessSetBonus.MAX_DAMAGE);
+        }
+    }
+    private static final Identifier SET_BONUS_TOUGHNESS =
+            Identifier.fromNamespaceAndPath(NtalMod.MODID, "toughness_set_bonus");
+    private static final double SET_BONUS_TOUGHNESS_AMOUNT = 999.0;
+
+    public static void tickPlayer(Player player) {
+        boolean fullSet = isFullSet(player);
+        player.setComponent(ModDataComponents.TOUGHNESS_SET_BONUS.get(),
+                fullSet
+                        ? new ToughnessSetBonus(true, ToughnessSetBonus.MAX_DAMAGE)
+                        : ToughnessSetBonus.DEFAULT);
+
+        AttributeInstance toughness = player.getAttribute(Attributes.ARMOR_TOUGHNESS);
+        if (toughness == null) return;
+
+        boolean hasBonus = toughness.hasModifier(SET_BONUS_TOUGHNESS);
+        if (fullSet && !hasBonus) {
+            toughness.addTransientModifier(new AttributeModifier(
+                    SET_BONUS_TOUGHNESS,
+                    SET_BONUS_TOUGHNESS_AMOUNT,
+                    AttributeModifier.Operation.ADD_VALUE
+            ));
+        } else if (!fullSet && hasBonus) {
+            toughness.removeModifier(SET_BONUS_TOUGHNESS);
         }
     }
 }

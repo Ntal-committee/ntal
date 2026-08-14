@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": "ntal:active_raw_blood_sliver",
+  "result": {
+    "id": "ntal:blood_silver_ingot"
+  }
+}

@@ -58,6 +58,8 @@ public class NtalLootTableProvider extends LootTableProvider {
                 if (path.endsWith("_ore")) {
                     if (path.contains("nitre")) {
                         this.add(block, this::createNitreOreDrops);
+                    } else if (path.equals("blood_silver_ore") || path.equals("deepslate_blood_silver_ore")) {
+                        this.add(block, b -> this.createOreDrop(b, ModItems.RAW_BLOOD_SLIVER.get()));
                     } else {
                         this.add(block, b -> this.createOreDrop(b, oreItem(path)));
                     }

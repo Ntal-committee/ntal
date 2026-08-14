@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ntal:blood_silver_nugget",
+    "ntal:blood_silver_nugget",
+    "ntal:blood_silver_nugget",
+    "ntal:blood_silver_nugget",
+    "ntal:blood_silver_nugget",
+    "ntal:blood_silver_nugget",
+    "ntal:blood_silver_nugget",
+    "ntal:blood_silver_nugget",
+    "ntal:blood_silver_nugget"
+  ],
+  "result": {
+    "id": "ntal:blood_silver_ingot"
+  }
+}

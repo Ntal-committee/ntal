@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ntal:block/plants/void_nettle_stem"
+  }
+}

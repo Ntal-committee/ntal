@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_active_raw_blood_sliver": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ntal:active_raw_blood_sliver"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ntal:blood_silver_ingot_from_blasting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_active_raw_blood_sliver"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ntal:blood_silver_ingot_from_blasting"
+    ]
+  }
+}

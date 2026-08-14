@@ -19,21 +19,6 @@ public class ModDataComponents {
             DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, NtalMod.MODID);
 
     // ============================================================
-    // 一、武器相关组件
-    // ============================================================
-
-    /**
-     * 亡灵武器效果
-     * 用于血银系列武器
-     */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<UndeadWeaponEffect>> UNDEAD_WEAPON_EFFECT =
-            DATA_COMPONENT_TYPES.register("undead_weapon_effect",
-                    () -> DataComponentType.<UndeadWeaponEffect>builder()
-                            .persistent(UndeadWeaponEffect.CODEC)
-                            .networkSynchronized(UndeadWeaponEffect.STREAM_CODEC)
-                            .build()
-            );
-    // ============================================================
     // 二、盔甲系统组件
     // ============================================================
 

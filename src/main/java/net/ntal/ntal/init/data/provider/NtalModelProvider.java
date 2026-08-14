@@ -69,10 +69,16 @@ public class NtalModelProvider implements DataProvider {
             }
             if ("blood_silver_spear".equals(id.getPath())) {
                 spearItem(item, id);
+            } else if (isCrossBlockItem(id.getPath())) {
+                flatItem(id, crossBlockTexture(id.getPath()));
             } else if (item instanceof BlockItem) {
                 blockItem(id);
             } else if ("stemnquartz".equals(id.getPath())) {
                 flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "block/ores/stemnquartz")));
+            } else if (isResourceItem(id.getPath())) {
+                flatItem(id, resourceTexture(id.getPath()));
+            } else if (isTemplateItem(id.getPath())) {
+                flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/template/" + id.getPath())));
             } else if (isMiscItem(id.getPath())) {
                 flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/misc/" + id.getPath())));
             } else {
@@ -105,7 +111,8 @@ public class NtalModelProvider implements DataProvider {
         return path.equals("void_nettle_leaf")
                 || path.equals("void_canvas")
                 || path.equals("ender_floating_skateboard")
-                || path.equals("nitre");
+                || path.equals("nitre")
+                || path.equals("blood_bottle");
     }
 
     private void basicItem(Item item, Identifier id) {
@@ -158,7 +165,8 @@ public class NtalModelProvider implements DataProvider {
     }
 
     private static boolean isHandheld(String path) {
-        return path.startsWith("blood_silver_")
+        return isVanillaWhip(path)
+                || path.startsWith("blood_silver_")
                 && (path.endsWith("_sword")
                 || path.endsWith("_pickaxe")
                 || path.endsWith("_axe")
@@ -170,16 +178,77 @@ public class NtalModelProvider implements DataProvider {
 
     private static Material textureFor(String path) {
         String texturePath;
-        if (path.startsWith("blood_silver_")) {
+        if (isArmor(path)) {
+            texturePath = armorTexture(path);
+        } else if (path.startsWith("blood_silver_")) {
             texturePath = "item/tools/bloodsliver/blood_sliver_" + path.substring("blood_silver_".length());
         } else if (path.startsWith("toughness_")) {
             texturePath = "item/tools/toughness/toughness_" + path.substring("toughness_".length());
         } else if (isMiscItem(path)) {
             texturePath = "item/misc/" + path;
+        } else if (isVanillaWhip(path)) {
+            texturePath = "item/tools/vanilla/whip/" + path;
         } else {
             texturePath = "item/" + path;
         }
         return new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, texturePath));
     }
 
+    private static boolean isArmor(String path) {
+        return path.endsWith("_helmet")
+                || path.endsWith("_chestplate")
+                || path.endsWith("_leggings")
+                || path.endsWith("_boots");
+    }
+
+    private static String armorTexture(String path) {
+        if (path.startsWith("blood_silver_")) {
+            return "item/armor/blood_silver/blood_sliver_" + path.substring("blood_silver_".length());
+        }
+        if (path.startsWith("toughness_")) {
+            return "item/armor/toughness/toughness_" + path.substring("toughness_".length());
+        }
+        return "item/armor/" + path;
+    }
+    private static boolean isResourceItem(String path) {
+        return path.equals("silver_ingot")
+                || path.equals("blood_silver_ingot")
+                || path.equals("blood_silver_nugget")
+                || path.equals("raw_blood_sliver")
+                || path.equals("active_raw_blood_sliver")
+                || path.equals("toughness_ingot");
+    }
+
+    private static boolean isTemplateItem(String path) {
+        return path.equals("blood_silver_upgrade_smithing_template")
+                || path.equals("toughness_upgrade_smithing_template");
+    }
+
+    private static Material resourceTexture(String path) {
+        String sub = switch (path) {
+            case "silver_ingot" -> "silver/silver_ingot";
+            case "toughness_ingot" -> "toughness/toughness_ingot";
+            default -> "bloodsilver/" + path;
+        };
+        return new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/resource/" + sub));
+    }
+    private static boolean isCrossBlockItem(String path) {
+        return path.equals("void_nettle_root")
+                || path.equals("void_nettle_stem")
+                || path.equals("small_stemnquartz_bud")
+                || path.equals("large_stemnquartz_bud")
+                || path.equals("stemnquartz_bud");
+    }
+
+    private static Material crossBlockTexture(String path) {
+        String folder = path.startsWith("void_nettle") ? "block/plants/" : "block/ores/";
+        return new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, folder + path));
+    }
+    private static boolean isVanillaWhip(String path) {
+        return switch (path) {
+            case "leather_whip", "stone_whip", "iron_whip",
+                 "golden_whip", "diamond_whip", "netherite_whip" -> true;
+            default -> false;
+        };
+    }
 }

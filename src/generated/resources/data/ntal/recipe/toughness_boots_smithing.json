@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "ntal:toughness_ingot",
+  "base": "minecraft:netherite_boots",
+  "result": {
+    "id": "ntal:toughness_boots"
+  },
+  "template": "ntal:toughness_upgrade_smithing_template"
+}

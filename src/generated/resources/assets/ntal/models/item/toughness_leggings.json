@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ntal:item/tools/toughness/toughness_leggings"
+    "layer0": "ntal:item/armor/toughness/toughness_leggings"
   }
 }

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "ntal:blood_silver_ingot",
+  "base": "minecraft:iron_boots",
+  "result": {
+    "id": "ntal:blood_silver_boots"
+  },
+  "template": "ntal:blood_silver_upgrade_smithing_template"
+}

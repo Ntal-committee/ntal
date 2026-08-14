@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "ntal:blood_silver_ingot",
+  "base": "minecraft:iron_hoe",
+  "result": {
+    "id": "ntal:blood_silver_hoe"
+  },
+  "template": "ntal:blood_silver_upgrade_smithing_template"
+}

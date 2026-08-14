@@ -82,6 +82,10 @@ public class ModBlocks {
     public static final DeferredBlock<Block> DENSE_SHALE_DIAMOND_ORE = BLOCKS.registerSimpleBlock("dense_shale_diamond_ore", () -> denseStone(4.5F, 3.0F));
     public static final DeferredBlock<Block> SHALE_EMERALD_ORE = BLOCKS.registerSimpleBlock("shale_emerald_ore", () -> stone(3.0F, 3.0F));
     public static final DeferredBlock<Block> DENSE_SHALE_EMERALD_ORE = BLOCKS.registerSimpleBlock("dense_shale_emerald_ore", () -> denseStone(4.5F, 3.0F));
+    public static final DeferredBlock<Block> BLOOD_SILVER_ORE =
+            BLOCKS.registerSimpleBlock("blood_silver_ore", () -> stone(3.0F, 3.0F));
+    public static final DeferredBlock<Block> DEEPSLATE_BLOOD_SILVER_ORE =
+            BLOCKS.registerSimpleBlock("deepslate_blood_silver_ore", () -> deepslate(4.5F, 3.0F));
 
     public static final DeferredBlock<StemquartzSandBlock> STEMQUARTZ_SAND =
             BLOCKS.registerBlock("stemnquartz_sand",
@@ -114,4 +118,11 @@ public class ModBlocks {
             BLOCKS.registerBlock("stemnquartz_bud",
                     props -> new AmethystClusterBlock(7.0F, 3.0F, props),
                     () -> crystal());
+    private static BlockBehaviour.Properties deepslate(float hardness, float resistance) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.DEEPSLATE)
+                .strength(hardness, resistance)
+                .sound(SoundType.DEEPSLATE)
+                .requiresCorrectToolForDrops();
+    }
 }

@@ -40,6 +40,21 @@ public class NtalTagProvider implements DataProvider {
         ) {
             @Override
             protected void addTags(HolderLookup.Provider provider) {
+                TagKey<Item> bloodSilverWeapons = TagKey.create(
+                        Registries.ITEM,
+                        Identifier.fromNamespaceAndPath(NtalMod.MODID, "blood_silver_weapons")
+                );
+                tag(bloodSilverWeapons)
+                        .add(
+                                ModItems.BLOOD_SILVER_SWORD.get(),
+                                ModItems.BLOOD_SILVER_PICKAXE.get(),
+                                ModItems.BLOOD_SILVER_AXE.get(),
+                                ModItems.BLOOD_SILVER_SHOVEL.get(),
+                                ModItems.BLOOD_SILVER_HOE.get(),
+                                ModItems.BLOOD_SILVER_SPEAR.get(),
+                                ModItems.BLOOD_SILVER_WHIP.get()
+                        );
+
                 tag(ItemTags.SWORDS).add(ModItems.BLOOD_SILVER_SWORD.get());
                 tag(ItemTags.PICKAXES).add(ModItems.BLOOD_SILVER_PICKAXE.get());
                 tag(ItemTags.AXES).add(ModItems.BLOOD_SILVER_AXE.get());
@@ -215,13 +230,20 @@ public class NtalTagProvider implements DataProvider {
                                 ModBlocks.BUDDING_STEMQUARTZ.get(),
                                 ModBlocks.SMALL_STEMQUARTZ_BUD.get(),
                                 ModBlocks.LARGE_STEMQUARTZ_BUD.get(),
-                                ModBlocks.STEMQUARTZ_BUD.get()
+                                ModBlocks.STEMQUARTZ_BUD.get(),
+                                ModBlocks.BLOOD_SILVER_ORE.get(),
+                                ModBlocks.DEEPSLATE_BLOOD_SILVER_ORE.get()
                         );
                 tag(BlockTags.NEEDS_STONE_TOOL)
                         .add(
                                 ModBlocks.DENSE_SHALE.get(),
                                 ModBlocks.SHALE_NITRE_ORE.get(),
                                 ModBlocks.DENSE_SHALE_NITRE_ORE.get()
+                        );
+                tag(BlockTags.NEEDS_IRON_TOOL)
+                        .add(
+                                ModBlocks.BLOOD_SILVER_ORE.get(),
+                                ModBlocks.DEEPSLATE_BLOOD_SILVER_ORE.get()
                         );
             }
         };

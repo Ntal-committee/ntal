@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ntal:toughness_boots_smithing"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_toughness_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ntal:toughness_upgrade_smithing_template"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_toughness_boots"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ntal:toughness_boots_smithing"
+    ]
+  }
+}

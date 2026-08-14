@@ -93,7 +93,7 @@ public class ModArmorMaterials {
                     14,              // enchantmentValue
                     SoundEvents.ARMOR_EQUIP_NETHERITE,
                     4.0F,            // toughness
-                    0.1F,            // knockbackResistance，10%
+                    0.25F,            // knockbackResistance，10%
                     REPAIRS_TOUGHNESS_ARMOR,
                     TOUGHNESS_ARMOR_ASSET
             );

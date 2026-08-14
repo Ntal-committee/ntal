@@ -1,32 +1,33 @@
 package net.ntal.ntal.init.data.provider.recipe;
 
+import net.minecraft.advancements.Criterion;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.ItemLike;
 import net.ntal.ntal.NtalMod;
-import net.ntal.ntal.init.registry.ModItems;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Ntal 正式配方 Provider。
+ * Ntal 配方主入口。
  *
- * <p>模仿 Re-Avaritia 的 {@code AvaritiaRecipeProvider}：继承原版
- * {@link RecipeProvider}，通过 {@link RecipeOutput} 输出配方 JSON。
- * {@link Runner} 是 26.1.x 推荐的延迟初始化入口。</p>
+ * <p>本身只负责调度，具体配方按类型拆到各个生成器类里：</p>
+ * <ul>
+ *     <li>{@link NtalCraftingRecipes}：工作台</li>
+ *     <li>{@link NtalCookingRecipes}：熔炉/高炉/烟熏炉/营火</li>
+ *     <li>{@link NtalSmithingRecipes}：锻造台</li>
+ *     <li>{@link NtalStonecuttingRecipes}：切石机</li>
+ *     <li>{@link NtalBrewingRecipes}：酿造台（事件注册，不是 JSON）</li>
+ * </ul>
  */
 public class NtalRecipeProvider extends RecipeProvider {
 
@@ -36,61 +37,25 @@ public class NtalRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes() {
-        addBloodSilverSmithingRecipes();
-        addPortContentRecipes();
+        NtalCraftingRecipes.generate(this);
+        NtalCookingRecipes.generate(this);
+        NtalSmithingRecipes.generate(this);
+        NtalStonecuttingRecipes.generate(this);
     }
 
-    private void addPortContentRecipes() {
-        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, ModItems.VOID_CANVAS.get())
-                .pattern("LLL")
-                .pattern("LLL")
-                .define('L', ModItems.VOID_NETTLE_LEAF.get())
-                .unlockedBy("has_void_nettle_leaf", has(ModItems.VOID_NETTLE_LEAF.get()))
-                .save(this.output, key("void_canvas"));
-
-        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.TRANSPORTATION, ModItems.ENDER_FLOATING_SKATEBOARD.get())
-                .pattern("LSL")
-                .pattern("LAL")
-                .pattern("LSL")
-                .define('L', ModItems.VOID_CANVAS.get())
-                .define('S', Items.END_STONE_BRICK_SLAB)
-                .define('A', Items.SADDLE)
-                .unlockedBy("has_void_canvas", has(ModItems.VOID_CANVAS.get()))
-                .save(this.output, key("ender_floating_skateboard"));
+    public HolderGetter<Item> items() {
+        return this.items;
     }
 
-    private void addBloodSilverSmithingRecipes() {
-        Item template = BuiltInRegistries.ITEM.getValue(
-                Identifier.fromNamespaceAndPath(NtalMod.MODID, "blood_silver_upgrade_template"));
-        Item ingot = BuiltInRegistries.ITEM.getValue(
-                Identifier.fromNamespaceAndPath(NtalMod.MODID, "blood_silver_ingot"));
-        if (template == null || template == Items.AIR || ingot == null || ingot == Items.AIR) {
-            return;
-        }
-
-        addSmithing(template, ingot, Items.IRON_SWORD, ModItems.BLOOD_SILVER_SWORD.get(), RecipeCategory.COMBAT);
-        addSmithing(template, ingot, Items.IRON_PICKAXE, ModItems.BLOOD_SILVER_PICKAXE.get(), RecipeCategory.TOOLS);
-        addSmithing(template, ingot, Items.IRON_AXE, ModItems.BLOOD_SILVER_AXE.get(), RecipeCategory.TOOLS);
-        addSmithing(template, ingot, Items.IRON_SHOVEL, ModItems.BLOOD_SILVER_SHOVEL.get(), RecipeCategory.TOOLS);
-        addSmithing(template, ingot, Items.IRON_HOE, ModItems.BLOOD_SILVER_HOE.get(), RecipeCategory.TOOLS);
-        addSmithing(template, ingot, Items.IRON_SWORD, ModItems.BLOOD_SILVER_SPEAR.get(), RecipeCategory.COMBAT);
-        addSmithing(template, ingot, Items.IRON_SWORD, ModItems.BLOOD_SILVER_WHIP.get(), RecipeCategory.COMBAT);
+    public RecipeOutput output() {
+        return this.output;
     }
 
-    private void addSmithing(Item template, Item addition, Item base, Item result, RecipeCategory category) {
-        SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(template),
-                        Ingredient.of(base),
-                        Ingredient.of(addition),
-                        category,
-                        result
-                )
-                .unlocks("has_" + template.getDescriptionId().replace(':', '_'),
-                        has(template))
-                .save(this.output, key(result.getDescriptionId().replace("item.ntal.", "blood_silver_")));
+    public Criterion<?> hasItem(ItemLike item) {
+        return has(item);
     }
 
-    private static ResourceKey<Recipe<?>> key(String name) {
+    public static ResourceKey<Recipe<?>> key(String name) {
         return ResourceKey.create(
                 Registries.RECIPE,
                 Identifier.fromNamespaceAndPath(NtalMod.MODID, name)

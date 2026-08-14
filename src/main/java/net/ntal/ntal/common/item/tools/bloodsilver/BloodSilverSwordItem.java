@@ -2,15 +2,11 @@ package net.ntal.ntal.common.item.tools.bloodsilver;
 
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.ntal.ntal.init.component.data.UndeadWeaponEffect;
-import net.ntal.ntal.init.component.type.ModDataComponents;
 
 /**
  * 血银剑物品类，继承自Item类
@@ -24,20 +20,7 @@ public class BloodSilverSwordItem extends Item {
      * 同时添加了不死生物特效组件
      */
     public BloodSilverSwordItem(Item.Properties properties) {
-        super(properties.sword(BloodSilverToolMaterial.INSTANCE, 2.0F, -2.4F)
-                .component(ModDataComponents.UNDEAD_WEAPON_EFFECT.get(), UndeadWeaponEffect.BLOOD_SILVER_SWORD));
-    }
-
-    /**
-     * 重写获取攻击伤害加成的方法
-     * @param target 目标实体
-     * @param damage 基础伤害
-     * @param source 伤害来源
-     * @return 返回计算后的总伤害，包含对不死生物的额外伤害
-     */
-    @Override
-    public float getAttackDamageBonus(Entity target, float damage, DamageSource source) {
-        return super.getAttackDamageBonus(target, damage, source) + BloodSilverWeapon.extraUndeadDamage(target);
+        super(properties.sword(BloodSilverToolMaterial.INSTANCE, 2.0F, -2.4F));
     }
 
     /**

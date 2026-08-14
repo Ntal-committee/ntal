@@ -1,0 +1,165 @@
+{
+  "id": "ntal:blood_silver_weapon",
+  "supported_items": ["#ntal:blood_silver_weapons"],
+  "display": {
+    "name_key": "capability.ntal.blood_silver_weapon.name",
+    "color": "red",
+    "description_keys": [
+      {
+        "key": "capability.ntal.blood_silver_weapon.desc",
+        "color": "red",
+        "args": [2]
+      }
+    ]
+  },
+  "defaults": {
+    "effects": [
+      {
+        "type": "extra_damage_to_undead",
+        "amount": 2,
+        "tooltip": {
+          "enabled": false
+        }
+      }
+    ]
+  },
+  "entries": {
+    "ntal:blood_silver_sword": {
+      "display": {
+        "name_key": "capability.ntal.blood_silver_weapon.name",
+        "color": "red",
+        "description_keys": [
+          {
+            "key": "capability.ntal.blood_silver_weapon.sword.desc",
+            "color": "red",
+            "args": [2, 1, 5]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "extra_damage_to_undead",
+          "amount": 2,
+          "tooltip": {
+            "enabled": false
+          }
+        },
+        {
+          "type": "apply_mob_effect_to_target",
+          "effect": "minecraft:slowness",
+          "duration": 100,
+          "amplifier": 0,
+          "tooltip": {
+            "enabled": false
+          }
+        }
+      ]
+    },
+    "ntal:blood_silver_spear": {
+      "display": {
+        "name_key": "capability.ntal.blood_silver_weapon.name",
+        "color": "red",
+        "description_keys": [
+          {
+            "key": "capability.ntal.blood_silver_weapon.spear.desc",
+            "color": "red",
+            "args": [2, 1, 5]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "extra_damage_to_undead",
+          "amount": 2,
+          "tooltip": {
+            "enabled": false
+          }
+        },
+        {
+          "type": "apply_mob_effect_to_target",
+          "effect": "minecraft:slowness",
+          "duration": 100,
+          "amplifier": 0,
+          "tooltip": {
+            "enabled": false
+          }
+        }
+      ]
+    },
+    "ntal:blood_silver_whip": {
+      "display": {
+        "name_key": "capability.ntal.blood_silver_weapon.name",
+        "color": "red",
+        "description_keys": [
+          {
+            "key": "capability.ntal.blood_silver_weapon.whip.desc",
+            "color": "red",
+            "args": [2, 1, 5]
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "extra_damage_to_undead",
+          "amount": 2,
+          "tooltip": {
+            "enabled": false
+          }
+        },
+        {
+          "type": "apply_mob_effect_to_target",
+          "effect": "minecraft:weakness",
+          "duration": 100,
+          "amplifier": 0,
+          "tooltip": {
+            "enabled": false
+          }
+        }
+      ]
+    },
+    "ntal:blood_silver_axe": {
+      "effects": [
+        {
+          "type": "extra_damage_to_undead",
+          "amount": 2,
+          "tooltip": {
+            "enabled": false
+          }
+        }
+      ]
+    },
+    "ntal:blood_silver_pickaxe": {
+      "effects": [
+        {
+          "type": "extra_damage_to_undead",
+          "amount": 2,
+          "tooltip": {
+            "enabled": false
+          }
+        }
+      ]
+    },
+    "ntal:blood_silver_shovel": {
+      "effects": [
+        {
+          "type": "extra_damage_to_undead",
+          "amount": 2,
+          "tooltip": {
+            "enabled": false
+          }
+        }
+      ]
+    },
+    "ntal:blood_silver_hoe": {
+      "effects": [
+        {
+          "type": "extra_damage_to_undead",
+          "amount": 2,
+          "tooltip": {
+            "enabled": false
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,7 +1,9 @@
 package net.ntal.ntal;
 
 import net.ntal.ntal.init.component.type.ModDataComponents;
+import net.ntal.ntal.init.data.provider.recipe.NtalBrewingRecipes;
 import net.ntal.ntal.init.registry.*;
+import net.ntal.ntal.network.EmptyWhipSweepPayload;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 
@@ -45,6 +47,7 @@ public class NtalMod {
 
 	public NtalMod(IEventBus modEventBus) {
 		NeoForge.EVENT_BUS.register(this);
+		NeoForge.EVENT_BUS.addListener(NtalBrewingRecipes::register);
 		modEventBus.addListener(this::registerNetworking);
         ModDataComponents.DATA_COMPONENT_TYPES.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
@@ -53,6 +56,12 @@ public class NtalMod {
         ModCreativeTabs.CREATIVE_TABS.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
+        ModParticles.PARTICLE_TYPES.register(modEventBus);
+        NtalMod.addNetworkMessage(
+                EmptyWhipSweepPayload.TYPE,
+                EmptyWhipSweepPayload.STREAM_CODEC,
+                EmptyWhipSweepPayload::handle
+        );
 	}
 
 	private static boolean networkingRegistered = false;
