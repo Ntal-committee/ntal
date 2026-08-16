@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ntal:block/chiseled_shale_bircks_slab"
+    },
+    "type=double": {
+      "model": "ntal:block/chiseled_shale_bircks"
+    },
+    "type=top": {
+      "model": "ntal:block/chiseled_shale_bircks_slab_top"
+    }
+  }
+}

@@ -15,7 +15,6 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.level.Level;
 import net.ntal.ntal.common.item.tools.WhipItem;
-import net.ntal.ntal.init.properties.WhipProperties;
 import net.ntal.ntal.init.registry.ModArmorMaterials;
 
 import java.util.List;
@@ -40,8 +39,7 @@ public class BloodSilverWhipItem extends WhipItem {
                                 .add(Attributes.ATTACK_SPEED,
                                         new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.8, AttributeModifier.Operation.ADD_VALUE),
                                         EquipmentSlotGroup.MAINHAND)
-                                .build()),
-                new WhipProperties(1.5F));
+                                .build()));
     }
 
     @Override

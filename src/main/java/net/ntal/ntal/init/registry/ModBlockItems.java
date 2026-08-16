@@ -2,6 +2,8 @@ package net.ntal.ntal.init.registry;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.ntal.ntal.NtalMod;
@@ -71,4 +73,45 @@ public class ModBlockItems {
             BLOCK_ITEMS.registerSimpleBlockItem("large_stemnquartz_bud", ModBlocks.LARGE_STEMQUARTZ_BUD::get);
     public static final DeferredItem<BlockItem> STEMQUARTZ_BUD =
             BLOCK_ITEMS.registerSimpleBlockItem("stemnquartz_bud", ModBlocks.STEMQUARTZ_BUD::get);
+
+    public static final DeferredItem<BlockItem> TOUGHNESS_BILLET = item("toughness_billet", ModBlocks.TOUGHNESS_BILLET);
+    public static final DeferredItem<BlockItem> TOUGHNESS_SAND_BLOCK = item("toughness_sand_block", ModBlocks.TOUGHNESS_SAND_BLOCK);
+    public static final DeferredItem<BlockItem> SLAG_BLOCK = item("slag_block", ModBlocks.SLAG_BLOCK);
+    public static final DeferredItem<BlockItem> POLISHED_SHALE = item("polished_shale", ModBlocks.POLISHED_SHALE);
+    public static final DeferredItem<BlockItem> SHALE_BRICKS = item("shale_bricks", ModBlocks.SHALE_BRICKS);
+    public static final DeferredItem<BlockItem> CHISELED_SHALE_BRICKS = item("chiseled_shale_bircks", ModBlocks.CHISELED_SHALE_BRICKS);
+    public static final DeferredItem<BlockItem> POLISHED_DENSE_SHALE = item("polished_dense_shale", ModBlocks.POLISHED_DENSE_SHALE);
+    public static final DeferredItem<BlockItem> DENSE_SHALE_BRICKS = item("dense_shale_bircks", ModBlocks.DENSE_SHALE_BRICKS);
+    public static final DeferredItem<BlockItem> CHISELED_DENSE_SHALE_BRICKS = item("chiseled_dense_shale_bircks", ModBlocks.CHISELED_DENSE_SHALE_BRICKS);
+    public static final DeferredItem<BlockItem> TRACE_FOSSIL = item("trace_fossil", ModBlocks.TRACE_FOSSIL);
+    public static final DeferredItem<BlockItem> TEMPERED_GLASS = item("tempered_glass", ModBlocks.TEMPERED_GLASS);
+
+    public static final DeferredItem<BlockItem> SHALE_STAIRS = item("shale_stairs", ModBlocks.SHALE_STAIRS);
+    public static final DeferredItem<BlockItem> SHALE_SLAB = item("shale_slab", ModBlocks.SHALE_SLAB);
+    public static final DeferredItem<BlockItem> SHALE_WALL = item("shale_wall", ModBlocks.SHALE_WALL);
+    public static final DeferredItem<BlockItem> POLISHED_SHALE_STAIRS = item("polished_shale_stairs", ModBlocks.POLISHED_SHALE_STAIRS);
+    public static final DeferredItem<BlockItem> POLISHED_SHALE_SLAB = item("polished_shale_slab", ModBlocks.POLISHED_SHALE_SLAB);
+    public static final DeferredItem<BlockItem> POLISHED_SHALE_WALL = item("polished_shale_wall", ModBlocks.POLISHED_SHALE_WALL);
+    public static final DeferredItem<BlockItem> SHALE_BRICKS_STAIRS = item("shale_bricks_stairs", ModBlocks.SHALE_BRICKS_STAIRS);
+    public static final DeferredItem<BlockItem> SHALE_BRICKS_SLAB = item("shale_bricks_slab", ModBlocks.SHALE_BRICKS_SLAB);
+    public static final DeferredItem<BlockItem> SHALE_BRICKS_WALL = item("shale_bricks_wall", ModBlocks.SHALE_BRICKS_WALL);
+    public static final DeferredItem<BlockItem> CHISELED_SHALE_BRICKS_STAIRS = item("chiseled_shale_bircks_stairs", ModBlocks.CHISELED_SHALE_BRICKS_STAIRS);
+    public static final DeferredItem<BlockItem> CHISELED_SHALE_BRICKS_SLAB = item("chiseled_shale_bircks_slab", ModBlocks.CHISELED_SHALE_BRICKS_SLAB);
+    public static final DeferredItem<BlockItem> CHISELED_SHALE_BRICKS_WALL = item("chiseled_shale_bircks_wall", ModBlocks.CHISELED_SHALE_BRICKS_WALL);
+    public static final DeferredItem<BlockItem> DENSE_SHALE_STAIRS = item("dense_shale_stairs", ModBlocks.DENSE_SHALE_STAIRS);
+    public static final DeferredItem<BlockItem> DENSE_SHALE_SLAB = item("dense_shale_slab", ModBlocks.DENSE_SHALE_SLAB);
+    public static final DeferredItem<BlockItem> DENSE_SHALE_WALL = item("dense_shale_wall", ModBlocks.DENSE_SHALE_WALL);
+    public static final DeferredItem<BlockItem> POLISHED_DENSE_SHALE_STAIRS = item("polished_dense_shale_stairs", ModBlocks.POLISHED_DENSE_SHALE_STAIRS);
+    public static final DeferredItem<BlockItem> POLISHED_DENSE_SHALE_SLAB = item("polished_dense_shale_slab", ModBlocks.POLISHED_DENSE_SHALE_SLAB);
+    public static final DeferredItem<BlockItem> POLISHED_DENSE_SHALE_WALL = item("polished_dense_shale_wall", ModBlocks.POLISHED_DENSE_SHALE_WALL);
+    public static final DeferredItem<BlockItem> DENSE_SHALE_BRICKS_STAIRS = item("dense_shale_bircks_stairs", ModBlocks.DENSE_SHALE_BRICKS_STAIRS);
+    public static final DeferredItem<BlockItem> DENSE_SHALE_BRICKS_SLAB = item("dense_shale_bircks_slab", ModBlocks.DENSE_SHALE_BRICKS_SLAB);
+    public static final DeferredItem<BlockItem> DENSE_SHALE_BRICKS_WALL = item("dense_shale_bircks_wall", ModBlocks.DENSE_SHALE_BRICKS_WALL);
+    public static final DeferredItem<BlockItem> CHISELED_DENSE_SHALE_BRICKS_STAIRS = item("chiseled_dense_shale_bircks_stairs", ModBlocks.CHISELED_DENSE_SHALE_BRICKS_STAIRS);
+    public static final DeferredItem<BlockItem> CHISELED_DENSE_SHALE_BRICKS_SLAB = item("chiseled_dense_shale_bircks_slab", ModBlocks.CHISELED_DENSE_SHALE_BRICKS_SLAB);
+    public static final DeferredItem<BlockItem> CHISELED_DENSE_SHALE_BRICKS_WALL = item("chiseled_dense_shale_bircks_wall", ModBlocks.CHISELED_DENSE_SHALE_BRICKS_WALL);
+
+    private static DeferredItem<BlockItem> item(String name, DeferredBlock<? extends Block> block) {
+        return BLOCK_ITEMS.registerSimpleBlockItem(name, block::get);
+    }
 }

@@ -4,6 +4,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.ntal.ntal.init.registry.ModBlockItems;
 import net.ntal.ntal.init.registry.ModItems;
 
 /**
@@ -17,6 +18,79 @@ final class NtalCookingRecipes {
     static void generate(NtalRecipeProvider provider) {
         silverIngotFromRaw(provider);
         bloodSilverIngotFromActiveRaw(provider);
+        toughnessIngotFromBillet(provider);
+        temperedGlassFromSand(provider);
+        crabMeatCooking(provider);
+    }
+
+    private static void crabMeatCooking(NtalRecipeProvider provider) {
+        SimpleCookingRecipeBuilder.smelting(
+                        Ingredient.of(ModItems.CRAB_MEAT.get()),
+                        RecipeCategory.FOOD,
+                        CookingBookCategory.MISC,
+                        ModItems.COOKED_CRAB_MEAT.get(),
+                        0.35F,
+                        200
+                )
+                .unlockedBy("has_crab_meat", provider.hasItem(ModItems.CRAB_MEAT.get()))
+                .save(provider.output(), NtalRecipeProvider.key("cooked_crab_meat_from_smelting"));
+
+        SimpleCookingRecipeBuilder.smoking(
+                        Ingredient.of(ModItems.CRAB_MEAT.get()),
+                        RecipeCategory.FOOD,
+                        ModItems.COOKED_CRAB_MEAT.get(),
+                        0.35F,
+                        100
+                )
+                .unlockedBy("has_crab_meat", provider.hasItem(ModItems.CRAB_MEAT.get()))
+                .save(provider.output(), NtalRecipeProvider.key("cooked_crab_meat_from_smoking"));
+
+        SimpleCookingRecipeBuilder.campfireCooking(
+                        Ingredient.of(ModItems.CRAB_MEAT.get()),
+                        RecipeCategory.FOOD,
+                        ModItems.COOKED_CRAB_MEAT.get(),
+                        0.35F,
+                        600
+                )
+                .unlockedBy("has_crab_meat", provider.hasItem(ModItems.CRAB_MEAT.get()))
+                .save(provider.output(), NtalRecipeProvider.key("cooked_crab_meat_from_campfire"));
+    }
+
+    private static void toughnessIngotFromBillet(NtalRecipeProvider provider) {
+        SimpleCookingRecipeBuilder.smelting(
+                        Ingredient.of(ModBlockItems.TOUGHNESS_BILLET.get()),
+                        RecipeCategory.MISC,
+                        CookingBookCategory.MISC,
+                        ModItems.TOUGHNESS_INGOT.get(),
+                        0.7F,
+                        200
+                )
+                .unlockedBy("has_toughness_billet", provider.hasItem(ModBlockItems.TOUGHNESS_BILLET.get()))
+                .save(provider.output(), NtalRecipeProvider.key("toughness_ingot_from_smelting"));
+
+        SimpleCookingRecipeBuilder.blasting(
+                        Ingredient.of(ModBlockItems.TOUGHNESS_BILLET.get()),
+                        RecipeCategory.MISC,
+                        CookingBookCategory.MISC,
+                        ModItems.TOUGHNESS_INGOT.get(),
+                        0.7F,
+                        100
+                )
+                .unlockedBy("has_toughness_billet", provider.hasItem(ModBlockItems.TOUGHNESS_BILLET.get()))
+                .save(provider.output(), NtalRecipeProvider.key("toughness_ingot_from_blasting"));
+    }
+
+    private static void temperedGlassFromSand(NtalRecipeProvider provider) {
+        SimpleCookingRecipeBuilder.smelting(
+                        Ingredient.of(ModBlockItems.STEMQUARTZ_SAND.get()),
+                        RecipeCategory.BUILDING_BLOCKS,
+                        CookingBookCategory.BLOCKS,
+                        ModBlockItems.TEMPERED_GLASS.get(),
+                        0.1F,
+                        200
+                )
+                .unlockedBy("has_stemnquartz_sand", provider.hasItem(ModBlockItems.STEMQUARTZ_SAND.get()))
+                .save(provider.output(), NtalRecipeProvider.key("tempered_glass_from_smelting"));
     }
 
     private static void silverIngotFromRaw(NtalRecipeProvider provider) {

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs_inner",
+  "textures": {
+    "bottom": "ntal:block/building/polished_dense_shale",
+    "side": "ntal:block/building/polished_dense_shale",
+    "top": "ntal:block/building/polished_dense_shale"
+  }
+}

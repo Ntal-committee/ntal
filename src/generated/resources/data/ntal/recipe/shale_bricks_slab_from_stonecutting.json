@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "ntal:shale_bricks",
+  "result": {
+    "count": 2,
+    "id": "ntal:shale_bricks_slab"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "ntal:polished_shale",
+  "result": {
+    "id": "ntal:shale_bricks"
+  }
+}

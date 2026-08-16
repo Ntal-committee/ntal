@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "ntal:block/toughness_sand_block"
+    }
+  }
+}

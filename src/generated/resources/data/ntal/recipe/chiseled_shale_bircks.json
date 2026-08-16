@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "ntal:shale_bricks_slab"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "ntal:chiseled_shale_bircks"
+  }
+}

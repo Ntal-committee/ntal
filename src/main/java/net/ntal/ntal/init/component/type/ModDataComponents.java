@@ -6,6 +6,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.ntal.ntal.init.properties.WhipProperties;
 
 /**
  * 数据组件类型注册
@@ -53,6 +54,38 @@ public class ModDataComponents {
                     () -> DataComponentType.<ToughnessSetBonus>builder()
                             .persistent(ToughnessSetBonus.CODEC)
                             .networkSynchronized(ToughnessSetBonus.STREAM_CODEC)
+                            .build()
+            );
+
+    // ============================================================
+    // 三、鞭子系统组件
+    // ============================================================
+
+    /**
+     * 鞭子属性
+     * 存储距离、横扫角度、伤害系数等数据驱动配置
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<WhipProperties>> WHIP_PROPERTIES =
+            DATA_COMPONENT_TYPES.register("whip_properties",
+                    () -> DataComponentType.<WhipProperties>builder()
+                            .persistent(WhipProperties.CODEC)
+                            .networkSynchronized(WhipProperties.STREAM_CODEC)
+                            .build()
+            );
+
+    // ============================================================
+    // 四、特殊武器组件
+    // ============================================================
+
+    /**
+     * 硝青爆破锤状态
+     * 存储连击、阴燃状态等数据驱动配置
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<NitreBlastHammerState>> NITRE_BLAST_HAMMER_STATE =
+            DATA_COMPONENT_TYPES.register("nitre_blast_hammer_state",
+                    () -> DataComponentType.<NitreBlastHammerState>builder()
+                            .persistent(NitreBlastHammerState.CODEC)
+                            .networkSynchronized(NitreBlastHammerState.STREAM_CODEC)
                             .build()
             );
 }

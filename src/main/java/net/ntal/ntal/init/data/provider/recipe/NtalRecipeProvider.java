@@ -7,8 +7,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
@@ -53,6 +56,35 @@ public class NtalRecipeProvider extends RecipeProvider {
 
     public Criterion<?> hasItem(ItemLike item) {
         return has(item);
+    }
+
+    public void stairs(String name, ItemLike result, ItemLike base) {
+        stairBuilder(result, Ingredient.of(base))
+                .unlockedBy("has_" + name, has(base))
+                .save(output, key(name));
+    }
+
+    public void slab(String name, ItemLike result, ItemLike base) {
+        slabBuilder(RecipeCategory.BUILDING_BLOCKS, result, Ingredient.of(base))
+                .unlockedBy("has_" + name, has(base))
+                .save(output, key(name));
+    }
+
+    public void wall(String name, ItemLike result, ItemLike base) {
+        wallBuilder(RecipeCategory.BUILDING_BLOCKS, result, Ingredient.of(base))
+                .unlockedBy("has_" + name, has(base))
+                .save(output, key(name));
+    }
+
+    public void stonecutting(String name, ItemLike base, ItemLike result, int count) {
+        SingleItemRecipeBuilder.stonecutting(
+                        Ingredient.of(base),
+                        RecipeCategory.BUILDING_BLOCKS,
+                        result,
+                        count
+                )
+                .unlockedBy("has_" + name, has(base))
+                .save(output, key(name));
     }
 
     public static ResourceKey<Recipe<?>> key(String name) {

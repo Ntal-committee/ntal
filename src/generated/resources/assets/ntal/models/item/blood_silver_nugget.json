@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ntal:item/resource/bloodsilver/blood_silver_nugget"
+    "layer0": "ntal:item/resource/blood_silver_nugget"
   }
 }

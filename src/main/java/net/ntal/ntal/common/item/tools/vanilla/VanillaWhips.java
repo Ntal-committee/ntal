@@ -12,7 +12,6 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.component.Weapon;
 import net.ntal.ntal.common.item.tools.WhipItem;
-import net.ntal.ntal.init.properties.WhipProperties;
 
 import java.util.List;
 
@@ -32,7 +31,7 @@ public class VanillaWhips {
 
     private static class VanillaWhipItem extends WhipItem {
 
-        private VanillaWhipItem(Item.Properties properties, ToolMaterial material, float coefficient) {
+        private VanillaWhipItem(Item.Properties properties, ToolMaterial material) {
             super(properties
                             .durability(material.durability())
                             .repairable(material.repairItems())
@@ -54,44 +53,43 @@ public class VanillaWhips {
                                                     AttributeModifier.Operation.ADD_VALUE
                                             ),
                                             EquipmentSlotGroup.MAINHAND)
-                                    .build()),
-                    new WhipProperties(coefficient));
+                                    .build()));
         }
     }
 
     public static final class LeatherWhipItem extends VanillaWhipItem {
         public LeatherWhipItem(Item.Properties properties) {
-            super(properties, LEATHER, 0.8F);
+            super(properties, LEATHER);
         }
     }
 
     public static final class StoneWhipItem extends VanillaWhipItem {
         public StoneWhipItem(Item.Properties properties) {
-            super(properties, ToolMaterial.STONE, 1.0F);
+            super(properties, ToolMaterial.STONE);
         }
     }
 
     public static final class IronWhipItem extends VanillaWhipItem {
         public IronWhipItem(Item.Properties properties) {
-            super(properties, ToolMaterial.IRON, 1.25F);
+            super(properties, ToolMaterial.IRON);
         }
     }
 
     public static final class GoldenWhipItem extends VanillaWhipItem {
         public GoldenWhipItem(Item.Properties properties) {
-            super(properties, ToolMaterial.GOLD, 1.0F);
+            super(properties, ToolMaterial.GOLD);
         }
     }
 
     public static final class DiamondWhipItem extends VanillaWhipItem {
         public DiamondWhipItem(Item.Properties properties) {
-            super(properties, ToolMaterial.DIAMOND, 1.5F);
+            super(properties, ToolMaterial.DIAMOND);
         }
     }
 
     public static final class NetheriteWhipItem extends VanillaWhipItem {
         public NetheriteWhipItem(Item.Properties properties) {
-            super(properties, ToolMaterial.NETHERITE, 1.8F);
+            super(properties, ToolMaterial.NETHERITE);
         }
     }
 }

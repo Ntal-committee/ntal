@@ -2,6 +2,7 @@ package net.ntal.ntal.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.AttackSweepParticle;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
@@ -32,6 +33,10 @@ public final class NtalClientEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.SKATEBOARD.get(), SkateboardRenderer::new);
+        event.registerEntityRenderer(
+                ModEntities.NITRE_BLAST_HAMMER.get(),
+                context -> new ThrownItemRenderer<>(context, 0.9F, false)
+        );
     }
 
     @SubscribeEvent

@@ -6,6 +6,8 @@ import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import net.ntal.ntal.init.registry.ModBlockItems;
+import net.ntal.ntal.init.registry.ModBlocks;
 import net.ntal.ntal.init.registry.ModItems;
 
 import java.util.ArrayList;
@@ -132,6 +134,84 @@ final class NtalCraftingRecipes {
         bloodSilverTemplateCopy(provider);
         bloodSilverIngotToNugget(provider);
         bloodSilverNuggetToIngot(provider);
+        cyanGunpowder(provider);
+        crabCeviche(provider);
+        toughnessBillet(provider);
+        slagBlock(provider);
+        buildingBlocks(provider);
+    }
+
+    private static void toughnessBillet(NtalRecipeProvider provider) {
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.MISC, ModBlockItems.TOUGHNESS_BILLET.get())
+                .pattern("X#X")
+                .pattern("#X#")
+                .pattern("X#X")
+                .define('X', ModItems.TOUGHNESS_SAND.get())
+                .define('#', ModBlockItems.SLAG_BLOCK.get())
+                .unlockedBy("has_toughness_sand", provider.hasItem(ModItems.TOUGHNESS_SAND.get()))
+                .save(provider.output(), NtalRecipeProvider.key("toughness_billet"));
+    }
+
+    private static void slagBlock(NtalRecipeProvider provider) {
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.BUILDING_BLOCKS, ModBlockItems.SLAG_BLOCK.get())
+                .pattern("##")
+                .pattern("##")
+                .define('#', ModItems.SLAG.get())
+                .unlockedBy("has_slag", provider.hasItem(ModItems.SLAG.get()))
+                .save(provider.output(), NtalRecipeProvider.key("slag_block"));
+    }
+
+    private static void buildingBlocks(NtalRecipeProvider provider) {
+        shaped4(provider, ModBlockItems.POLISHED_SHALE.get(), ModBlockItems.SHALE.get(), "polished_shale");
+        shaped4(provider, ModBlockItems.SHALE_BRICKS.get(), ModBlockItems.POLISHED_SHALE.get(), "shale_bricks");
+        slabPair(provider, ModBlockItems.CHISELED_SHALE_BRICKS.get(), ModBlockItems.SHALE_BRICKS_SLAB.get(), "chiseled_shale_bircks");
+
+        shaped4(provider, ModBlockItems.POLISHED_DENSE_SHALE.get(), ModBlockItems.DENSE_SHALE.get(), "polished_dense_shale");
+        shaped4(provider, ModBlockItems.DENSE_SHALE_BRICKS.get(), ModBlockItems.POLISHED_DENSE_SHALE.get(), "dense_shale_bircks");
+        slabPair(provider, ModBlockItems.CHISELED_DENSE_SHALE_BRICKS.get(), ModBlockItems.DENSE_SHALE_BRICKS_SLAB.get(), "chiseled_dense_shale_bircks");
+
+        String[] names = {
+                "shale", "polished_shale", "shale_bricks", "chiseled_shale_bircks",
+                "dense_shale", "polished_dense_shale", "dense_shale_bircks", "chiseled_dense_shale_bircks"
+        };
+        ItemLike[] bases = {
+                ModBlockItems.SHALE, ModBlockItems.POLISHED_SHALE, ModBlockItems.SHALE_BRICKS, ModBlockItems.CHISELED_SHALE_BRICKS,
+                ModBlockItems.DENSE_SHALE, ModBlockItems.POLISHED_DENSE_SHALE, ModBlockItems.DENSE_SHALE_BRICKS, ModBlockItems.CHISELED_DENSE_SHALE_BRICKS
+        };
+        ItemLike[] stairs = {
+                ModBlockItems.SHALE_STAIRS, ModBlockItems.POLISHED_SHALE_STAIRS, ModBlockItems.SHALE_BRICKS_STAIRS, ModBlockItems.CHISELED_SHALE_BRICKS_STAIRS,
+                ModBlockItems.DENSE_SHALE_STAIRS, ModBlockItems.POLISHED_DENSE_SHALE_STAIRS, ModBlockItems.DENSE_SHALE_BRICKS_STAIRS, ModBlockItems.CHISELED_DENSE_SHALE_BRICKS_STAIRS
+        };
+        ItemLike[] slabs = {
+                ModBlockItems.SHALE_SLAB, ModBlockItems.POLISHED_SHALE_SLAB, ModBlockItems.SHALE_BRICKS_SLAB, ModBlockItems.CHISELED_SHALE_BRICKS_SLAB,
+                ModBlockItems.DENSE_SHALE_SLAB, ModBlockItems.POLISHED_DENSE_SHALE_SLAB, ModBlockItems.DENSE_SHALE_BRICKS_SLAB, ModBlockItems.CHISELED_DENSE_SHALE_BRICKS_SLAB
+        };
+        ItemLike[] walls = {
+                ModBlockItems.SHALE_WALL, ModBlockItems.POLISHED_SHALE_WALL, ModBlockItems.SHALE_BRICKS_WALL, ModBlockItems.CHISELED_SHALE_BRICKS_WALL,
+                ModBlockItems.DENSE_SHALE_WALL, ModBlockItems.POLISHED_DENSE_SHALE_WALL, ModBlockItems.DENSE_SHALE_BRICKS_WALL, ModBlockItems.CHISELED_DENSE_SHALE_BRICKS_WALL
+        };
+        for (int i = 0; i < names.length; i++) {
+            provider.stairs(names[i] + "_stairs", stairs[i], bases[i]);
+            provider.slab(names[i] + "_slab", slabs[i], bases[i]);
+            provider.wall(names[i] + "_wall", walls[i], bases[i]);
+        }
+    }
+
+    private static void shaped4(NtalRecipeProvider provider, ItemLike result, ItemLike ingredient, String name) {
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.BUILDING_BLOCKS, result)
+                .pattern("##")
+                .pattern("##")
+                .define('#', ingredient)
+                .unlockedBy("has_" + name, provider.hasItem(ingredient))
+                .save(provider.output(), NtalRecipeProvider.key(name));
+    }
+
+    private static void slabPair(NtalRecipeProvider provider, ItemLike result, ItemLike slab, String name) {
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.BUILDING_BLOCKS, result)
+                .pattern("##")
+                .define('#', slab)
+                .unlockedBy("has_" + name, provider.hasItem(slab))
+                .save(provider.output(), NtalRecipeProvider.key(name));
     }
 
     private static void voidCanvas(NtalRecipeProvider provider) {
@@ -141,6 +221,22 @@ final class NtalCraftingRecipes {
                 .define('L', ModItems.VOID_NETTLE_LEAF.get())
                 .unlockedBy("has_void_nettle_leaf", provider.hasItem(ModItems.VOID_NETTLE_LEAF.get()))
                 .save(provider.output(), NtalRecipeProvider.key("void_canvas"));
+    }
+
+    private static void cyanGunpowder(NtalRecipeProvider provider) {
+        ShapelessRecipeBuilder.shapeless(provider.items(), RecipeCategory.MISC, ModItems.CYAN_GUNPOWDER.get(), 2)
+                .requires(ModItems.NITRE.get())
+                .requires(Items.GUNPOWDER, 2)
+                .unlockedBy("has_nitre", provider.hasItem(ModItems.NITRE.get()))
+                .save(provider.output(), NtalRecipeProvider.key("cyan_gunpowder"));
+    }
+
+    private static void crabCeviche(NtalRecipeProvider provider) {
+        ShapelessRecipeBuilder.shapeless(provider.items(), RecipeCategory.FOOD, ModItems.CRAB_CEVICHE.get())
+                .requires(ModItems.THORNY_ORANGE.get())
+                .requires(ModItems.CRAB_MEAT.get())
+                .unlockedBy("has_crab_meat", provider.hasItem(ModItems.CRAB_MEAT.get()))
+                .save(provider.output(), NtalRecipeProvider.key("crab_ceviche"));
     }
 
     private static void skateboard(NtalRecipeProvider provider) {

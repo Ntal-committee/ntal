@@ -1,31 +1,39 @@
 package net.ntal.ntal.init.properties;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.component.AttackRange;
 
-public class WhipProperties {
-    private final float materialDamageMultiplier;
-    // 以下由基类统一设定，子类不用管
-    private final float sweepAngle = 120.0F;          // 更广的扇形范围
-    private final float minRange = 2.0F;              // 最小攻击距离
-    private final float maxRange = 5.0F;              // 最大攻击距离
-    private final float minCreativeRange = 1.0F;      // 创造模式最小攻击距离
-    private final float maxCreativeRange = 7.0F;      // 创造模式最大攻击距离
-    private final float minDistanceFactor = 0.5F;     // 最近处伤害系数
-    private final float maxDistanceFactor = 1.0F;     // 最远处伤害系数
-    private final float totalDamageCap = 5.0F;        // 极限总伤常量
-    public WhipProperties(float materialDamageMultiplier) {
-        this.materialDamageMultiplier = materialDamageMultiplier;
+public record WhipProperties(
+        float materialDamageMultiplier,  // 材料伤害系数
+        float sweepAngle,                // 横扫扇形角度
+        float minRange,                  // 最小攻击距离
+        float maxRange,                  // 最大攻击距离
+        float minCreativeRange,          // 创造模式最小攻击距离
+        float maxCreativeRange,          // 创造模式最大攻击距离
+        float minDistanceFactor,         // 最近处伤害系数
+        float maxDistanceFactor,         // 最远处伤害系数
+        float totalDamageCap             // 极限总伤常量
+) {
+
+    public static WhipProperties withDamageMultiplier(float materialDamageMultiplier) {
+        return new WhipProperties(
+                materialDamageMultiplier,
+                120.0F,
+                2.0F,
+                5.0F,
+                1.0F,
+                7.0F,
+                0.5F,
+                1.0F,
+                5.0F
+        );
     }
 
-    public float materialDamageMultiplier() {
-        return materialDamageMultiplier;
-    }
-
-    public float sweepAngle() {
-        return sweepAngle;
-    }
-
-    public AttackRange attackRange() {
+    public AttackRange toAttackRange() {
         return new AttackRange(
                 minRange,
                 maxRange,
@@ -59,4 +67,29 @@ public class WhipProperties {
     public float totalDamageLimit(float attackDamage) {
         return totalDamageCap * attackDamage * materialDamageMultiplier;
     }
+
+    public static final Codec<WhipProperties> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.FLOAT.fieldOf("material_damage_multiplier").forGetter(WhipProperties::materialDamageMultiplier),
+            Codec.FLOAT.fieldOf("sweep_angle").forGetter(WhipProperties::sweepAngle),
+            Codec.FLOAT.fieldOf("min_range").forGetter(WhipProperties::minRange),
+            Codec.FLOAT.fieldOf("max_range").forGetter(WhipProperties::maxRange),
+            Codec.FLOAT.fieldOf("min_creative_range").forGetter(WhipProperties::minCreativeRange),
+            Codec.FLOAT.fieldOf("max_creative_range").forGetter(WhipProperties::maxCreativeRange),
+            Codec.FLOAT.fieldOf("min_distance_factor").forGetter(WhipProperties::minDistanceFactor),
+            Codec.FLOAT.fieldOf("max_distance_factor").forGetter(WhipProperties::maxDistanceFactor),
+            Codec.FLOAT.fieldOf("total_damage_cap").forGetter(WhipProperties::totalDamageCap)
+    ).apply(instance, WhipProperties::new));
+
+    public static final StreamCodec<ByteBuf, WhipProperties> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.FLOAT, WhipProperties::materialDamageMultiplier,
+            ByteBufCodecs.FLOAT, WhipProperties::sweepAngle,
+            ByteBufCodecs.FLOAT, WhipProperties::minRange,
+            ByteBufCodecs.FLOAT, WhipProperties::maxRange,
+            ByteBufCodecs.FLOAT, WhipProperties::minCreativeRange,
+            ByteBufCodecs.FLOAT, WhipProperties::maxCreativeRange,
+            ByteBufCodecs.FLOAT, WhipProperties::minDistanceFactor,
+            ByteBufCodecs.FLOAT, WhipProperties::maxDistanceFactor,
+            ByteBufCodecs.FLOAT, WhipProperties::totalDamageCap,
+            WhipProperties::new
+    );
 }

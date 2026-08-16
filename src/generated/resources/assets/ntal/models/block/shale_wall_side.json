@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_side",
+  "textures": {
+    "particle": "ntal:block/nature/shale",
+    "wall": "ntal:block/nature/shale"
+  }
+}

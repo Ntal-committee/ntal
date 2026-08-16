@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "ntal:chiseled_dense_shale_bircks",
+  "result": {
+    "id": "ntal:chiseled_dense_shale_bircks_stairs"
+  }
+}

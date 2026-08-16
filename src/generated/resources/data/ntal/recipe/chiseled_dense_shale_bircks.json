@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "ntal:dense_shale_bircks_slab"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "ntal:chiseled_dense_shale_bircks"
+  }
+}

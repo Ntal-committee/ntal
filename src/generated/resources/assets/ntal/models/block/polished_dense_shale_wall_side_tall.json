@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_side_tall",
+  "textures": {
+    "particle": "ntal:block/building/polished_dense_shale",
+    "wall": "ntal:block/building/polished_dense_shale"
+  }
+}

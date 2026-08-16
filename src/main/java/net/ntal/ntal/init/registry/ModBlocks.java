@@ -2,17 +2,26 @@ package net.ntal.ntal.init.registry;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.AmethystClusterBlock;
+import net.minecraft.world.level.block.MagmaBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.ntal.ntal.NtalMod;
 import net.ntal.ntal.common.block.BuddingStemnquartzBlock;
 import net.ntal.ntal.common.block.ClimbingVineEndStoneBlock;
 import net.ntal.ntal.common.block.StemquartzSandBlock;
+import net.ntal.ntal.common.block.TemperedGlassBlock;
+import net.ntal.ntal.common.block.TraceFossilBlock;
 import net.ntal.ntal.common.block.VoidNettleRootBlock;
 import net.ntal.ntal.common.block.VoidNettleStemBlock;
+
+import java.util.function.Supplier;
 
 public class ModBlocks {
 
@@ -118,6 +127,132 @@ public class ModBlocks {
             BLOCKS.registerBlock("stemnquartz_bud",
                     props -> new AmethystClusterBlock(7.0F, 3.0F, props),
                     () -> crystal());
+
+    public static final DeferredBlock<Block> TOUGHNESS_BILLET =
+            BLOCKS.registerSimpleBlock("toughness_billet",
+                    () -> BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_GRAY)
+                            .strength(2.0F)
+                            .sound(SoundType.STONE)
+                            .requiresCorrectToolForDrops());
+
+    public static final DeferredBlock<Block> TOUGHNESS_SAND_BLOCK =
+            BLOCKS.registerSimpleBlock("toughness_sand_block",
+                    () -> BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.SAND)
+                            .strength(0.5F)
+                            .sound(SoundType.SAND));
+
+    public static final DeferredBlock<MagmaBlock> SLAG_BLOCK =
+            BLOCKS.registerBlock("slag_block",
+                    MagmaBlock::new,
+                    () -> BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_BLACK)
+                            .strength(0.5F)
+                            .sound(SoundType.STONE)
+                            .lightLevel(state -> 3));
+
+    public static final DeferredBlock<Block> POLISHED_SHALE =
+            BLOCKS.registerSimpleBlock("polished_shale", () -> stone(1.5F, 6.0F));
+    public static final DeferredBlock<Block> SHALE_BRICKS =
+            BLOCKS.registerSimpleBlock("shale_bricks", () -> stone(1.5F, 6.0F));
+    public static final DeferredBlock<Block> CHISELED_SHALE_BRICKS =
+            BLOCKS.registerSimpleBlock("chiseled_shale_bircks", () -> stone(1.5F, 6.0F));
+
+    public static final DeferredBlock<Block> POLISHED_DENSE_SHALE =
+            BLOCKS.registerSimpleBlock("polished_dense_shale", () -> denseStone(3.0F, 6.0F));
+    public static final DeferredBlock<Block> DENSE_SHALE_BRICKS =
+            BLOCKS.registerSimpleBlock("dense_shale_bircks", () -> denseStone(3.0F, 6.0F));
+    public static final DeferredBlock<Block> CHISELED_DENSE_SHALE_BRICKS =
+            BLOCKS.registerSimpleBlock("chiseled_dense_shale_bircks", () -> denseStone(3.0F, 6.0F));
+
+    public static final DeferredBlock<TraceFossilBlock> TRACE_FOSSIL =
+            BLOCKS.registerBlock("trace_fossil",
+                    TraceFossilBlock::new,
+                    () -> BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.SAND)
+                            .strength(0.25F)
+                            .sound(SoundType.SUSPICIOUS_SAND)
+                            .pushReaction(PushReaction.DESTROY));
+
+    public static final DeferredBlock<TemperedGlassBlock> TEMPERED_GLASS =
+            BLOCKS.registerBlock("tempered_glass",
+                    TemperedGlassBlock::new,
+                    () -> BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                            .strength(30.0F, 1.2F)
+                            .requiresCorrectToolForDrops()
+                            .noOcclusion()
+                            .sound(SoundType.GLASS));
+
+    public static final DeferredBlock<StairBlock> SHALE_STAIRS =
+            stairs("shale_stairs", SHALE, () -> stone(1.5F, 6.0F));
+    public static final DeferredBlock<SlabBlock> SHALE_SLAB =
+            slab("shale_slab", () -> stone(1.5F, 6.0F));
+    public static final DeferredBlock<WallBlock> SHALE_WALL =
+            wall("shale_wall", () -> stone(1.5F, 6.0F));
+
+    public static final DeferredBlock<StairBlock> POLISHED_SHALE_STAIRS =
+            stairs("polished_shale_stairs", POLISHED_SHALE, () -> stone(1.5F, 6.0F));
+    public static final DeferredBlock<SlabBlock> POLISHED_SHALE_SLAB =
+            slab("polished_shale_slab", () -> stone(1.5F, 6.0F));
+    public static final DeferredBlock<WallBlock> POLISHED_SHALE_WALL =
+            wall("polished_shale_wall", () -> stone(1.5F, 6.0F));
+
+    public static final DeferredBlock<StairBlock> SHALE_BRICKS_STAIRS =
+            stairs("shale_bricks_stairs", SHALE_BRICKS, () -> stone(1.5F, 6.0F));
+    public static final DeferredBlock<SlabBlock> SHALE_BRICKS_SLAB =
+            slab("shale_bricks_slab", () -> stone(1.5F, 6.0F));
+    public static final DeferredBlock<WallBlock> SHALE_BRICKS_WALL =
+            wall("shale_bricks_wall", () -> stone(1.5F, 6.0F));
+
+    public static final DeferredBlock<StairBlock> CHISELED_SHALE_BRICKS_STAIRS =
+            stairs("chiseled_shale_bircks_stairs", CHISELED_SHALE_BRICKS, () -> stone(1.5F, 6.0F));
+    public static final DeferredBlock<SlabBlock> CHISELED_SHALE_BRICKS_SLAB =
+            slab("chiseled_shale_bircks_slab", () -> stone(1.5F, 6.0F));
+    public static final DeferredBlock<WallBlock> CHISELED_SHALE_BRICKS_WALL =
+            wall("chiseled_shale_bircks_wall", () -> stone(1.5F, 6.0F));
+
+    public static final DeferredBlock<StairBlock> DENSE_SHALE_STAIRS =
+            stairs("dense_shale_stairs", DENSE_SHALE, () -> denseStone(3.0F, 6.0F));
+    public static final DeferredBlock<SlabBlock> DENSE_SHALE_SLAB =
+            slab("dense_shale_slab", () -> denseStone(3.0F, 6.0F));
+    public static final DeferredBlock<WallBlock> DENSE_SHALE_WALL =
+            wall("dense_shale_wall", () -> denseStone(3.0F, 6.0F));
+
+    public static final DeferredBlock<StairBlock> POLISHED_DENSE_SHALE_STAIRS =
+            stairs("polished_dense_shale_stairs", POLISHED_DENSE_SHALE, () -> denseStone(3.0F, 6.0F));
+    public static final DeferredBlock<SlabBlock> POLISHED_DENSE_SHALE_SLAB =
+            slab("polished_dense_shale_slab", () -> denseStone(3.0F, 6.0F));
+    public static final DeferredBlock<WallBlock> POLISHED_DENSE_SHALE_WALL =
+            wall("polished_dense_shale_wall", () -> denseStone(3.0F, 6.0F));
+
+    public static final DeferredBlock<StairBlock> DENSE_SHALE_BRICKS_STAIRS =
+            stairs("dense_shale_bircks_stairs", DENSE_SHALE_BRICKS, () -> denseStone(3.0F, 6.0F));
+    public static final DeferredBlock<SlabBlock> DENSE_SHALE_BRICKS_SLAB =
+            slab("dense_shale_bircks_slab", () -> denseStone(3.0F, 6.0F));
+    public static final DeferredBlock<WallBlock> DENSE_SHALE_BRICKS_WALL =
+            wall("dense_shale_bircks_wall", () -> denseStone(3.0F, 6.0F));
+
+    public static final DeferredBlock<StairBlock> CHISELED_DENSE_SHALE_BRICKS_STAIRS =
+            stairs("chiseled_dense_shale_bircks_stairs", CHISELED_DENSE_SHALE_BRICKS, () -> denseStone(3.0F, 6.0F));
+    public static final DeferredBlock<SlabBlock> CHISELED_DENSE_SHALE_BRICKS_SLAB =
+            slab("chiseled_dense_shale_bircks_slab", () -> denseStone(3.0F, 6.0F));
+    public static final DeferredBlock<WallBlock> CHISELED_DENSE_SHALE_BRICKS_WALL =
+            wall("chiseled_dense_shale_bircks_wall", () -> denseStone(3.0F, 6.0F));
+
+    private static DeferredBlock<StairBlock> stairs(String name, DeferredBlock<? extends Block> base, Supplier<BlockBehaviour.Properties> properties) {
+        return BLOCKS.registerBlock(name, props -> new StairBlock(base.get().defaultBlockState(), props), properties);
+    }
+
+    private static DeferredBlock<SlabBlock> slab(String name, Supplier<BlockBehaviour.Properties> properties) {
+        return BLOCKS.registerBlock(name, SlabBlock::new, properties);
+    }
+
+    private static DeferredBlock<WallBlock> wall(String name, Supplier<BlockBehaviour.Properties> properties) {
+        return BLOCKS.registerBlock(name, WallBlock::new, properties);
+    }
+
     private static BlockBehaviour.Properties deepslate(float hardness, float resistance) {
         return BlockBehaviour.Properties.of()
                 .mapColor(MapColor.DEEPSLATE)

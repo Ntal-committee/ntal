@@ -1,6 +1,5 @@
 package net.ntal.ntal.common.item.tools;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -18,6 +17,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.ntal.ntal.init.component.type.ModDataComponents;
 import net.ntal.ntal.init.properties.WhipProperties;
 import net.ntal.ntal.init.registry.ModParticles;
 
@@ -34,15 +34,15 @@ public abstract class WhipItem extends Item {
         NeoForge.EVENT_BUS.addListener(WhipItem::onAttackEntity);
     }
 
-    private final WhipProperties whipProperties;
-
-    protected WhipItem(Properties properties, WhipProperties whipProperties) {
-        super(properties.component(DataComponents.ATTACK_RANGE, whipProperties.attackRange()));
-        this.whipProperties = whipProperties;
+    protected WhipItem(Properties properties) {
+        super(properties);
     }
 
-    public final WhipProperties getWhipProperties() {
-        return whipProperties;
+    public final WhipProperties getWhipProperties(ItemStack stack) {
+        return stack.getOrDefault(
+                ModDataComponents.WHIP_PROPERTIES.get(),
+                WhipProperties.withDamageMultiplier(1.0F)
+        );
     }
 
     @Override
@@ -106,8 +106,9 @@ public abstract class WhipItem extends Item {
             return;
         }
 
+        WhipProperties whipProperties = getWhipProperties(stack);
         AttackRange attackRange = player.getAttackRangeWith(stack);
-        List<LivingEntity> targets = findSweepTargets(player, attackRange);
+        List<LivingEntity> targets = findSweepTargets(player, attackRange, whipProperties);
         if (primaryTarget != null && !targets.contains(primaryTarget)) {
             targets.add(primaryTarget);
         }
@@ -188,7 +189,7 @@ public abstract class WhipItem extends Item {
         return 0.2F + attackStrengthScale * attackStrengthScale * 0.8F;
     }
 
-    private List<LivingEntity> findSweepTargets(Player player, AttackRange attackRange) {
+    private List<LivingEntity> findSweepTargets(Player player, AttackRange attackRange, WhipProperties whipProperties) {
         float maxReach = attackRange.effectiveMaxRange(player);
         AABB box = player.getBoundingBox().inflate(maxReach + 1.0, 2.0, maxReach + 1.0);
 

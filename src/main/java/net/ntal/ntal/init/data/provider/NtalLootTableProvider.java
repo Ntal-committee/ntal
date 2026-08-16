@@ -18,6 +18,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.ntal.ntal.NtalMod;
 import net.ntal.ntal.init.registry.ModBlocks;
@@ -65,6 +66,12 @@ public class NtalLootTableProvider extends LootTableProvider {
                     }
                 } else if (path.equals("stemnquartz_bud")) {
                     this.add(block, this::createStemnquartzBudDrops);
+                } else if (path.equals("toughness_sand_block")) {
+                    this.add(block, this::createToughnessSandDrops);
+                } else if (path.equals("slag_block")) {
+                    this.add(block, this::createSlagDrops);
+                } else if (path.equals("trace_fossil")) {
+                    this.add(block, noDrop());
                 } else if (path.equals("small_stemnquartz_bud")
                         || path.equals("large_stemnquartz_bud")
                         || path.equals("void_nettle_root")
@@ -114,6 +121,32 @@ public class NtalLootTableProvider extends LootTableProvider {
                                             this.registries.lookupOrThrow(Registries.ENCHANTMENT)
                                                     .getOrThrow(Enchantments.FORTUNE)
                                     ))
+                    )
+            );
+        }
+
+        private LootTable.Builder createToughnessSandDrops(Block block) {
+            return createSilkTouchDispatchTable(
+                    block,
+                    (LootPoolEntryContainer.Builder<?>) applyExplosionDecay(
+                            block,
+                            LootItem.lootTableItem(ModItems.TOUGHNESS_SAND.get())
+                                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 5.0F)))
+                                    .apply(ApplyBonusCount.addOreBonusCount(
+                                            this.registries.lookupOrThrow(Registries.ENCHANTMENT)
+                                                    .getOrThrow(Enchantments.FORTUNE)
+                                    ))
+                    )
+            );
+        }
+
+        private LootTable.Builder createSlagDrops(Block block) {
+            return createSilkTouchDispatchTable(
+                    block,
+                    (LootPoolEntryContainer.Builder<?>) applyExplosionDecay(
+                            block,
+                            LootItem.lootTableItem(ModItems.SLAG.get())
+                                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(4.0F)))
                     )
             );
         }

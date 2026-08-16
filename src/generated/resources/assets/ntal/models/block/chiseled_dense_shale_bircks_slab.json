@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "ntal:block/building/chiseled_dense_shale_bircks",
+    "side": "ntal:block/building/chiseled_dense_shale_bircks",
+    "top": "ntal:block/building/chiseled_dense_shale_bircks"
+  }
+}

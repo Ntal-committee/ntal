@@ -79,6 +79,8 @@ public class NtalModelProvider implements DataProvider {
                 flatItem(id, resourceTexture(id.getPath()));
             } else if (isTemplateItem(id.getPath())) {
                 flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/template/" + id.getPath())));
+            } else if (isFoodItem(id.getPath())) {
+                flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/food/" + id.getPath())));
             } else if (isMiscItem(id.getPath())) {
                 flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/misc/" + id.getPath())));
             } else {
@@ -112,7 +114,8 @@ public class NtalModelProvider implements DataProvider {
                 || path.equals("void_canvas")
                 || path.equals("ender_floating_skateboard")
                 || path.equals("nitre")
-                || path.equals("blood_bottle");
+                || path.equals("blood_bottle")
+                || path.equals("chlorine_gel_bottle");
     }
 
     private void basicItem(Item item, Identifier id) {
@@ -166,6 +169,7 @@ public class NtalModelProvider implements DataProvider {
 
     private static boolean isHandheld(String path) {
         return isVanillaWhip(path)
+                || path.equals("nitre_blast_hammer")
                 || path.startsWith("blood_silver_")
                 && (path.endsWith("_sword")
                 || path.endsWith("_pickaxe")
@@ -188,6 +192,8 @@ public class NtalModelProvider implements DataProvider {
             texturePath = "item/misc/" + path;
         } else if (isVanillaWhip(path)) {
             texturePath = "item/tools/vanilla/whip/" + path;
+        } else if (path.equals("nitre_blast_hammer")) {
+            texturePath = "item/tools/special/nitre_blast_hammer";
         } else {
             texturePath = "item/" + path;
         }
@@ -216,7 +222,15 @@ public class NtalModelProvider implements DataProvider {
                 || path.equals("blood_silver_nugget")
                 || path.equals("raw_blood_sliver")
                 || path.equals("active_raw_blood_sliver")
-                || path.equals("toughness_ingot");
+                || path.equals("toughness_ingot")
+                || path.equals("toughness_sand")
+                || path.equals("slag")
+                || path.equals("cyan_gunpowder")
+                || path.equals("blood_silver_ingot")
+                || path.equals("blood_silver_nugget")
+                || path.equals("active_raw_blood_sliver")
+                || path.equals("raw_blood_sliver")
+                ;//|| path.equals("")
     }
 
     private static boolean isTemplateItem(String path) {
@@ -225,12 +239,14 @@ public class NtalModelProvider implements DataProvider {
     }
 
     private static Material resourceTexture(String path) {
-        String sub = switch (path) {
-            case "silver_ingot" -> "silver/silver_ingot";
-            case "toughness_ingot" -> "toughness/toughness_ingot";
-            default -> "bloodsilver/" + path;
-        };
-        return new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/resource/" + sub));
+        return new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/resource/" + path));
+    }
+
+    private static boolean isFoodItem(String path) {
+        return path.equals("crab_meat")
+                || path.equals("cooked_crab_meat")
+                || path.equals("thorny_orange")
+                || path.equals("crab_ceviche");
     }
     private static boolean isCrossBlockItem(String path) {
         return path.equals("void_nettle_root")

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ntal:thorny_orange",
+    "ntal:crab_meat"
+  ],
+  "result": {
+    "id": "ntal:crab_ceviche"
+  }
+}

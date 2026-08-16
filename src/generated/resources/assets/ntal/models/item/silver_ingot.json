@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ntal:item/resource/silver/silver_ingot"
+    "layer0": "ntal:item/resource/silver_ingot"
   }
 }

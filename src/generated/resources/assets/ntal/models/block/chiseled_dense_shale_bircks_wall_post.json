@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "particle": "ntal:block/building/chiseled_dense_shale_bircks",
+    "wall": "ntal:block/building/chiseled_dense_shale_bircks"
+  }
+}

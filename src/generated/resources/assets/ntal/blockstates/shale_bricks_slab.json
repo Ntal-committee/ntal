@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ntal:block/shale_bricks_slab"
+    },
+    "type=double": {
+      "model": "ntal:block/shale_bricks"
+    },
+    "type=top": {
+      "model": "ntal:block/shale_bricks_slab_top"
+    }
+  }
+}

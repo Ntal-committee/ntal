@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ntal:block/polished_dense_shale_slab"
+    },
+    "type=double": {
+      "model": "ntal:block/polished_dense_shale"
+    },
+    "type=top": {
+      "model": "ntal:block/polished_dense_shale_slab_top"
+    }
+  }
+}

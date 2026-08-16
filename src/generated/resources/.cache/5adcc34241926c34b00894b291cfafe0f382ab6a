@@ -1,8 +1,10 @@
-// 26.1.2	2026-08-12T22:20:08.1918467	Ntal Tags
+// 26.1.2	2026-08-16T17:32:48.6353574	Ntal Tags
 ff123815ba19296e084cf0e925cc9082672aab9a data/minecraft/tags/block/end_stone.json
-2a1eb373c448ebb7026bfcea9fde391ca8f60d15 data/minecraft/tags/block/mineable/pickaxe.json
+c716f2e39947bb1c89bf0bad0d7d5f460c504ead data/minecraft/tags/block/mineable/pickaxe.json
+5e52ea4859ce450838074c949833bfba72b2ee7f data/minecraft/tags/block/mineable/shovel.json
+f7dd1def731385f7b8cdd010b131b44b92a1c6e6 data/minecraft/tags/block/needs_diamond_tool.json
 7af8f1f479fd409096b15c8e408dd5ab28acf9f8 data/minecraft/tags/block/needs_iron_tool.json
-2d018bed90ece3aa0b768eec98ffc12f97277332 data/minecraft/tags/block/needs_stone_tool.json
+682ccedefe5af0de8c9f1a9c9bc8fc530f79f649 data/minecraft/tags/block/needs_stone_tool.json
 345263197efeaf81bed17e35a8fd6f4f0a908a5b data/minecraft/tags/block/shears_mineable.json
 749df5b1025000a165fb90e5ed8cd7a3d0919b87 data/minecraft/tags/item/axes.json
 9b7720453fcaeb9de7dd27787b9bc0894e91dd52 data/minecraft/tags/item/chest_armor.json

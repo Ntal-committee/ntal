@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "ntal:item/resource/bloodsilver/active_raw_blood_sliver"
+    "layer0": "ntal:item/resource/active_raw_blood_sliver"
   }
 }

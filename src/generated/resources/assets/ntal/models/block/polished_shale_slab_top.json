@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "ntal:block/building/polished_shale",
+    "side": "ntal:block/building/polished_shale",
+    "top": "ntal:block/building/polished_shale"
+  }
+}
