@@ -267,6 +267,17 @@ public class NtalTagProvider implements DataProvider {
                                 ModBlocks.BLOOD_SILVER_ORE.get(),
                                 ModBlocks.DEEPSLATE_BLOOD_SILVER_ORE.get()
                         );
+                tag(BlockTags.WALLS)
+                        .add(
+                                ModBlocks.SHALE_WALL.get(),
+                                ModBlocks.POLISHED_SHALE_WALL.get(),
+                                ModBlocks.SHALE_BRICKS_WALL.get(),
+                                ModBlocks.CHISELED_SHALE_BRICKS_WALL.get(),
+                                ModBlocks.DENSE_SHALE_WALL.get(),
+                                ModBlocks.POLISHED_DENSE_SHALE_WALL.get(),
+                                ModBlocks.DENSE_SHALE_BRICKS_WALL.get(),
+                                ModBlocks.CHISELED_DENSE_SHALE_BRICKS_WALL.get()
+                        );
                 tag(BlockTags.MINEABLE_WITH_SHOVEL)
                         .add(
                                 ModBlocks.TOUGHNESS_SAND_BLOCK.get(),

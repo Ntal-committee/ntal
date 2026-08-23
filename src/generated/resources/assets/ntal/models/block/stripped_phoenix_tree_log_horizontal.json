@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "ntal:block/nature/stripped_phoenix_tree_log",
+    "side": "ntal:block/nature/stripped_phoenix_tree_log"
+  }
+}

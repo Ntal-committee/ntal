@@ -168,6 +168,7 @@ public class NtalLanguageProvider implements DataProvider {
             case "large_stemnquartz_bud" -> "大钢镁石英晶体";
             case "stemnquartz_bud" -> "钢镁石英晶体";
             case "stemnquartz" -> "钢镁石英";
+            case "stemnquartz_spear" -> "刚镁镗";
             case "nitre" -> "硝青石";
             case "cyan_gunpowder" -> "青火药";
             case "chlorine_gel_bottle" -> "氯凝胶瓶";
@@ -227,6 +228,20 @@ public class NtalLanguageProvider implements DataProvider {
             case "chiseled_dense_shale_bircks_stairs" -> "雕刻沉密岩石砖楼梯";
             case "chiseled_dense_shale_bircks_slab" -> "雕刻沉密岩石砖台阶";
             case "chiseled_dense_shale_bircks_wall" -> "雕刻沉密岩石砖墙";
+            case "phoenix_tree_log" -> "青桐原木";
+            case "stripped_phoenix_tree_log" -> "去皮青桐原木";
+            case "phoenix_tree_wood" -> "青桐木";
+            case "stripped_phoenix_tree_wood" -> "去皮青桐木";
+            case "phoenix_tree_planks" -> "青桐木板";
+            case "phoenix_tree_leaves" -> "青桐树叶";
+            case "flowering_phoenix_tree_leaves" -> "开花青桐树叶";
+            case "phoenix_sapling" -> "青桐树苗";
+            case "phoenix_tree_door" -> "青桐木门";
+            case "phoenix_tree_trapdoor" -> "青桐活板门";
+            case "phoenix_tree_fence" -> "青桐栅栏";
+            case "phoenix_tree_fence_gate" -> "青桐栅栏门";
+            case "phoenix_tree_button" -> "青桐按钮";
+            case "phoenix_tree_pressure_plate" -> "青桐压力板";
             case "leather_whip" -> "皮鞭";
             case "stone_whip" -> "石鞭";
             case "iron_whip" -> "铁鞭";

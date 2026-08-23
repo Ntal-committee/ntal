@@ -86,6 +86,21 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> TRACE_FOSSIL = item("trace_fossil", ModBlocks.TRACE_FOSSIL);
     public static final DeferredItem<BlockItem> TEMPERED_GLASS = item("tempered_glass", ModBlocks.TEMPERED_GLASS);
 
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_LOG = item("phoenix_tree_log", ModBlocks.PHOENIX_TREE_LOG);
+    public static final DeferredItem<BlockItem> STRIPPED_PHOENIX_TREE_LOG = item("stripped_phoenix_tree_log", ModBlocks.STRIPPED_PHOENIX_TREE_LOG);
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_WOOD = item("phoenix_tree_wood", ModBlocks.PHOENIX_TREE_WOOD);
+    public static final DeferredItem<BlockItem> STRIPPED_PHOENIX_TREE_WOOD = item("stripped_phoenix_tree_wood", ModBlocks.STRIPPED_PHOENIX_TREE_WOOD);
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_PLANKS = item("phoenix_tree_planks", ModBlocks.PHOENIX_TREE_PLANKS);
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_LEAVES = item("phoenix_tree_leaves", ModBlocks.PHOENIX_TREE_LEAVES);
+    public static final DeferredItem<BlockItem> FLOWERING_PHOENIX_TREE_LEAVES = item("flowering_phoenix_tree_leaves", ModBlocks.FLOWERING_PHOENIX_TREE_LEAVES);
+    public static final DeferredItem<BlockItem> PHOENIX_SAPLING = item("phoenix_sapling", ModBlocks.PHOENIX_SAPLING);
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_DOOR = item("phoenix_tree_door", ModBlocks.PHOENIX_TREE_DOOR);
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_TRAPDOOR = item("phoenix_tree_trapdoor", ModBlocks.PHOENIX_TREE_TRAPDOOR);
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_FENCE = item("phoenix_tree_fence", ModBlocks.PHOENIX_TREE_FENCE);
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_FENCE_GATE = item("phoenix_tree_fence_gate", ModBlocks.PHOENIX_TREE_FENCE_GATE);
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_BUTTON = item("phoenix_tree_button", ModBlocks.PHOENIX_TREE_BUTTON);
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_PRESSURE_PLATE = item("phoenix_tree_pressure_plate", ModBlocks.PHOENIX_TREE_PRESSURE_PLATE);
+
     public static final DeferredItem<BlockItem> SHALE_STAIRS = item("shale_stairs", ModBlocks.SHALE_STAIRS);
     public static final DeferredItem<BlockItem> SHALE_SLAB = item("shale_slab", ModBlocks.SHALE_SLAB);
     public static final DeferredItem<BlockItem> SHALE_WALL = item("shale_wall", ModBlocks.SHALE_WALL);

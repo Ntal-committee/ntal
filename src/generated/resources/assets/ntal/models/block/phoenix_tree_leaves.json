@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "ntal:block/nature/phoenix_tree_leaves"
+  }
+}

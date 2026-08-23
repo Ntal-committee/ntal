@@ -2,11 +2,23 @@ package net.ntal.ntal.init.registry;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.AmethystClusterBlock;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.MagmaBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -20,6 +32,7 @@ import net.ntal.ntal.common.block.TemperedGlassBlock;
 import net.ntal.ntal.common.block.TraceFossilBlock;
 import net.ntal.ntal.common.block.VoidNettleRootBlock;
 import net.ntal.ntal.common.block.VoidNettleStemBlock;
+import net.ntal.ntal.common.block.PhoenixTreeLeavesBlock;
 
 import java.util.function.Supplier;
 
@@ -185,6 +198,36 @@ public class ModBlocks {
                             .noOcclusion()
                             .sound(SoundType.GLASS));
 
+    // C19-C26: Phoenix tree wood set.
+    public static final DeferredBlock<RotatedPillarBlock> PHOENIX_TREE_LOG =
+            BLOCKS.registerBlock("phoenix_tree_log", RotatedPillarBlock::new, ModBlocks::wood);
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_PHOENIX_TREE_LOG =
+            BLOCKS.registerBlock("stripped_phoenix_tree_log", RotatedPillarBlock::new, ModBlocks::wood);
+    public static final DeferredBlock<RotatedPillarBlock> PHOENIX_TREE_WOOD =
+            BLOCKS.registerBlock("phoenix_tree_wood", RotatedPillarBlock::new, ModBlocks::wood);
+    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_PHOENIX_TREE_WOOD =
+            BLOCKS.registerBlock("stripped_phoenix_tree_wood", RotatedPillarBlock::new, ModBlocks::wood);
+    public static final DeferredBlock<Block> PHOENIX_TREE_PLANKS =
+            BLOCKS.registerSimpleBlock("phoenix_tree_planks", ModBlocks::wood);
+    public static final DeferredBlock<LeavesBlock> PHOENIX_TREE_LEAVES =
+            BLOCKS.registerBlock("phoenix_tree_leaves", PhoenixTreeLeavesBlock::new, ModBlocks::leaves);
+    public static final DeferredBlock<LeavesBlock> FLOWERING_PHOENIX_TREE_LEAVES =
+            BLOCKS.registerBlock("flowering_phoenix_tree_leaves", PhoenixTreeLeavesBlock::new, ModBlocks::leaves);
+    public static final DeferredBlock<SaplingBlock> PHOENIX_SAPLING =
+            BLOCKS.registerBlock("phoenix_sapling", props -> new SaplingBlock(TreeGrower.OAK, props), ModBlocks::sapling);
+    public static final DeferredBlock<DoorBlock> PHOENIX_TREE_DOOR =
+            BLOCKS.registerBlock("phoenix_tree_door", props -> new DoorBlock(BlockSetType.OAK, props), ModBlocks::wood);
+    public static final DeferredBlock<TrapDoorBlock> PHOENIX_TREE_TRAPDOOR =
+            BLOCKS.registerBlock("phoenix_tree_trapdoor", props -> new TrapDoorBlock(BlockSetType.OAK, props), ModBlocks::wood);
+    public static final DeferredBlock<FenceBlock> PHOENIX_TREE_FENCE =
+            BLOCKS.registerBlock("phoenix_tree_fence", FenceBlock::new, ModBlocks::wood);
+    public static final DeferredBlock<FenceGateBlock> PHOENIX_TREE_FENCE_GATE =
+            BLOCKS.registerBlock("phoenix_tree_fence_gate", props -> new FenceGateBlock(WoodType.OAK, props), ModBlocks::wood);
+    public static final DeferredBlock<ButtonBlock> PHOENIX_TREE_BUTTON =
+            BLOCKS.registerBlock("phoenix_tree_button", props -> new ButtonBlock(BlockSetType.OAK, 30, props), ModBlocks::wood);
+    public static final DeferredBlock<PressurePlateBlock> PHOENIX_TREE_PRESSURE_PLATE =
+            BLOCKS.registerBlock("phoenix_tree_pressure_plate", props -> new PressurePlateBlock(BlockSetType.OAK, props), ModBlocks::wood);
+
     public static final DeferredBlock<StairBlock> SHALE_STAIRS =
             stairs("shale_stairs", SHALE, () -> stone(1.5F, 6.0F));
     public static final DeferredBlock<SlabBlock> SHALE_SLAB =
@@ -259,5 +302,30 @@ public class ModBlocks {
                 .strength(hardness, resistance)
                 .sound(SoundType.DEEPSLATE)
                 .requiresCorrectToolForDrops();
+    }
+
+    private static BlockBehaviour.Properties wood() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .strength(2.0F)
+                .sound(SoundType.WOOD);
+    }
+
+    private static BlockBehaviour.Properties leaves() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .strength(0.2F)
+                .sound(SoundType.GRASS)
+                .noOcclusion()
+                .randomTicks();
+    }
+
+    private static BlockBehaviour.Properties sapling() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .noCollision()
+                .randomTicks()
+                .instabreak()
+                .sound(SoundType.GRASS);
     }
 }

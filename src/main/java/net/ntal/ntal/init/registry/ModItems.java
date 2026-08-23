@@ -19,6 +19,7 @@ import net.ntal.ntal.common.item.armor.ToughnessArmorItem;
 import net.ntal.ntal.common.item.SkateboardItem;
 import net.ntal.ntal.common.item.tools.bloodsilver.*;
 import net.ntal.ntal.common.item.tools.special.NitreBlastHammerItem;
+import net.ntal.ntal.common.item.tools.special.StemnquartzSpearItem;
 import net.ntal.ntal.common.item.tools.toughness.*;
 import net.ntal.ntal.common.item.tools.vanilla.VanillaWhips;
 import net.ntal.ntal.init.properties.NtalProperties;
@@ -66,6 +67,8 @@ public class ModItems {
     public static final DeferredItem<Item> ENDER_FLOATING_SKATEBOARD =
             ITEMS.registerItem("ender_floating_skateboard", props -> new SkateboardItem(props.stacksTo(1)));
     public static final DeferredItem<Item> STEMQUARTZ = ITEMS.registerSimpleItem("stemnquartz");
+    public static final DeferredItem<Item> STEMQUARTZ_SPEAR =
+            ITEMS.registerItem("stemnquartz_spear", StemnquartzSpearItem::new, () -> new NtalProperties());
     public static final DeferredItem<Item> NITRE = ITEMS.registerSimpleItem("nitre");
     public static final DeferredItem<Item> CYAN_GUNPOWDER = ITEMS.registerSimpleItem("cyan_gunpowder");
     public static final DeferredItem<Item> CHLORINE_GEL_BOTTLE = ITEMS.registerSimpleItem("chlorine_gel_bottle");

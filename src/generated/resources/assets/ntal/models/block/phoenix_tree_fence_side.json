@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_side",
+  "textures": {
+    "texture": "ntal:block/building/phoenix_tree_planks"
+  }
+}

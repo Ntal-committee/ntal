@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pressure_plate_up",
+  "textures": {
+    "texture": "ntal:block/building/phoenix_tree_pressure_plate"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_pressed",
+  "textures": {
+    "texture": "ntal:block/building/phoenix_tree_planks"
+  }
+}

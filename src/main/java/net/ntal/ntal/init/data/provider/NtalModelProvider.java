@@ -69,6 +69,10 @@ public class NtalModelProvider implements DataProvider {
             }
             if ("blood_silver_spear".equals(id.getPath())) {
                 spearItem(item, id);
+            } else if ("phoenix_sapling".equals(id.getPath())) {
+                flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/misc/phoenix_sapling")));
+            } else if ("phoenix_tree_door".equals(id.getPath())) {
+                flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/block/phoenix_tree_door")));
             } else if (isCrossBlockItem(id.getPath())) {
                 flatItem(id, crossBlockTexture(id.getPath()));
             } else if (item instanceof BlockItem) {
@@ -170,6 +174,7 @@ public class NtalModelProvider implements DataProvider {
     private static boolean isHandheld(String path) {
         return isVanillaWhip(path)
                 || path.equals("nitre_blast_hammer")
+                || path.equals("stemnquartz_spear")
                 || path.startsWith("blood_silver_")
                 && (path.endsWith("_sword")
                 || path.endsWith("_pickaxe")
@@ -194,6 +199,8 @@ public class NtalModelProvider implements DataProvider {
             texturePath = "item/tools/vanilla/whip/" + path;
         } else if (path.equals("nitre_blast_hammer")) {
             texturePath = "item/tools/special/nitre_blast_hammer";
+        } else if (path.equals("stemnquartz_spear")) {
+            texturePath = "item/tools/special/stemnquartz_spear";
         } else {
             texturePath = "item/" + path;
         }

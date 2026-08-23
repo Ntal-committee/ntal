@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left_open",
+  "textures": {
+    "bottom": "ntal:item/block/phoenix_tree_door",
+    "top": "ntal:block/building/phoenix_tree_door_top"
+  }
+}

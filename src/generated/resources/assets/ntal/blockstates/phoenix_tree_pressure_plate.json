@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "ntal:block/phoenix_tree_pressure_plate"
+    },
+    "powered=true": {
+      "model": "ntal:block/phoenix_tree_pressure_plate_down"
+    }
+  }
+}

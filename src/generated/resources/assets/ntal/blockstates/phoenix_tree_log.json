@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "ntal:block/phoenix_tree_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "ntal:block/phoenix_tree_log"
+    },
+    "axis=z": {
+      "model": "ntal:block/phoenix_tree_log_horizontal",
+      "x": 90
+    }
+  }
+}

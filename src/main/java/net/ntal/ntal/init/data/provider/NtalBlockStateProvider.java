@@ -61,6 +61,36 @@ public class NtalBlockStateProvider implements DataProvider {
             saveModel(output, futures, base + "_wall_side_tall", wallModel(base, "template_wall_side_tall"));
         } else if (path.equals("void_nettle_root") || path.equals("void_nettle_stem")) {
             saveModel(output, futures, path + "_top", crossModel(textureFor(path + "_top")));
+        } else if (path.equals("phoenix_tree_door")) {
+            saveModel(output, futures, path + "_bottom_left", doorModel("bottom"));
+            saveModel(output, futures, path + "_top_left", doorModel("top"));
+            saveModel(output, futures, path + "_bottom_left_open", doorModel("bottom_open"));
+            saveModel(output, futures, path + "_top_left_open", doorModel("top_open"));
+            saveModel(output, futures, path + "_bottom_right", doorModel("bottom_right"));
+            saveModel(output, futures, path + "_top_right", doorModel("top_right"));
+            saveModel(output, futures, path + "_bottom_right_open", doorModel("bottom_right_open"));
+            saveModel(output, futures, path + "_top_right_open", doorModel("top_right_open"));
+        } else if (path.equals("phoenix_tree_trapdoor")) {
+            saveModel(output, futures, path + "_bottom", trapdoorModel("bottom"));
+            saveModel(output, futures, path + "_top", trapdoorModel("top"));
+            saveModel(output, futures, path + "_open", trapdoorModel("open"));
+        } else if (path.equals("phoenix_tree_fence")) {
+            saveModel(output, futures, path + "_post", fenceModel("post"));
+            saveModel(output, futures, path + "_side", fenceModel("side"));
+        } else if (path.equals("phoenix_tree_fence_gate")) {
+            saveModel(output, futures, path, fenceGateModel("closed"));
+            saveModel(output, futures, path + "_open", fenceGateModel("open"));
+            saveModel(output, futures, path + "_wall", fenceGateModel("wall"));
+            saveModel(output, futures, path + "_wall_open", fenceGateModel("wall_open"));
+        } else if (path.equals("phoenix_tree_button")) {
+            saveModel(output, futures, path, buttonModel(false));
+            saveModel(output, futures, path + "_pressed", buttonModel(true));
+        } else if (path.equals("phoenix_tree_pressure_plate")) {
+            saveModel(output, futures, path, pressurePlateModel(false));
+            saveModel(output, futures, path + "_down", pressurePlateModel(true));
+        }
+        if (path.equals("phoenix_tree_log") || path.equals("stripped_phoenix_tree_log")) {
+            saveModel(output, futures, path + "_horizontal", logHorizontalModel(path));
         }
     }
 
@@ -71,6 +101,39 @@ public class NtalBlockStateProvider implements DataProvider {
 
     private static JsonObject blockStateJson(Identifier blockKey, Identifier model) {
         String path = blockKey.getPath();
+        if (path.equals("phoenix_tree_log") || path.equals("phoenix_tree_wood")
+                || path.equals("stripped_phoenix_tree_log") || path.equals("stripped_phoenix_tree_wood")) {
+            Identifier horizontal = path.equals("phoenix_tree_log")
+                    ? Identifier.fromNamespaceAndPath(NtalMod.MODID, "block/phoenix_tree_log_horizontal")
+                    : path.equals("stripped_phoenix_tree_log")
+                    ? Identifier.fromNamespaceAndPath(NtalMod.MODID, "block/stripped_phoenix_tree_log_horizontal")
+                    : model;
+            return axisVariants(model, horizontal);
+        }
+        if (path.equals("phoenix_tree_leaves") || path.equals("flowering_phoenix_tree_leaves")) {
+            return simpleVariant(model);
+        }
+        if (path.equals("phoenix_sapling")) {
+            return simpleVariant(model);
+        }
+        if (path.equals("phoenix_tree_door")) {
+            return doorVariants();
+        }
+        if (path.equals("phoenix_tree_trapdoor")) {
+            return trapdoorVariants();
+        }
+        if (path.equals("phoenix_tree_fence")) {
+            return fenceVariants();
+        }
+        if (path.equals("phoenix_tree_fence_gate")) {
+            return fenceGateVariants();
+        }
+        if (path.equals("phoenix_tree_button")) {
+            return buttonVariants();
+        }
+        if (path.equals("phoenix_tree_pressure_plate")) {
+            return pressurePlateVariants();
+        }
         if (path.equals("void_nettle_root")) {
             return plantVariants(model, "void_nettle_root", "top");
         }
@@ -100,6 +163,172 @@ public class NtalBlockStateProvider implements DataProvider {
         JsonObject root = new JsonObject();
         root.add("variants", variants);
         return root;
+    }
+
+    private static JsonObject simpleVariant(Identifier model) {
+        JsonObject variants = new JsonObject();
+        JsonObject variant = new JsonObject();
+        variant.addProperty("model", model.toString());
+        variants.add("", variant);
+        JsonObject root = new JsonObject();
+        root.add("variants", variants);
+        return root;
+    }
+
+    private static JsonObject axisVariants(Identifier model) {
+        return axisVariants(model, model);
+    }
+
+    private static JsonObject axisVariants(Identifier model, Identifier horizontal) {
+        JsonObject variants = new JsonObject();
+        variants.add("axis=y", variantModel(model.getPath().substring("block/".length())));
+        variants.add("axis=z", rotatedVariant(horizontal.getPath().substring("block/".length()), 90, 0));
+        variants.add("axis=x", rotatedVariant(horizontal.getPath().substring("block/".length()), 90, 90));
+        JsonObject root = new JsonObject();
+        root.add("variants", variants);
+        return root;
+    }
+
+    private static JsonObject rotatedVariant(String model, int x, int y) {
+        JsonObject variant = variantModel(model);
+        if (x != 0) variant.addProperty("x", x);
+        if (y != 0) variant.addProperty("y", y);
+        return variant;
+    }
+
+    private static int normalizeRotation(int rotation) {
+        return Math.floorMod(rotation, 360);
+    }
+
+    private static JsonObject doorVariants() {
+        JsonObject variants = new JsonObject();
+        String[] facings = {"east", "north", "south", "west"};
+        int[] closedY = {0, 270, 90, 180};
+        int[] leftOpenY = {90, 0, 180, 270};
+        int[] rightOpenY = {270, 180, 0, 90};
+        for (int i = 0; i < facings.length; i++) {
+            for (boolean open : new boolean[]{false, true}) {
+                for (boolean right : new boolean[]{false, true}) {
+                    String key = "facing=" + facings[i] + ",half=lower,hinge=" + (right ? "right" : "left") + ",open=" + open;
+                    String suffix = right ? "_right" : "_left";
+                    suffix += open ? "_open" : "";
+                    JsonObject lower = variantModel("phoenix_tree_door_bottom" + suffix);
+                    int rotation = open ? (right ? rightOpenY[i] : leftOpenY[i]) : closedY[i];
+                    if (rotation != 0) lower.addProperty("y", rotation);
+                    variants.add(key, lower);
+                    key = "facing=" + facings[i] + ",half=upper,hinge=" + (right ? "right" : "left") + ",open=" + open;
+                    JsonObject upper = variantModel("phoenix_tree_door_top" + suffix);
+                    if (rotation != 0) upper.addProperty("y", rotation);
+                    variants.add(key, upper);
+                }
+            }
+        }
+        JsonObject root = new JsonObject();
+        root.add("variants", variants);
+        return root;
+    }
+
+    private static JsonObject trapdoorVariants() {
+        JsonObject variants = new JsonObject();
+        String[] facings = {"east", "north", "south", "west"};
+        int[] openY = {90, 0, 180, 270};
+        for (int i = 0; i < facings.length; i++) {
+            for (String half : new String[]{"top", "bottom"}) {
+                for (boolean open : new boolean[]{false, true}) {
+                    JsonObject variant = variantModel("phoenix_tree_trapdoor_" + (open ? "open" : half));
+                    if (open && openY[i] != 0) variant.addProperty("y", openY[i]);
+                    variants.add("facing=" + facings[i] + ",half=" + half + ",open=" + open, variant);
+                }
+            }
+        }
+        JsonObject root = new JsonObject();
+        root.add("variants", variants);
+        return root;
+    }
+
+    private static JsonObject fenceVariants() {
+        JsonArray multipart = new JsonArray();
+        multipart.add(applyPart("ntal:block/phoenix_tree_fence_post", null, null, 0));
+        for (String direction : new String[]{"north", "east", "south", "west"}) {
+            JsonObject when = new JsonObject();
+            when.addProperty(direction, "true");
+            multipart.add(applyPartUvlock("ntal:block/phoenix_tree_fence_side", when, switch (direction) {
+                case "north" -> 0;
+                case "east" -> 90;
+                case "south" -> 180;
+                default -> 270;
+            }));
+        }
+        JsonObject root = new JsonObject();
+        root.add("multipart", multipart);
+        return root;
+    }
+
+    private static JsonObject fenceGateVariants() {
+        JsonObject variants = new JsonObject();
+        String[] facings = {"east", "north", "south", "west"};
+        int[] y = {270, 180, 0, 90};
+        for (int i = 0; i < facings.length; i++) {
+            for (boolean inWall : new boolean[]{false, true}) {
+                for (boolean open : new boolean[]{false, true}) {
+                    JsonObject variant = variantModel("phoenix_tree_fence_gate" + (inWall ? "_wall" : "") + (open ? (inWall ? "_open" : "_open") : ""));
+                    variant.addProperty("uvlock", true);
+                    if (y[i] != 0) variant.addProperty("y", y[i]);
+                    variants.add("facing=" + facings[i] + ",in_wall=" + inWall + ",open=" + open, variant);
+                }
+            }
+        }
+        JsonObject root = new JsonObject();
+        root.add("variants", variants);
+        return root;
+    }
+
+    private static JsonObject buttonVariants() {
+        JsonObject variants = new JsonObject();
+        String[] facings = {"east", "north", "south", "west"};
+        for (int i = 0; i < facings.length; i++) {
+            for (String face : new String[]{"floor", "wall", "ceiling"}) {
+                for (boolean powered : new boolean[]{false, true}) {
+                    JsonObject variant = variantModel("phoenix_tree_button" + (powered ? "_pressed" : ""));
+                    int x = face.equals("floor") ? 0 : face.equals("wall") ? 90 : 180;
+                    int y = face.equals("floor") ? new int[]{90, 0, 180, 270}[i]
+                            : face.equals("ceiling") ? new int[]{270, 180, 0, 90}[i]
+                            : new int[]{90, 0, 180, 270}[i];
+                    if (x != 0) variant.addProperty("x", x);
+                    if (y != 0) variant.addProperty("y", y);
+                    if (face.equals("wall")) variant.addProperty("uvlock", true);
+                    variants.add("face=" + face + ",facing=" + facings[i] + ",powered=" + powered, variant);
+                }
+            }
+        }
+        JsonObject root = new JsonObject();
+        root.add("variants", variants);
+        return root;
+    }
+
+    private static JsonObject pressurePlateVariants() {
+        JsonObject variants = new JsonObject();
+        variants.add("powered=false", variantModel("phoenix_tree_pressure_plate"));
+        variants.add("powered=true", variantModel("phoenix_tree_pressure_plate_down"));
+        JsonObject root = new JsonObject();
+        root.add("variants", variants);
+        return root;
+    }
+
+    private static JsonObject applyPart(String model, JsonObject when, String unused, int y) {
+        JsonObject apply = new JsonObject();
+        apply.addProperty("model", model);
+        if (y != 0) apply.addProperty("y", y);
+        JsonObject part = new JsonObject();
+        part.add("apply", apply);
+        if (when != null) part.add("when", when);
+        return part;
+    }
+
+    private static JsonObject applyPartUvlock(String model, JsonObject when, int y) {
+        JsonObject part = applyPart(model, when, null, y);
+        part.getAsJsonObject("apply").addProperty("uvlock", true);
+        return part;
     }
 
     private static JsonObject growthVariants(Identifier model) {
@@ -246,6 +475,47 @@ public class NtalBlockStateProvider implements DataProvider {
     }
 
     private static JsonObject blockModel(String path, Identifier model) {
+        if (path.equals("phoenix_tree_log")) {
+            return logModel("phoenix_tree_log", "phoenix_tree_log_top");
+        }
+        if (path.equals("stripped_phoenix_tree_log")) {
+            return logModel("stripped_phoenix_tree_log", "stripped_phoenix_tree_log");
+        }
+        if (path.equals("phoenix_tree_wood")) {
+            return logModel("phoenix_tree_log", "phoenix_tree_log");
+        }
+        if (path.equals("stripped_phoenix_tree_wood")) {
+            return logModel("stripped_phoenix_tree_log", "stripped_phoenix_tree_log");
+        }
+        if (path.equals("phoenix_tree_leaves") || path.equals("flowering_phoenix_tree_leaves")) {
+            JsonObject root = new JsonObject();
+            root.addProperty("parent", "minecraft:block/leaves");
+            JsonObject textures = new JsonObject();
+            textures.addProperty("all", textureFor(path).toString());
+            root.add("textures", textures);
+            return root;
+        }
+        if (path.equals("phoenix_sapling")) {
+            return crossModel(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/misc/phoenix_sapling"));
+        }
+        if (path.equals("phoenix_tree_door")) {
+            return doorInventoryModel();
+        }
+        if (path.equals("phoenix_tree_trapdoor")) {
+            return trapdoorModel("bottom");
+        }
+        if (path.equals("phoenix_tree_fence")) {
+            return fenceModel("inventory");
+        }
+        if (path.equals("phoenix_tree_fence_gate")) {
+            return fenceGateModel("closed");
+        }
+        if (path.equals("phoenix_tree_button")) {
+            return buttonModel(false, true);
+        }
+        if (path.equals("phoenix_tree_pressure_plate")) {
+            return pressurePlateModel(false);
+        }
         if (path.equals("shale") || path.equals("dense_shale") || path.equals("toughness_billet")) {
             return cubeBottomTopModel(path);
         }
@@ -274,6 +544,112 @@ public class NtalBlockStateProvider implements DataProvider {
         return cubeAllModel(model);
     }
 
+    private static JsonObject logModel(String side, String end) {
+        JsonObject root = new JsonObject();
+        root.addProperty("parent", "minecraft:block/cube_column");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("side", textureFor(side).toString());
+        textures.addProperty("end", textureFor(end).toString());
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject logHorizontalModel(String path) {
+        JsonObject root = new JsonObject();
+        root.addProperty("parent", "minecraft:block/cube_column_horizontal");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("side", textureFor(path).toString());
+        textures.addProperty("end", textureFor(path.equals("phoenix_tree_log")
+                ? "phoenix_tree_log_top" : path).toString());
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject doorModel(String half) {
+        JsonObject root = new JsonObject();
+        String parent = switch (half) {
+            case "bottom" -> "door_bottom_left";
+            case "top" -> "door_top_left";
+            case "bottom_open" -> "door_bottom_left_open";
+            case "top_open" -> "door_top_left_open";
+            case "bottom_right" -> "door_bottom_right";
+            case "top_right" -> "door_top_right";
+            case "bottom_right_open" -> "door_bottom_right_open";
+            case "top_right_open" -> "door_top_right_open";
+            default -> throw new IllegalArgumentException("Unknown door model: " + half);
+        };
+        root.addProperty("parent", "minecraft:block/" + parent);
+        JsonObject textures = new JsonObject();
+        textures.addProperty("bottom", textureFor("phoenix_tree_door").toString());
+        textures.addProperty("top", textureFor("phoenix_tree_door_top").toString());
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject doorInventoryModel() {
+        JsonObject root = new JsonObject();
+        root.addProperty("parent", "minecraft:item/generated");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("layer0", Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/block/phoenix_tree_door").toString());
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject trapdoorModel(String position) {
+        JsonObject root = new JsonObject();
+        root.addProperty("parent", "minecraft:block/template_trapdoor_" + position);
+        JsonObject textures = new JsonObject();
+        textures.addProperty("texture", textureFor("phoenix_tree_pressure_plate").toString());
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject fenceModel(String part) {
+        JsonObject root = new JsonObject();
+        root.addProperty("parent", "minecraft:block/" + (part.equals("inventory") ? "fence_inventory" : "fence_" + part));
+        JsonObject textures = new JsonObject();
+        textures.addProperty("texture", textureFor("phoenix_tree_planks").toString());
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject fenceGateModel(String part) {
+        String parent = switch (part) {
+            case "open" -> "template_fence_gate_open";
+            case "wall" -> "template_fence_gate_wall";
+            case "wall_open" -> "template_fence_gate_wall_open";
+            default -> "template_fence_gate";
+        };
+        JsonObject root = new JsonObject();
+        root.addProperty("parent", "minecraft:block/" + parent);
+        JsonObject textures = new JsonObject();
+        textures.addProperty("texture", textureFor("phoenix_tree_planks").toString());
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject buttonModel(boolean pressed) {
+        return buttonModel(pressed, false);
+    }
+
+    private static JsonObject buttonModel(boolean pressed, boolean inventory) {
+        JsonObject root = new JsonObject();
+        root.addProperty("parent", "minecraft:block/" + (inventory ? "button_inventory" : "button" + (pressed ? "_pressed" : "")));
+        JsonObject textures = new JsonObject();
+        textures.addProperty("texture", textureFor("phoenix_tree_planks").toString());
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject pressurePlateModel(boolean pressed) {
+        JsonObject root = new JsonObject();
+        root.addProperty("parent", "minecraft:block/pressure_plate_" + (pressed ? "down" : "up"));
+        JsonObject textures = new JsonObject();
+        textures.addProperty("texture", textureFor("phoenix_tree_pressure_plate").toString());
+        root.add("textures", textures);
+        return root;
+    }
+
     private static JsonObject cubeBottomTopModel(String path) {
         JsonObject root = new JsonObject();
         root.addProperty("parent", "minecraft:block/cube_bottom_top");
@@ -288,8 +664,13 @@ public class NtalBlockStateProvider implements DataProvider {
     }
 
     private static JsonObject stairsModel(String base, String modelType) {
+        String parent = switch (modelType) {
+            case "stairs_inner" -> "inner_stairs";
+            case "stairs_outer" -> "outer_stairs";
+            default -> "stairs";
+        };
         JsonObject root = new JsonObject();
-        root.addProperty("parent", "minecraft:block/" + modelType);
+        root.addProperty("parent", "minecraft:block/" + parent);
         root.add("textures", blockTextures(base));
         return root;
     }
@@ -358,6 +739,20 @@ public class NtalBlockStateProvider implements DataProvider {
                 || base.equals("slag_block")
                 || base.equals("trace_fossil")) {
             folder = "block/nature/";
+        } else if (base.equals("phoenix_tree_log")
+                || base.equals("phoenix_tree_log_top")
+                || base.equals("stripped_phoenix_tree_log")) {
+            folder = "block/nature/";
+        } else if (base.equals("phoenix_tree_leaves")
+                || base.equals("flowering_phoenix_tree_leaves")) {
+            folder = "block/nature/";
+        } else if (base.equals("phoenix_tree_door")) {
+            folder = "item/block/";
+        } else if (base.equals("phoenix_tree_planks")
+                || base.equals("phoenix_tree_door_top")
+                || base.equals("phoenix_tree_door_button")
+                || base.equals("phoenix_tree_pressure_plate")) {
+            folder = "block/building/";
         } else if (base.startsWith("void_nettle")) {
             folder = "block/plants/";
         } else if (isBuildingTexture(base)) {
@@ -381,7 +776,11 @@ public class NtalBlockStateProvider implements DataProvider {
                 || path.equals("chiseled_shale_bircks")
                 || path.equals("polished_dense_shale")
                 || path.equals("dense_shale_bircks")
-                || path.equals("chiseled_dense_shale_bircks");
+                || path.equals("chiseled_dense_shale_bircks")
+                || path.equals("phoenix_tree_planks")
+                || path.equals("phoenix_tree_door_top")
+                || path.equals("phoenix_tree_door_button")
+                || path.equals("phoenix_tree_pressure_plate");
     }
 
     private static String stripVariant(String path) {
@@ -399,6 +798,15 @@ public class NtalBlockStateProvider implements DataProvider {
         JsonObject textures = new JsonObject();
         String path = model.getPath().substring("block/".length());
         textures.addProperty("all", textureFor(path).toString());
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject cubeAllTexture(Identifier texture) {
+        JsonObject root = new JsonObject();
+        root.addProperty("parent", "minecraft:block/cube_all");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("all", texture.toString());
         root.add("textures", textures);
         return root;
     }

@@ -88,4 +88,16 @@ public class ModDataComponents {
                             .networkSynchronized(NitreBlastHammerState.STREAM_CODEC)
                             .build()
             );
+
+    /**
+     * 刚镁镗架起状态
+     * 存储格挡姿态、钩住实体等数据
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<BraceState>> BRACE_STATE =
+            DATA_COMPONENT_TYPES.register("brace_state",
+                    () -> DataComponentType.<BraceState>builder()
+                            .persistent(BraceState.CODEC)
+                            .networkSynchronized(BraceState.STREAM_CODEC)
+                            .build()
+            );
 }

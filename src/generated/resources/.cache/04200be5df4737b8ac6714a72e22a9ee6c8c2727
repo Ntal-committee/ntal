@@ -1,4 +1,4 @@
-// 26.1.2	2026-08-16T19:22:28.7936381	Ntal Item Models
+// 26.1.2	2026-08-18T23:16:36.3438948	Ntal Item Models
 7d78787c301d9e77372c943e7fdf7fb1db97f04c assets/ntal/items/active_raw_blood_sliver.json
 8980871a5fbc675a0b03be84dbda24d6384042a4 assets/ntal/items/blood_bottle.json
 ca94c4e6ea8b720011ca027bd5f6df1a22d2f24d assets/ntal/items/blood_silver_axe.json
@@ -51,6 +51,7 @@ b610139776779fcc1dc69dda8e2b6cb3d87fdcec assets/ntal/items/dense_shale_redstone_
 a9fa22f9a4c48861d70359000f744072c9c79bf2 assets/ntal/items/dense_shale_wall.json
 94fd2b15782c577835c852f5c99f013058064333 assets/ntal/items/diamond_whip.json
 d8a371cc1896c6fc9e097a7ca017835da9c6ef07 assets/ntal/items/ender_floating_skateboard.json
+9a5dfed1241932b8c9ad9c4b7a02d63b5b05848e assets/ntal/items/flowering_phoenix_tree_leaves.json
 5fc5ede82191033fbead0891cb67ebf4bbbc9484 assets/ntal/items/golden_whip.json
 1ebc70caea67df6413f64a030ce8e84b65f218d2 assets/ntal/items/iron_whip.json
 a8d0153dd19277eae17953cecd74416750c14249 assets/ntal/items/large_stemnquartz_bud.json
@@ -58,6 +59,17 @@ a8d0153dd19277eae17953cecd74416750c14249 assets/ntal/items/large_stemnquartz_bud
 3117543d4ad9d7a9465148d6e8aeb1b801082156 assets/ntal/items/netherite_whip.json
 c7ca7778354e3913d07f087cf27e8379c0aa830f assets/ntal/items/nitre.json
 4f0daa08852f872117556a03415689c5ddd31a7a assets/ntal/items/nitre_blast_hammer.json
+396ee5a77226ddd701c15000f078e966210d589c assets/ntal/items/phoenix_sapling.json
+d1a36a6b1ecf2af0229171b44e9737ce798fdb82 assets/ntal/items/phoenix_tree_button.json
+3801d452bf41e9a1002be41b8df7ddbff88292bc assets/ntal/items/phoenix_tree_door.json
+e8cc8e46051ff197afdc89295e293ff752da3cb8 assets/ntal/items/phoenix_tree_fence.json
+264997589109bc0cb78af7bb1ec4ab100c7d8322 assets/ntal/items/phoenix_tree_fence_gate.json
+8beebe942502f4e1e8ce048eb4e5e5ca0856f550 assets/ntal/items/phoenix_tree_leaves.json
+f6302c431cd505590d7dd006cd8c33bdb4321b7e assets/ntal/items/phoenix_tree_log.json
+831295d3c5448ffb7329fd627641a31564644b70 assets/ntal/items/phoenix_tree_planks.json
+3d8c2f58f73e791bf1b4102ed0346ace7ee2d483 assets/ntal/items/phoenix_tree_pressure_plate.json
+c902be7712315a116d9c2a9aabe407ef48bae7fe assets/ntal/items/phoenix_tree_trapdoor.json
+5353f8aa77dd046556bba064b3e5ffd32ef3a02c assets/ntal/items/phoenix_tree_wood.json
 7abe49209890eb7615287e58b1d0f815998c9df1 assets/ntal/items/polished_dense_shale.json
 7ff0ef8f62fdff005bf08f58f5f65ca0924d917a assets/ntal/items/polished_dense_shale_slab.json
 3618e5cb7ee966ef79e94c7d70b330e2dc7b9c0a assets/ntal/items/polished_dense_shale_stairs.json
@@ -91,7 +103,10 @@ e51d4528863064b759ecaecc29619e824736bcfc assets/ntal/items/shale_redstone_ore.js
 ee0f66d56fbaebe5182078a5474a236654984b18 assets/ntal/items/stemnquartz.json
 b8787ad2aafd4b1c988e019f781d14e2f86e7df7 assets/ntal/items/stemnquartz_bud.json
 7e8a895b37154bc2b7ae680eb975806e8f8fe114 assets/ntal/items/stemnquartz_sand.json
+78079b1d63595bda8b4da68f14eddd2a70b6f432 assets/ntal/items/stemnquartz_spear.json
 1b0d6cf2836b40b1f600697b5062577d6bdf693e assets/ntal/items/stone_whip.json
+39d2b75d26b1d81ab928aa7dc1963927c4868d01 assets/ntal/items/stripped_phoenix_tree_log.json
+8d8eb74cae6b748d0da5f8803738042c965a9f19 assets/ntal/items/stripped_phoenix_tree_wood.json
 b68cbfeb8104f29377c122718ac9492f9a2b1f36 assets/ntal/items/tempered_glass.json
 01f66914370139e7f6105d4752e74c055eb7d836 assets/ntal/items/thorny_orange.json
 f64ebc022acd9577ec191e3a6f0d4b273a0cf27a assets/ntal/items/toughness_billet.json
@@ -139,12 +154,15 @@ d90eeb3564e4e4ef798a27688973f3ec7c47099b assets/ntal/models/item/large_stemnquar
 5c0427c622b51e067512e62b3b960550572ed355 assets/ntal/models/item/netherite_whip.json
 861f76954b82b883f8492e998b588dce71021de9 assets/ntal/models/item/nitre.json
 890c0adef58f1134a38d4bfd9b2d549e0fd3ac30 assets/ntal/models/item/nitre_blast_hammer.json
+ed9a156609e95ecc209cd176a6e3cd9404cf4721 assets/ntal/models/item/phoenix_sapling.json
+66c880d0f37d079a4e75d5db60e0b1aa1f83b9c7 assets/ntal/models/item/phoenix_tree_door.json
 47148179a07230b8ed62a16583769a5db43a9a93 assets/ntal/models/item/raw_blood_sliver.json
 23c10ce5a75625443af14fd8b5aa13d21e46f351 assets/ntal/models/item/silver_ingot.json
 0bb7d1c40b7bd5215f70f0d481e5f53591c51537 assets/ntal/models/item/slag.json
 d9b20746a4b641f78a7b126c1202e2cedc549517 assets/ntal/models/item/small_stemnquartz_bud.json
 74954f956b244580678c8eafb749e1ff92518d13 assets/ntal/models/item/stemnquartz.json
 29b12776d375f5ca6b82721be407983c791a5d93 assets/ntal/models/item/stemnquartz_bud.json
+2fab0d6ae7d877c5df10fa19f13e2f56840ea207 assets/ntal/models/item/stemnquartz_spear.json
 9e0387e327d702d58a2de468689ebe2dc4e191b9 assets/ntal/models/item/stone_whip.json
 4d69fcd26258ef9e5c5c7cd2967dcb630aad8901 assets/ntal/models/item/thorny_orange.json
 ca41246cafd3e16445772f2e03cf646583dfdc9d assets/ntal/models/item/toughness_boots.json
