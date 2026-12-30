@@ -66,6 +66,6 @@ Ntal（新界与古域）为游戏加入新的矿石、建材、植物、食物�
 - `mods.toml` 作者：嘎吱、说谎冰
 - 组织成员：`lying_ice`、`p1anjt`、`somewitch-es`
 
-## 许可证
+## 许可
 
-尚未指定。
+本项目采用 [MIT License](LICENSE) 许可。
