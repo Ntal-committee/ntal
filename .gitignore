@@ -1,7 +1,25 @@
-# 项目排除路径
+# 构建输出
 /.gradle/
 /build/
-/build/classes/java/main/
 /run/
-/libs/
+/repo/
 /outputs/
+
+# 本地环境与 IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.eclipse/
+.settings/
+.project
+.classpath
+.mcreator/
+.mcreator-eclipse/
+.vscode/
+*.code-workspace
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

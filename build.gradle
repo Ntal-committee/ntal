@@ -48,10 +48,6 @@ neoForge {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
-tasks.named('downloadAssets').configure {
-    javaExecutable = file('D:/mc/bin/java.exe')
-}
-
 apply from: 'mcreator.gradle'
 
 sourceSets.main.resources.srcDir 'src/generated/resources'
@@ -60,9 +56,18 @@ tasks.withType(ProcessResources).configureEach {
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }
 repositories {
+    // maven.neoforged.net 在国内经常超时，改用其官方 ForgeCDN 镜像。
+    // clear() 会清掉 ModDevGradle 自动添加的官方仓库，再手动补回镜像。
+    clear()
+    maven { url = uri('https://neoforged.forgecdn.net/releases/') }
     maven {
-        url "https://maven.blamejared.com"
+        url = uri('https://neoforged.forgecdn.net/mojang-meta/')
+        metadataSources { gradleMetadata() }
+        content { includeModule('net.neoforged', 'minecraft-dependencies') }
     }
+    maven { url = uri('https://libraries.minecraft.net/') }
+    maven { url = uri('https://maven.blamejared.com') }
+    mavenCentral()
 }
 dependencies {
     // 编译时可用，但不打包进最终 jar
