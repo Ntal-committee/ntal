@@ -97,6 +97,22 @@ public class ModItems {
                             ))
                             .build()
             )));
+    public static final DeferredItem<Item> ANCIENT_BEAST_STEAK =
+            ITEMS.registerItem("ancient_beast_steak", props -> new Item(props.food(
+                    new FoodProperties(4, 3.0F, false)
+            )));
+    public static final DeferredItem<Item> COOKED_ANCIENT_BEAST_STEAK =
+            ITEMS.registerItem("cooked_ancient_beast_steak", props -> new Item(props.food(
+                    new FoodProperties(12, 15.0F, false),
+                    Consumable.builder()
+                            .animation(ItemUseAnimation.EAT)
+                            .onConsume(new ApplyStatusEffectsConsumeEffect(
+                                    List.of(
+                                            new MobEffectInstance(MobEffects.HEALTH_BOOST, 1800, 1)
+                                    )
+                            ))
+                            .build()
+            )));
     public static final DeferredItem<Item> NITRE_BLAST_HAMMER =
             ITEMS.registerItem("nitre_blast_hammer", NitreBlastHammerItem::new, () -> new NtalProperties());
 

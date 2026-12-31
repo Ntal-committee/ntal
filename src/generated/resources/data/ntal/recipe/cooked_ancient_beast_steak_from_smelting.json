@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "ntal:ancient_beast_steak",
+  "result": {
+    "id": "ntal:cooked_ancient_beast_steak"
+  }
+}

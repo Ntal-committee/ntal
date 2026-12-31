@@ -21,6 +21,40 @@ final class NtalCookingRecipes {
         toughnessIngotFromBillet(provider);
         temperedGlassFromSand(provider);
         crabMeatCooking(provider);
+        ancientBeastSteakCooking(provider);
+    }
+
+    private static void ancientBeastSteakCooking(NtalRecipeProvider provider) {
+        SimpleCookingRecipeBuilder.smelting(
+                        Ingredient.of(ModItems.ANCIENT_BEAST_STEAK.get()),
+                        RecipeCategory.FOOD,
+                        CookingBookCategory.MISC,
+                        ModItems.COOKED_ANCIENT_BEAST_STEAK.get(),
+                        0.35F,
+                        200
+                )
+                .unlockedBy("has_ancient_beast_steak", provider.hasItem(ModItems.ANCIENT_BEAST_STEAK.get()))
+                .save(provider.output(), NtalRecipeProvider.key("cooked_ancient_beast_steak_from_smelting"));
+
+        SimpleCookingRecipeBuilder.smoking(
+                        Ingredient.of(ModItems.ANCIENT_BEAST_STEAK.get()),
+                        RecipeCategory.FOOD,
+                        ModItems.COOKED_ANCIENT_BEAST_STEAK.get(),
+                        0.35F,
+                        100
+                )
+                .unlockedBy("has_ancient_beast_steak", provider.hasItem(ModItems.ANCIENT_BEAST_STEAK.get()))
+                .save(provider.output(), NtalRecipeProvider.key("cooked_ancient_beast_steak_from_smoking"));
+
+        SimpleCookingRecipeBuilder.campfireCooking(
+                        Ingredient.of(ModItems.ANCIENT_BEAST_STEAK.get()),
+                        RecipeCategory.FOOD,
+                        ModItems.COOKED_ANCIENT_BEAST_STEAK.get(),
+                        0.35F,
+                        600
+                )
+                .unlockedBy("has_ancient_beast_steak", provider.hasItem(ModItems.ANCIENT_BEAST_STEAK.get()))
+                .save(provider.output(), NtalRecipeProvider.key("cooked_ancient_beast_steak_from_campfire"));
     }
 
     private static void crabMeatCooking(NtalRecipeProvider provider) {

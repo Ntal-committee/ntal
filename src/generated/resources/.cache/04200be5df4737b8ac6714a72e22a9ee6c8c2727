@@ -1,5 +1,6 @@
-// 26.1.2	2026-08-18T23:16:36.3438948	Ntal Item Models
+// 26.1.2	2026-12-31T12:17:29.794347615	Ntal Item Models
 7d78787c301d9e77372c943e7fdf7fb1db97f04c assets/ntal/items/active_raw_blood_sliver.json
+1175669e257c21720ea21599319be51cec3e3178 assets/ntal/items/ancient_beast_steak.json
 8980871a5fbc675a0b03be84dbda24d6384042a4 assets/ntal/items/blood_bottle.json
 ca94c4e6ea8b720011ca027bd5f6df1a22d2f24d assets/ntal/items/blood_silver_axe.json
 f984ee037a93b04b4b5bb46395984715538327d8 assets/ntal/items/blood_silver_boots.json
@@ -27,6 +28,7 @@ e898402ad8bbe067c0407795eba08f60e22bad02 assets/ntal/items/chiseled_shale_bircks
 660b41c448e1810c68656816edaaf6e90b8d106c assets/ntal/items/chiseled_shale_bircks_wall.json
 6d5192b76c047e4fc45026d6725e4c23abd6c2b1 assets/ntal/items/chlorine_gel_bottle.json
 9618ceb0add582636055f6cfd7284e6bf293bb1b assets/ntal/items/climbing_vine_end_stone.json
+004773a62a285bee8ae9299097ec7a0c12cbc650 assets/ntal/items/cooked_ancient_beast_steak.json
 bb489677bae62b42478aac268ecace846aedd08d assets/ntal/items/cooked_crab_meat.json
 b5086389b253481926608b526c8650613e43523c assets/ntal/items/crab_ceviche.json
 9f5d5773314db3c823737e094e581c7bc290cff5 assets/ntal/items/crab_meat.json
@@ -124,6 +126,7 @@ aa2ddae6404a8af9fefeceb91ee6af7fbdb80290 assets/ntal/items/void_canvas.json
 e77ad085c4e9f599f8354ff0bb5bbcf7ea72adfe assets/ntal/items/void_nettle_root.json
 b1f7006ca77b2703ca81c57fb21b607cee81bba3 assets/ntal/items/void_nettle_stem.json
 3c83ee3d867a8a4d0c3b314bea6574b8a50ba351 assets/ntal/models/item/active_raw_blood_sliver.json
+2dacb63670795d559645340a64b4910e237afebc assets/ntal/models/item/ancient_beast_steak.json
 077d3f5ed1735b734b25c74bed87a84be5d27075 assets/ntal/models/item/blood_bottle.json
 ad32dcdd5c5c0fc42b0a92aea0f41e467e15959d assets/ntal/models/item/blood_silver_axe.json
 e1390bbaba0b1a286c431db181ddd882787dd727 assets/ntal/models/item/blood_silver_boots.json
@@ -141,6 +144,7 @@ ac626aa53f0a56729c7691aa1f8c0821b3c1c01d assets/ntal/models/item/blood_silver_sw
 c0d981e1ce7f19b411e9a81654fc7fb2bfc49d38 assets/ntal/models/item/blood_silver_upgrade_smithing_template.json
 b42a9c381c15f32806a2add7fd64e71a746ab402 assets/ntal/models/item/blood_silver_whip.json
 ccdd94f9edd9aaa076e76224d828f53c3978d4a5 assets/ntal/models/item/chlorine_gel_bottle.json
+3da218a49a1b91ee37477e04097ffc62e810a05d assets/ntal/models/item/cooked_ancient_beast_steak.json
 a2baff42c347ee4f70717e36f9ab9fa2a4002340 assets/ntal/models/item/cooked_crab_meat.json
 363a90eb73f5e1102fe0a70fb1149b535d6cae7c assets/ntal/models/item/crab_ceviche.json
 fa73a5ed6999fb32ee0e4b541b30438bb4133832 assets/ntal/models/item/crab_meat.json

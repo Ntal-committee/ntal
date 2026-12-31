@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ancient_beast_steak": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ntal:ancient_beast_steak"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ntal:cooked_ancient_beast_steak_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ancient_beast_steak"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ntal:cooked_ancient_beast_steak_from_smoking"
+    ]
+  }
+}

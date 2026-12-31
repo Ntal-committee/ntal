@@ -253,7 +253,9 @@ public class NtalModelProvider implements DataProvider {
         return path.equals("crab_meat")
                 || path.equals("cooked_crab_meat")
                 || path.equals("thorny_orange")
-                || path.equals("crab_ceviche");
+                || path.equals("crab_ceviche")
+                || path.equals("ancient_beast_steak")
+                || path.equals("cooked_ancient_beast_steak");
     }
     private static boolean isCrossBlockItem(String path) {
         return path.equals("void_nettle_root")

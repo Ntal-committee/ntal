@@ -176,6 +176,8 @@ public class NtalLanguageProvider implements DataProvider {
             case "cooked_crab_meat" -> "熟青蟹肉";
             case "thorny_orange" -> "刺柑";
             case "crab_ceviche" -> "刺柑酿青蟹";
+            case "ancient_beast_steak" -> "古兽肉排";
+            case "cooked_ancient_beast_steak" -> "熟古兽肉排";
             case "nitre_blast_hammer" -> "硝青爆破锤";
             case "void_nettle_leaf" -> "虚空荨麻叶";
             case "void_canvas" -> "虚空帆布";
