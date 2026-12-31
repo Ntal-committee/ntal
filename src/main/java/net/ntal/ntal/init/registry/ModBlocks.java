@@ -108,6 +108,8 @@ public class ModBlocks {
             BLOCKS.registerSimpleBlock("blood_silver_ore", () -> stone(3.0F, 3.0F));
     public static final DeferredBlock<Block> DEEPSLATE_BLOOD_SILVER_ORE =
             BLOCKS.registerSimpleBlock("deepslate_blood_silver_ore", () -> deepslate(4.5F, 3.0F));
+    public static final DeferredBlock<Block> GRIMY_LEAD_ORE =
+            BLOCKS.registerSimpleBlock("grimy_lead_ore", () -> stone(3.0F, 3.0F));
 
     public static final DeferredBlock<StemquartzSandBlock> STEMQUARTZ_SAND =
             BLOCKS.registerBlock("stemnquartz_sand",

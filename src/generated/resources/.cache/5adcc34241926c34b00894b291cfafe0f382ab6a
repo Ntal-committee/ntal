@@ -1,6 +1,6 @@
-// 26.1.2	2026-08-17T16:42:33.1532163	Ntal Tags
+// 26.1.2	2026-12-31T14:06:41.575056887	Ntal Tags
 ff123815ba19296e084cf0e925cc9082672aab9a data/minecraft/tags/block/end_stone.json
-c716f2e39947bb1c89bf0bad0d7d5f460c504ead data/minecraft/tags/block/mineable/pickaxe.json
+530ac4080426dac76812c69534a66b08ea661206 data/minecraft/tags/block/mineable/pickaxe.json
 5e52ea4859ce450838074c949833bfba72b2ee7f data/minecraft/tags/block/mineable/shovel.json
 f7dd1def731385f7b8cdd010b131b44b92a1c6e6 data/minecraft/tags/block/needs_diamond_tool.json
 7af8f1f479fd409096b15c8e408dd5ab28acf9f8 data/minecraft/tags/block/needs_iron_tool.json

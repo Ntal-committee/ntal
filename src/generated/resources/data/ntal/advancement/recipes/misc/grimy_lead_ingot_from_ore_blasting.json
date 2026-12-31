@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_grimy_lead_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ntal:grimy_lead_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ntal:grimy_lead_ingot_from_ore_blasting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_grimy_lead_ore"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ntal:grimy_lead_ingot_from_ore_blasting"
+    ]
+  }
+}

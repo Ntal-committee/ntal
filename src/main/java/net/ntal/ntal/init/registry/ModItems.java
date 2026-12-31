@@ -125,6 +125,8 @@ public class ModItems {
     public static final DeferredItem<Item> TOUGHNESS_SAND = ITEMS.registerSimpleItem("toughness_sand");
     public static final DeferredItem<Item> SLAG = ITEMS.registerSimpleItem("slag");
     public static final DeferredItem<Item> PHANTOM_RIB = ITEMS.registerSimpleItem("phantom_rib");
+    public static final DeferredItem<Item> RAW_GRIMY_LEAD = ITEMS.registerSimpleItem("raw_grimy_lead");
+    public static final DeferredItem<Item> GRIMY_LEAD_INGOT = ITEMS.registerSimpleItem("grimy_lead_ingot");
     public static final DeferredItem<Item> BLOOD_SILVER_UPGRADE_SMITHING_TEMPLATE =
             ITEMS.registerItem(
                     "blood_silver_upgrade_smithing_template",

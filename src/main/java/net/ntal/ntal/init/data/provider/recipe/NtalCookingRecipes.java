@@ -22,6 +22,55 @@ final class NtalCookingRecipes {
         temperedGlassFromSand(provider);
         crabMeatCooking(provider);
         ancientBeastSteakCooking(provider);
+        grimyLeadCooking(provider);
+    }
+
+    private static void grimyLeadCooking(NtalRecipeProvider provider) {
+        // 粗秽铅 → 秽铅锭
+        SimpleCookingRecipeBuilder.smelting(
+                        Ingredient.of(ModItems.RAW_GRIMY_LEAD.get()),
+                        RecipeCategory.MISC,
+                        CookingBookCategory.MISC,
+                        ModItems.GRIMY_LEAD_INGOT.get(),
+                        3.0F,
+                        200
+                )
+                .unlockedBy("has_raw_grimy_lead", provider.hasItem(ModItems.RAW_GRIMY_LEAD.get()))
+                .save(provider.output(), NtalRecipeProvider.key("grimy_lead_ingot_from_raw_smelting"));
+
+        SimpleCookingRecipeBuilder.blasting(
+                        Ingredient.of(ModItems.RAW_GRIMY_LEAD.get()),
+                        RecipeCategory.MISC,
+                        CookingBookCategory.MISC,
+                        ModItems.GRIMY_LEAD_INGOT.get(),
+                        3.0F,
+                        100
+                )
+                .unlockedBy("has_raw_grimy_lead", provider.hasItem(ModItems.RAW_GRIMY_LEAD.get()))
+                .save(provider.output(), NtalRecipeProvider.key("grimy_lead_ingot_from_raw_blasting"));
+
+        // 秽铅矿石（物品形式）→ 秽铅锭
+        SimpleCookingRecipeBuilder.smelting(
+                        Ingredient.of(ModBlockItems.GRIMY_LEAD_ORE.get()),
+                        RecipeCategory.MISC,
+                        CookingBookCategory.MISC,
+                        ModItems.GRIMY_LEAD_INGOT.get(),
+                        3.0F,
+                        200
+                )
+                .unlockedBy("has_grimy_lead_ore", provider.hasItem(ModBlockItems.GRIMY_LEAD_ORE.get()))
+                .save(provider.output(), NtalRecipeProvider.key("grimy_lead_ingot_from_ore_smelting"));
+
+        SimpleCookingRecipeBuilder.blasting(
+                        Ingredient.of(ModBlockItems.GRIMY_LEAD_ORE.get()),
+                        RecipeCategory.MISC,
+                        CookingBookCategory.MISC,
+                        ModItems.GRIMY_LEAD_INGOT.get(),
+                        3.0F,
+                        100
+                )
+                .unlockedBy("has_grimy_lead_ore", provider.hasItem(ModBlockItems.GRIMY_LEAD_ORE.get()))
+                .save(provider.output(), NtalRecipeProvider.key("grimy_lead_ingot_from_ore_blasting"));
     }
 
     private static void ancientBeastSteakCooking(NtalRecipeProvider provider) {

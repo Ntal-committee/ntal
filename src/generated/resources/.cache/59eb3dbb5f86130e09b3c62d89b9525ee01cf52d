@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-31T12:35:36.552378347	Loot Tables
+// 26.1.2	2026-12-31T14:06:41.569304647	Loot Tables
 7f98b067aed5713ae80231b4a1cfddbbb8a58301 data/ntal/loot_table/blocks/blood_silver_ore.json
 1db92e3dc493d7976c975e79d2a1894e97338681 data/ntal/loot_table/blocks/budding_stemnquartz.json
 a13a14789c802441bd94208728f81a8bf3e3c495 data/ntal/loot_table/blocks/chiseled_dense_shale_bircks.json
@@ -29,6 +29,7 @@ f27034e0975b6bb0ec0d5a02d0c6d3b91595fcb0 data/ntal/loot_table/blocks/dense_shale
 de96ad8a74ce802dbc9697db1c378910badb7b7a data/ntal/loot_table/blocks/dense_shale_stairs.json
 7f485ab35ada8a876539f14eed5f16fa951d2a99 data/ntal/loot_table/blocks/dense_shale_wall.json
 4a886c007dc25b624278ccad51a6d6ece7488806 data/ntal/loot_table/blocks/flowering_phoenix_tree_leaves.json
+a762509ecd0272eb6e7c7589d16a6a5c083d3e97 data/ntal/loot_table/blocks/grimy_lead_ore.json
 f1fb5144c77a04f8fd7c2299931c5d0defdc2b1c data/ntal/loot_table/blocks/large_stemnquartz_bud.json
 08958efb26cd15c613dc023a5d2b5058bf59c4b9 data/ntal/loot_table/blocks/phoenix_sapling.json
 960d6a3a0c13a4a88513308a20cc5b9b014bc042 data/ntal/loot_table/blocks/phoenix_tree_button.json

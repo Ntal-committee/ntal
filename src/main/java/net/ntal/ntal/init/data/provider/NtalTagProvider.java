@@ -265,7 +265,8 @@ public class NtalTagProvider implements DataProvider {
                                 ModBlocks.LARGE_STEMQUARTZ_BUD.get(),
                                 ModBlocks.STEMQUARTZ_BUD.get(),
                                 ModBlocks.BLOOD_SILVER_ORE.get(),
-                                ModBlocks.DEEPSLATE_BLOOD_SILVER_ORE.get()
+                                ModBlocks.DEEPSLATE_BLOOD_SILVER_ORE.get(),
+                                ModBlocks.GRIMY_LEAD_ORE.get()
                         );
                 tag(BlockTags.WALLS)
                         .add(

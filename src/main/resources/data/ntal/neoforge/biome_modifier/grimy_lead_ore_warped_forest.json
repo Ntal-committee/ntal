@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "minecraft:warped_forest",
+  "features": "ntal:grimy_lead_ore_dense",
+  "step": "underground_ores"
+}

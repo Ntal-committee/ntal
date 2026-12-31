@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-31T12:35:36.545923607	Ntal BlockStates
+// 26.1.2	2026-12-31T14:07:25.596203329	Ntal BlockStates
 5376731fc033ca5fa19353b2245fe098b8dbcd68 assets/ntal/blockstates/blood_silver_ore.json
 19e9d65c6d8c5c2fe35f035e8713140771369fd2 assets/ntal/blockstates/budding_stemnquartz.json
 3ae5acff1180537c91d3bce7a156fd99b59b3a8c assets/ntal/blockstates/chiseled_dense_shale_bircks.json
@@ -29,6 +29,7 @@ cd21f3b7d9a1a6ab46e6e8182c7e323f46cf4818 assets/ntal/blockstates/dense_shale_red
 9af572e89f8d11bf49193d18e36fc9099c3f326b assets/ntal/blockstates/dense_shale_stairs.json
 5a75b8411f34d5f63305411bd9e8d46313436e40 assets/ntal/blockstates/dense_shale_wall.json
 c8cfcd605b97b4c8298df59118abf5efe50f1f21 assets/ntal/blockstates/flowering_phoenix_tree_leaves.json
+17575cb9157a7252878052a58d2aecdf8f195034 assets/ntal/blockstates/grimy_lead_ore.json
 c508f7f2bc2a0a53dfb503aa0876e0048df000a7 assets/ntal/blockstates/large_stemnquartz_bud.json
 1546abcd8ec79ffca2a7d130e9e9b18b55fa731b assets/ntal/blockstates/phoenix_sapling.json
 8f2da4123997ee193b3b6cccdbab00c97a8368dd assets/ntal/blockstates/phoenix_tree_button.json
@@ -132,6 +133,7 @@ d754d29040ed420a91408210cad062cca8214491 assets/ntal/models/block/dense_shale_st
 836ee9e516c07a1a9eb996082f407bcb29bc42a9 assets/ntal/models/block/dense_shale_wall_side.json
 f60c78b841e91883d85238356526ffa51e0f7de8 assets/ntal/models/block/dense_shale_wall_side_tall.json
 2d8b5e0353d0a9ba2a383f33029c29475b4c9dcb assets/ntal/models/block/flowering_phoenix_tree_leaves.json
+ad74c1947fd1960c2fd5e7e40d44a196018081ba assets/ntal/models/block/grimy_lead_ore.json
 23acdb021ce1af8dd50dde9dd311368e6265ec7b assets/ntal/models/block/large_stemnquartz_bud.json
 46644ecb82ac6788a78f7809b2f5cf587b1b3b77 assets/ntal/models/block/phoenix_sapling.json
 5a63f7f2fc1242c65d2ea57b4f2607416cd30222 assets/ntal/models/block/phoenix_tree_button.json

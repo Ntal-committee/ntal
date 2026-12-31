@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-31T12:35:36.553659232	Ntal Item Models
+// 26.1.2	2026-12-31T14:06:41.571229491	Ntal Item Models
 7d78787c301d9e77372c943e7fdf7fb1db97f04c assets/ntal/items/active_raw_blood_sliver.json
 1175669e257c21720ea21599319be51cec3e3178 assets/ntal/items/ancient_beast_steak.json
 8980871a5fbc675a0b03be84dbda24d6384042a4 assets/ntal/items/blood_bottle.json
@@ -55,6 +55,8 @@ a9fa22f9a4c48861d70359000f744072c9c79bf2 assets/ntal/items/dense_shale_wall.json
 d8a371cc1896c6fc9e097a7ca017835da9c6ef07 assets/ntal/items/ender_floating_skateboard.json
 9a5dfed1241932b8c9ad9c4b7a02d63b5b05848e assets/ntal/items/flowering_phoenix_tree_leaves.json
 5fc5ede82191033fbead0891cb67ebf4bbbc9484 assets/ntal/items/golden_whip.json
+fd5dd38b878069d61b666a01893716ccd1ecd768 assets/ntal/items/grimy_lead_ingot.json
+da6cf33934024c71cd86de6b9da31826c8b1ab16 assets/ntal/items/grimy_lead_ore.json
 1ebc70caea67df6413f64a030ce8e84b65f218d2 assets/ntal/items/iron_whip.json
 a8d0153dd19277eae17953cecd74416750c14249 assets/ntal/items/large_stemnquartz_bud.json
 09c39854d5b4fce8b999558b114e379ef88702a1 assets/ntal/items/leather_whip.json
@@ -82,6 +84,7 @@ f37a627c6454d37182ac58b92129b40c2e864216 assets/ntal/items/polished_shale.json
 6a33b987c93fa6828220eb6b5cd49cfc025b8ab8 assets/ntal/items/polished_shale_stairs.json
 489fe182fbf0282bf428f4e513b5eccd34daa130 assets/ntal/items/polished_shale_wall.json
 71be6034e69daac0a787e0a999000b9648caf90e assets/ntal/items/raw_blood_sliver.json
+a33dc7c8c3029306d51f7eedbd03887f0b808c14 assets/ntal/items/raw_grimy_lead.json
 c56c9fd98478d5c16b796cfeeffb4868b2aaa87f assets/ntal/items/shale.json
 42b23524de0955138becd52e5159b54e41cfb918 assets/ntal/items/shale_bricks.json
 6ab096c3ceb2d90c9337d97b4896bc0158f2df36 assets/ntal/items/shale_bricks_slab.json
@@ -153,6 +156,7 @@ fa73a5ed6999fb32ee0e4b541b30438bb4133832 assets/ntal/models/item/crab_meat.json
 3eb7381f6aa302d7d4f74f44d91decec60845a6d assets/ntal/models/item/diamond_whip.json
 2bf709db5a504231cc78c10f6c4ab98c01bf834c assets/ntal/models/item/ender_floating_skateboard.json
 565f45f02704f02aecedb352cd6b40f37e4105c1 assets/ntal/models/item/golden_whip.json
+42ede7cf9e80ad3821c87408b2da62cf243118fb assets/ntal/models/item/grimy_lead_ingot.json
 a9733ff5954534fef11b21aacdd8167780881c93 assets/ntal/models/item/iron_whip.json
 d90eeb3564e4e4ef798a27688973f3ec7c47099b assets/ntal/models/item/large_stemnquartz_bud.json
 3bc0589b185a9d5c734bc06cc62f121d3cca864e assets/ntal/models/item/leather_whip.json
@@ -163,6 +167,7 @@ d90eeb3564e4e4ef798a27688973f3ec7c47099b assets/ntal/models/item/large_stemnquar
 ed9a156609e95ecc209cd176a6e3cd9404cf4721 assets/ntal/models/item/phoenix_sapling.json
 66c880d0f37d079a4e75d5db60e0b1aa1f83b9c7 assets/ntal/models/item/phoenix_tree_door.json
 47148179a07230b8ed62a16583769a5db43a9a93 assets/ntal/models/item/raw_blood_sliver.json
+df82a5b94b9efdc72877a9de7d38cf736c796855 assets/ntal/models/item/raw_grimy_lead.json
 23c10ce5a75625443af14fd8b5aa13d21e46f351 assets/ntal/models/item/silver_ingot.json
 0bb7d1c40b7bd5215f70f0d481e5f53591c51537 assets/ntal/models/item/slag.json
 d9b20746a4b641f78a7b126c1202e2cedc549517 assets/ntal/models/item/small_stemnquartz_bud.json

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ntal:item/resource/grimy_lead_ingot"
+  }
+}

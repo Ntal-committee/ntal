@@ -191,6 +191,9 @@ public class NtalLanguageProvider implements DataProvider {
             case "toughness_sand" -> "韧铁砂";
             case "slag" -> "熔渣";
             case "phantom_rib" -> "幻翼肋骨";
+            case "grimy_lead_ore" -> "秽铅矿石";
+            case "raw_grimy_lead" -> "粗秽铅";
+            case "grimy_lead_ingot" -> "秽铅锭";
             case "blood_silver_upgrade_smithing_template" -> "血银升级锻造模板";
             case "toughness_upgrade_smithing_template" -> "韧性升级锻造模板";
             case "blood_bottle" -> "血瓶";

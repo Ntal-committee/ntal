@@ -63,6 +63,8 @@ public class ModBlockItems {
             BLOCK_ITEMS.registerSimpleBlockItem("blood_silver_ore", ModBlocks.BLOOD_SILVER_ORE::get);
     public static final DeferredItem<BlockItem> DEEPSLATE_BLOOD_SILVER_ORE =
             BLOCK_ITEMS.registerSimpleBlockItem("deepslate_blood_silver_ore", ModBlocks.DEEPSLATE_BLOOD_SILVER_ORE::get);
+    public static final DeferredItem<BlockItem> GRIMY_LEAD_ORE =
+            BLOCK_ITEMS.registerSimpleBlockItem("grimy_lead_ore", ModBlocks.GRIMY_LEAD_ORE::get);
     public static final DeferredItem<BlockItem> STEMQUARTZ_SAND =
             BLOCK_ITEMS.registerSimpleBlockItem("stemnquartz_sand", ModBlocks.STEMQUARTZ_SAND::get);
     public static final DeferredItem<BlockItem> BUDDING_STEMQUARTZ =
