@@ -83,7 +83,8 @@ public class NtalBlockStateProvider implements DataProvider {
             saveModel(output, futures, path + "_wall", fenceGateModel("wall"));
             saveModel(output, futures, path + "_wall_open", fenceGateModel("wall_open"));
         } else if (path.equals("phoenix_tree_button")) {
-            saveModel(output, futures, path, buttonModel(false));
+            // 物品栏里的按钮需要 button_inventory 父模型才有正确的物品形态
+            saveModel(output, futures, path, buttonModel(false, true));
             saveModel(output, futures, path + "_pressed", buttonModel(true));
         } else if (path.equals("phoenix_tree_pressure_plate")) {
             saveModel(output, futures, path, pressurePlateModel(false));
