@@ -1,5 +1,7 @@
 # 新界与古域（Ntal）
 
+[![Build](https://github.com/Ntal-committee/ntal/actions/workflows/build.yml/badge.svg?branch=26.1.2neo)](https://github.com/Ntal-committee/ntal/actions/workflows/build.yml)
+
 一个面向 Minecraft Java 版 **26.1.2** 的 **NeoForge** 模组。
 
 Ntal（新界与古域）为游戏加入新的矿石、建材、植物、食物、装备与工具，以及围绕血银、韧铁、钢镁石英等材料展开的玩法。
@@ -37,6 +39,14 @@ Ntal（新界与古域）为游戏加入新的矿石、建材、植物、食物�
 - 已针对国内网络配置镜像：NeoForge 依赖走官方 ForgeCDN（`neoforged.forgecdn.net`），Gradle 分发包走华为云镜像，插件走阿里云镜像。
 
 如果 `gradlew` 没有执行权限，可以运行 `sh gradlew build`。
+
+
+## 持续集成
+
+推送到 `26.1.2neo`、提交 Pull Request 或手动触发时，GitHub Actions 会自动执行
+`sh gradlew build`，并把构建产物上传为 `ntal-mod` 工件，可在
+[Actions 页面](https://github.com/Ntal-committee/ntal/actions)下载。
+工作流文件位于 `.github/workflows/build.yml`。
 
 ## 数据生成
 
