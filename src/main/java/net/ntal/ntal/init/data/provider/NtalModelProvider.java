@@ -233,6 +233,7 @@ public class NtalModelProvider implements DataProvider {
                 || path.equals("toughness_sand")
                 || path.equals("slag")
                 || path.equals("cyan_gunpowder")
+                || path.equals("phantom_rib")
                 || path.equals("blood_silver_ingot")
                 || path.equals("blood_silver_nugget")
                 || path.equals("active_raw_blood_sliver")

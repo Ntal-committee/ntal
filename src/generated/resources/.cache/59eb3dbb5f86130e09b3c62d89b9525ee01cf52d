@@ -1,4 +1,4 @@
-// 26.1.2	2026-08-18T21:24:06.6238018	Loot Tables
+// 26.1.2	2026-12-31T12:35:36.552378347	Loot Tables
 7f98b067aed5713ae80231b4a1cfddbbb8a58301 data/ntal/loot_table/blocks/blood_silver_ore.json
 1db92e3dc493d7976c975e79d2a1894e97338681 data/ntal/loot_table/blocks/budding_stemnquartz.json
 a13a14789c802441bd94208728f81a8bf3e3c495 data/ntal/loot_table/blocks/chiseled_dense_shale_bircks.json
@@ -78,3 +78,4 @@ acf19b3d390000c86d5c835eb27c32a28c1470b8 data/ntal/loot_table/blocks/toughness_s
 c8605257570ed2636bf6e6a3e1ff2846c9f3d52c data/ntal/loot_table/blocks/trace_fossil.json
 17858760c1e137ce42140bd34322f912824518df data/ntal/loot_table/blocks/void_nettle_root.json
 d5cc34bc7c11a199a329f97835f6441a9f1d5409 data/ntal/loot_table/blocks/void_nettle_stem.json
+d5b059b1a03d40bd911c5b26055004d418a5a1c3 data/ntal/loot_table/entities/phantom_rib.json

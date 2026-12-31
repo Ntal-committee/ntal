@@ -17,6 +17,7 @@ import net.ntal.ntal.init.data.provider.NtalBlockStateProvider;
 import net.ntal.ntal.init.data.provider.NtalDamageTypeTagsProvider;
 import net.ntal.ntal.init.data.provider.NtalEntityTypeTagsProvider;
 import net.ntal.ntal.init.data.provider.NtalEquipmentAssetProvider;
+import net.ntal.ntal.init.data.provider.NtalGlobalLootModifierProvider;
 import net.ntal.ntal.init.data.provider.NtalLanguageProvider;
 import net.ntal.ntal.init.data.provider.NtalLootTableProvider;
 import net.ntal.ntal.init.data.provider.NtalModelProvider;
@@ -62,6 +63,7 @@ public class NtalData {
         generator.addProvider(true, new NtalRecipeProvider.Runner(output, lookup));
         generator.addProvider(true, new NtalTagProvider(output, lookup));
         generator.addProvider(true, new NtalLootTableProvider(output, lookup));
+        generator.addProvider(true, new NtalGlobalLootModifierProvider(output, lookup));
         generator.addProvider(true, new NtalEntityTypeTagsProvider(output, lookup));
         generator.addProvider(true, new NtalDamageTypeTagsProvider(output, lookup));
         generator.addProvider(true, NtalAdvancementProvider.create(output, lookup));

@@ -6,18 +6,24 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.ntal.ntal.NtalMod;
@@ -25,6 +31,7 @@ import net.ntal.ntal.init.registry.ModBlocks;
 import net.ntal.ntal.init.registry.ModItems;
 
 import java.util.ArrayList;
+import java.util.function.BiConsumer;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -41,7 +48,10 @@ public class NtalLootTableProvider extends LootTableProvider {
         super(
                 output,
                 Set.of(),
-                List.of(new LootTableProvider.SubProviderEntry(NtalBlockLootSubProvider::new, LootContextParamSets.BLOCK)),
+                List.of(
+                        new LootTableProvider.SubProviderEntry(NtalBlockLootSubProvider::new, LootContextParamSets.BLOCK),
+                        new LootTableProvider.SubProviderEntry(NtalAdditionalLootSubProvider::new, LootContextParamSets.ENTITY)
+                ),
                 registries
         );
     }
@@ -160,6 +170,39 @@ public class NtalLootTableProvider extends LootTableProvider {
                 }
             });
             return blocks;
+        }
+    }
+
+    /**
+     * 额外战利品表：供 GlobalLootModifier 追加到原版生物掉落上。
+     * <p>幻翼肋骨：玩家击杀时 50% 概率尝试掉落 0–2 个，受抢夺附魔影响（每级额外 0–1 个）。</p>
+     */
+    private static class NtalAdditionalLootSubProvider implements LootTableSubProvider {
+
+        private final HolderLookup.Provider registries;
+
+        private NtalAdditionalLootSubProvider(HolderLookup.Provider registries) {
+            this.registries = registries;
+        }
+
+        @Override
+        public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+            output.accept(
+                    ResourceKey.create(Registries.LOOT_TABLE,
+                            Identifier.fromNamespaceAndPath(NtalMod.MODID, "entities/phantom_rib")),
+                    LootTable.lootTable().withPool(
+                            LootPool.lootPool()
+                                    .setRolls(ConstantValue.exactly(1.0F))
+                                    .when(LootItemRandomChanceCondition.randomChance(0.5F))
+                                    .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                                    .add(LootItem.lootTableItem(ModItems.PHANTOM_RIB.get())
+                                            .apply(SetItemCountFunction.setCount(
+                                                    UniformGenerator.between(0.0F, 2.0F)))
+                                            .apply(EnchantedCountIncreaseFunction.lootingMultiplier(
+                                                    this.registries,
+                                                    UniformGenerator.between(0.0F, 1.0F))))
+                    )
+            );
         }
     }
 }

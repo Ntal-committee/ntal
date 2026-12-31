@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-31T12:17:29.794347615	Ntal Item Models
+// 26.1.2	2026-12-31T12:35:36.553659232	Ntal Item Models
 7d78787c301d9e77372c943e7fdf7fb1db97f04c assets/ntal/items/active_raw_blood_sliver.json
 1175669e257c21720ea21599319be51cec3e3178 assets/ntal/items/ancient_beast_steak.json
 8980871a5fbc675a0b03be84dbda24d6384042a4 assets/ntal/items/blood_bottle.json
@@ -61,6 +61,7 @@ a8d0153dd19277eae17953cecd74416750c14249 assets/ntal/items/large_stemnquartz_bud
 3117543d4ad9d7a9465148d6e8aeb1b801082156 assets/ntal/items/netherite_whip.json
 c7ca7778354e3913d07f087cf27e8379c0aa830f assets/ntal/items/nitre.json
 4f0daa08852f872117556a03415689c5ddd31a7a assets/ntal/items/nitre_blast_hammer.json
+ef330f61c6e1b8c6ceea9ee84202715341f89a0d assets/ntal/items/phantom_rib.json
 396ee5a77226ddd701c15000f078e966210d589c assets/ntal/items/phoenix_sapling.json
 d1a36a6b1ecf2af0229171b44e9737ce798fdb82 assets/ntal/items/phoenix_tree_button.json
 3801d452bf41e9a1002be41b8df7ddbff88292bc assets/ntal/items/phoenix_tree_door.json
@@ -158,6 +159,7 @@ d90eeb3564e4e4ef798a27688973f3ec7c47099b assets/ntal/models/item/large_stemnquar
 5c0427c622b51e067512e62b3b960550572ed355 assets/ntal/models/item/netherite_whip.json
 861f76954b82b883f8492e998b588dce71021de9 assets/ntal/models/item/nitre.json
 890c0adef58f1134a38d4bfd9b2d549e0fd3ac30 assets/ntal/models/item/nitre_blast_hammer.json
+088879dee539213f13fa63c3eee1207dc6bb9745 assets/ntal/models/item/phantom_rib.json
 ed9a156609e95ecc209cd176a6e3cd9404cf4721 assets/ntal/models/item/phoenix_sapling.json
 66c880d0f37d079a4e75d5db60e0b1aa1f83b9c7 assets/ntal/models/item/phoenix_tree_door.json
 47148179a07230b8ed62a16583769a5db43a9a93 assets/ntal/models/item/raw_blood_sliver.json
