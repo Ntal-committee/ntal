@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-31T14:06:41.571229491	Ntal Item Models
+// 26.1.2	2027-01-01T13:18:59.502394373	Ntal Item Models
 7d78787c301d9e77372c943e7fdf7fb1db97f04c assets/ntal/items/active_raw_blood_sliver.json
 1175669e257c21720ea21599319be51cec3e3178 assets/ntal/items/ancient_beast_steak.json
 8980871a5fbc675a0b03be84dbda24d6384042a4 assets/ntal/items/blood_bottle.json
@@ -55,8 +55,13 @@ a9fa22f9a4c48861d70359000f744072c9c79bf2 assets/ntal/items/dense_shale_wall.json
 d8a371cc1896c6fc9e097a7ca017835da9c6ef07 assets/ntal/items/ender_floating_skateboard.json
 9a5dfed1241932b8c9ad9c4b7a02d63b5b05848e assets/ntal/items/flowering_phoenix_tree_leaves.json
 5fc5ede82191033fbead0891cb67ebf4bbbc9484 assets/ntal/items/golden_whip.json
+f0adb9f24632d221aeaa54fbb88511b064bc6166 assets/ntal/items/grimy_lead_axe.json
+e1978bb89a7ce93d5171aa68a630152043b7d1c7 assets/ntal/items/grimy_lead_hoe.json
 fd5dd38b878069d61b666a01893716ccd1ecd768 assets/ntal/items/grimy_lead_ingot.json
 da6cf33934024c71cd86de6b9da31826c8b1ab16 assets/ntal/items/grimy_lead_ore.json
+dcfe4e13ea2f1bc82c451b63020d05347d2b441d assets/ntal/items/grimy_lead_pickaxe.json
+5fa4f517b3e117a9209e6e85b8bbb88b91e7a05e assets/ntal/items/grimy_lead_shovel.json
+e746ba3dc903ecbeed7e5b7b84a63014a737c788 assets/ntal/items/grimy_lead_sword.json
 1ebc70caea67df6413f64a030ce8e84b65f218d2 assets/ntal/items/iron_whip.json
 a8d0153dd19277eae17953cecd74416750c14249 assets/ntal/items/large_stemnquartz_bud.json
 09c39854d5b4fce8b999558b114e379ef88702a1 assets/ntal/items/leather_whip.json
@@ -156,7 +161,12 @@ fa73a5ed6999fb32ee0e4b541b30438bb4133832 assets/ntal/models/item/crab_meat.json
 3eb7381f6aa302d7d4f74f44d91decec60845a6d assets/ntal/models/item/diamond_whip.json
 2bf709db5a504231cc78c10f6c4ab98c01bf834c assets/ntal/models/item/ender_floating_skateboard.json
 565f45f02704f02aecedb352cd6b40f37e4105c1 assets/ntal/models/item/golden_whip.json
+1a1d80c3be3186d50626a599aa188f5d2f647798 assets/ntal/models/item/grimy_lead_axe.json
+1b35cd5912e22d07d39fce64042c3dc7724c844a assets/ntal/models/item/grimy_lead_hoe.json
 42ede7cf9e80ad3821c87408b2da62cf243118fb assets/ntal/models/item/grimy_lead_ingot.json
+ad95a62d475d647119e85d870ba2f41b95deba44 assets/ntal/models/item/grimy_lead_pickaxe.json
+d317194e3ec3b518f367d501d1a8c56a530cb031 assets/ntal/models/item/grimy_lead_shovel.json
+7835d88f1e53560075332d96e29c278e1c420271 assets/ntal/models/item/grimy_lead_sword.json
 a9733ff5954534fef11b21aacdd8167780881c93 assets/ntal/models/item/iron_whip.json
 d90eeb3564e4e4ef798a27688973f3ec7c47099b assets/ntal/models/item/large_stemnquartz_bud.json
 3bc0589b185a9d5c734bc06cc62f121d3cca864e assets/ntal/models/item/leather_whip.json

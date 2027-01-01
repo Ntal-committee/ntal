@@ -92,8 +92,16 @@ final class NtalCraftingRecipes {
     private static List<Material> getMaterials() {
         List<Material> materials = new ArrayList<>();
 
-        // 血银工具和盔甲都走锻造台，所以这里暂时没有材料组；
-        // 以后有可以直接在工作台合成的材料时，在这里加 .tools(...)
+        // 秽铅工具：工作台合成，形状与原版铁工具相同，材料为秽铅锭
+        materials.add(new Material("grimy_lead", ModItems.GRIMY_LEAD_INGOT.get())
+                .tools(
+                        ModItems.GRIMY_LEAD_SWORD.get(),
+                        ModItems.GRIMY_LEAD_PICKAXE.get(),
+                        ModItems.GRIMY_LEAD_AXE.get(),
+                        ModItems.GRIMY_LEAD_SHOVEL.get(),
+                        ModItems.GRIMY_LEAD_HOE.get()
+                ));
+        // 血银工具和盔甲都走锻造台，所以这里没有血银材料组
         return materials;
     }
 

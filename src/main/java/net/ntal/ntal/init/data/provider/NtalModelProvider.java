@@ -182,7 +182,13 @@ public class NtalModelProvider implements DataProvider {
                 || path.endsWith("_shovel")
                 || path.endsWith("_hoe")
                 || path.endsWith("_spear")
-                || path.endsWith("_whip"));
+                || path.endsWith("_whip"))
+                || path.startsWith("grimy_lead_")
+                && (path.endsWith("_sword")
+                || path.endsWith("_pickaxe")
+                || path.endsWith("_axe")
+                || path.endsWith("_shovel")
+                || path.endsWith("_hoe"));
     }
 
     private static Material textureFor(String path) {
@@ -193,6 +199,8 @@ public class NtalModelProvider implements DataProvider {
             texturePath = "item/tools/bloodsliver/blood_sliver_" + path.substring("blood_silver_".length());
         } else if (path.startsWith("toughness_")) {
             texturePath = "item/tools/toughness/toughness_" + path.substring("toughness_".length());
+        } else if (path.startsWith("grimy_lead_")) {
+            texturePath = "item/tools/grimylead/" + path;
         } else if (isMiscItem(path)) {
             texturePath = "item/misc/" + path;
         } else if (isVanillaWhip(path)) {

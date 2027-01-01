@@ -18,6 +18,7 @@ import net.ntal.ntal.common.item.armor.BloodSilverArmorItem;
 import net.ntal.ntal.common.item.armor.ToughnessArmorItem;
 import net.ntal.ntal.common.item.SkateboardItem;
 import net.ntal.ntal.common.item.tools.bloodsilver.*;
+import net.ntal.ntal.common.item.tools.grimylead.GrimyLeadToolMaterial;
 import net.ntal.ntal.common.item.tools.special.NitreBlastHammerItem;
 import net.ntal.ntal.common.item.tools.special.StemnquartzSpearItem;
 import net.ntal.ntal.common.item.tools.toughness.*;
@@ -127,6 +128,16 @@ public class ModItems {
     public static final DeferredItem<Item> PHANTOM_RIB = ITEMS.registerSimpleItem("phantom_rib");
     public static final DeferredItem<Item> RAW_GRIMY_LEAD = ITEMS.registerSimpleItem("raw_grimy_lead");
     public static final DeferredItem<Item> GRIMY_LEAD_INGOT = ITEMS.registerSimpleItem("grimy_lead_ingot");
+    public static final DeferredItem<Item> GRIMY_LEAD_SWORD = ITEMS.registerItem("grimy_lead_sword",
+            props -> new Item(props.sword(GrimyLeadToolMaterial.INSTANCE, 3.0F, -2.4F)));
+    public static final DeferredItem<Item> GRIMY_LEAD_PICKAXE = ITEMS.registerItem("grimy_lead_pickaxe",
+            props -> new Item(props.pickaxe(GrimyLeadToolMaterial.INSTANCE, 1.0F, -2.8F)));
+    public static final DeferredItem<Item> GRIMY_LEAD_AXE = ITEMS.registerItem("grimy_lead_axe",
+            props -> new Item(props.axe(GrimyLeadToolMaterial.INSTANCE, 6.0F, -3.1F)));
+    public static final DeferredItem<Item> GRIMY_LEAD_SHOVEL = ITEMS.registerItem("grimy_lead_shovel",
+            props -> new Item(props.shovel(GrimyLeadToolMaterial.INSTANCE, 1.5F, -3.0F)));
+    public static final DeferredItem<Item> GRIMY_LEAD_HOE = ITEMS.registerItem("grimy_lead_hoe",
+            props -> new Item(props.hoe(GrimyLeadToolMaterial.INSTANCE, -2.0F, -1.0F)));
     public static final DeferredItem<Item> BLOOD_SILVER_UPGRADE_SMITHING_TEMPLATE =
             ITEMS.registerItem(
                     "blood_silver_upgrade_smithing_template",

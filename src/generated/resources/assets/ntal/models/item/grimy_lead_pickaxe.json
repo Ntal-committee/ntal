@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "ntal:item/tools/grimylead/grimy_lead_pickaxe"
+  }
+}

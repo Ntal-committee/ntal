@@ -40,6 +40,11 @@ public class NtalTagProvider implements DataProvider {
         ) {
             @Override
             protected void addTags(HolderLookup.Provider provider) {
+                // 秽铅工具的修复材料标签（GrimyLeadToolMaterial 使用）
+                tag(TagKey.create(Registries.ITEM,
+                        Identifier.fromNamespaceAndPath(NtalMod.MODID, "repairs_grimy_lead_tools")))
+                        .add(ModItems.GRIMY_LEAD_INGOT.get());
+
                 TagKey<Item> bloodSilverWeapons = TagKey.create(
                         Registries.ITEM,
                         Identifier.fromNamespaceAndPath(NtalMod.MODID, "blood_silver_weapons")
@@ -55,11 +60,11 @@ public class NtalTagProvider implements DataProvider {
                                 ModItems.BLOOD_SILVER_WHIP.get()
                         );
 
-                tag(ItemTags.SWORDS).add(ModItems.BLOOD_SILVER_SWORD.get());
-                tag(ItemTags.PICKAXES).add(ModItems.BLOOD_SILVER_PICKAXE.get());
-                tag(ItemTags.AXES).add(ModItems.BLOOD_SILVER_AXE.get());
-                tag(ItemTags.SHOVELS).add(ModItems.BLOOD_SILVER_SHOVEL.get());
-                tag(ItemTags.HOES).add(ModItems.BLOOD_SILVER_HOE.get());
+                tag(ItemTags.SWORDS).add(ModItems.BLOOD_SILVER_SWORD.get(), ModItems.GRIMY_LEAD_SWORD.get());
+                tag(ItemTags.PICKAXES).add(ModItems.BLOOD_SILVER_PICKAXE.get(), ModItems.GRIMY_LEAD_PICKAXE.get());
+                tag(ItemTags.AXES).add(ModItems.BLOOD_SILVER_AXE.get(), ModItems.GRIMY_LEAD_AXE.get());
+                tag(ItemTags.SHOVELS).add(ModItems.BLOOD_SILVER_SHOVEL.get(), ModItems.GRIMY_LEAD_SHOVEL.get());
+                tag(ItemTags.HOES).add(ModItems.BLOOD_SILVER_HOE.get(), ModItems.GRIMY_LEAD_HOE.get());
                 tag(ItemTags.SPEARS).add(ModItems.BLOOD_SILVER_SPEAR.get());
 
                 tag(ItemTags.HEAD_ARMOR)
@@ -88,7 +93,9 @@ public class NtalTagProvider implements DataProvider {
                                 ModItems.BLOOD_SILVER_SWORD.get(),
                                 ModItems.BLOOD_SILVER_AXE.get(),
                                 ModItems.BLOOD_SILVER_SPEAR.get(),
-                                ModItems.BLOOD_SILVER_WHIP.get()
+                                ModItems.BLOOD_SILVER_WHIP.get(),
+                                ModItems.GRIMY_LEAD_SWORD.get(),
+                                ModItems.GRIMY_LEAD_AXE.get()
                         );
                 tag(ItemTags.WEAPON_ENCHANTABLE)
                         .add(
@@ -98,29 +105,44 @@ public class NtalTagProvider implements DataProvider {
                                 ModItems.BLOOD_SILVER_SHOVEL.get(),
                                 ModItems.BLOOD_SILVER_HOE.get(),
                                 ModItems.BLOOD_SILVER_SPEAR.get(),
-                                ModItems.BLOOD_SILVER_WHIP.get()
+                                ModItems.BLOOD_SILVER_WHIP.get(),
+                                ModItems.GRIMY_LEAD_SWORD.get(),
+                                ModItems.GRIMY_LEAD_AXE.get(),
+                                ModItems.GRIMY_LEAD_PICKAXE.get(),
+                                ModItems.GRIMY_LEAD_SHOVEL.get(),
+                                ModItems.GRIMY_LEAD_HOE.get()
                         );
                 tag(ItemTags.SHARP_WEAPON_ENCHANTABLE)
                         .add(
                                 ModItems.BLOOD_SILVER_SWORD.get(),
                                 ModItems.BLOOD_SILVER_AXE.get(),
                                 ModItems.BLOOD_SILVER_SPEAR.get(),
-                                ModItems.BLOOD_SILVER_WHIP.get()
+                                ModItems.BLOOD_SILVER_WHIP.get(),
+                                ModItems.GRIMY_LEAD_SWORD.get(),
+                                ModItems.GRIMY_LEAD_AXE.get()
                         );
-                tag(ItemTags.SWEEPING_ENCHANTABLE).add(ModItems.BLOOD_SILVER_SWORD.get());
-                tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).add(ModItems.BLOOD_SILVER_SWORD.get());
+                tag(ItemTags.SWEEPING_ENCHANTABLE).add(ModItems.BLOOD_SILVER_SWORD.get(), ModItems.GRIMY_LEAD_SWORD.get());
+                tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).add(ModItems.BLOOD_SILVER_SWORD.get(), ModItems.GRIMY_LEAD_SWORD.get());
                 tag(ItemTags.MINING_ENCHANTABLE)
                         .add(
                                 ModItems.BLOOD_SILVER_PICKAXE.get(),
                                 ModItems.BLOOD_SILVER_AXE.get(),
                                 ModItems.BLOOD_SILVER_SHOVEL.get(),
-                                ModItems.BLOOD_SILVER_HOE.get()
+                                ModItems.BLOOD_SILVER_HOE.get(),
+                                ModItems.GRIMY_LEAD_PICKAXE.get(),
+                                ModItems.GRIMY_LEAD_AXE.get(),
+                                ModItems.GRIMY_LEAD_SHOVEL.get(),
+                                ModItems.GRIMY_LEAD_HOE.get()
                         );
                 tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(
                         ModItems.BLOOD_SILVER_PICKAXE.get(),
                         ModItems.BLOOD_SILVER_AXE.get(),
                         ModItems.BLOOD_SILVER_SHOVEL.get(),
-                        ModItems.BLOOD_SILVER_HOE.get()
+                        ModItems.BLOOD_SILVER_HOE.get(),
+                        ModItems.GRIMY_LEAD_PICKAXE.get(),
+                        ModItems.GRIMY_LEAD_AXE.get(),
+                        ModItems.GRIMY_LEAD_SHOVEL.get(),
+                        ModItems.GRIMY_LEAD_HOE.get()
                 );
                 tag(ItemTags.DURABILITY_ENCHANTABLE)
                         .add(
@@ -131,6 +153,11 @@ public class NtalTagProvider implements DataProvider {
                                 ModItems.BLOOD_SILVER_HOE.get(),
                                 ModItems.BLOOD_SILVER_SPEAR.get(),
                                 ModItems.BLOOD_SILVER_WHIP.get(),
+                                ModItems.GRIMY_LEAD_SWORD.get(),
+                                ModItems.GRIMY_LEAD_PICKAXE.get(),
+                                ModItems.GRIMY_LEAD_AXE.get(),
+                                ModItems.GRIMY_LEAD_SHOVEL.get(),
+                                ModItems.GRIMY_LEAD_HOE.get(),
                                 ModItems.BLOOD_SILVER_HELMET.get(),
                                 ModItems.BLOOD_SILVER_CHESTPLATE.get(),
                                 ModItems.BLOOD_SILVER_LEGGINGS.get(),
@@ -149,6 +176,11 @@ public class NtalTagProvider implements DataProvider {
                                 ModItems.BLOOD_SILVER_HOE.get(),
                                 ModItems.BLOOD_SILVER_SPEAR.get(),
                                 ModItems.BLOOD_SILVER_WHIP.get(),
+                                ModItems.GRIMY_LEAD_SWORD.get(),
+                                ModItems.GRIMY_LEAD_PICKAXE.get(),
+                                ModItems.GRIMY_LEAD_AXE.get(),
+                                ModItems.GRIMY_LEAD_SHOVEL.get(),
+                                ModItems.GRIMY_LEAD_HOE.get(),
                                 ModItems.BLOOD_SILVER_HELMET.get(),
                                 ModItems.BLOOD_SILVER_CHESTPLATE.get(),
                                 ModItems.BLOOD_SILVER_LEGGINGS.get(),
