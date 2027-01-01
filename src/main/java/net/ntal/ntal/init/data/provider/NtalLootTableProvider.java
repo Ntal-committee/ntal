@@ -22,6 +22,7 @@ import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
@@ -90,6 +91,8 @@ public class NtalLootTableProvider extends LootTableProvider {
                         || path.equals("void_nettle_root")
                         || path.equals("void_nettle_stem")) {
                     this.add(block, noDrop());
+                } else if (path.equals("phoenix_tree_leaves") || path.equals("flowering_phoenix_tree_leaves")) {
+                    this.add(block, this::createPhoenixTreeLeavesDrops);
                 } else if (path.equals("phoenix_tree_wall_sign")) {
                     // 墙上告示牌没有对应物品，掉落普通告示牌
                     this.add(block, this.createSingleItemTable(ModBlockItems.PHOENIX_TREE_SIGN.get()));
@@ -99,6 +102,34 @@ public class NtalLootTableProvider extends LootTableProvider {
                     this.dropSelf(block);
                 }
             }
+        }
+
+        /**
+         * 青桐树叶掉落：剪刀/精准采集掉自身；否则
+         * 10% 木棍、10% 青桐树苗、5% 刺柑。
+         */
+        private LootTable.Builder createPhoenixTreeLeavesDrops(Block block) {
+            return this.createSilkTouchOrShearsDispatchTable(
+                    block,
+                    this.applyExplosionCondition(block, LootItem.lootTableItem(ModBlockItems.PHOENIX_SAPLING.get()))
+                            .when(LootItemRandomChanceCondition.randomChance(0.10F))
+            ).withPool(
+                    LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1.0F))
+                            .when(this.noShearsOrSilkTouch())
+                            .add(this.applyExplosionDecay(block, LootItem.lootTableItem(Items.STICK))
+                                    .when(LootItemRandomChanceCondition.randomChance(0.10F)))
+            ).withPool(
+                    LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1.0F))
+                            .when(this.noShearsOrSilkTouch())
+                            .add(this.applyExplosionDecay(block, LootItem.lootTableItem(ModItems.THORNY_ORANGE.get()))
+                                    .when(LootItemRandomChanceCondition.randomChance(0.05F)))
+            );
+        }
+
+        private LootItemCondition.Builder noShearsOrSilkTouch() {
+            return this.hasSilkTouch().or(this.hasShears()).invert();
         }
 
         private static Item oreItem(String path) {

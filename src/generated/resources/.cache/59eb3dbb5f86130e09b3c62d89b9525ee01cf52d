@@ -1,4 +1,4 @@
-// 26.1.2	2027-01-01T15:51:02.311309481	Loot Tables
+// 26.1.2	2027-01-01T16:52:27.454856044	Loot Tables
 7f98b067aed5713ae80231b4a1cfddbbb8a58301 data/ntal/loot_table/blocks/blood_silver_ore.json
 1db92e3dc493d7976c975e79d2a1894e97338681 data/ntal/loot_table/blocks/budding_stemnquartz.json
 a13a14789c802441bd94208728f81a8bf3e3c495 data/ntal/loot_table/blocks/chiseled_dense_shale_bircks.json
@@ -28,7 +28,7 @@ f27034e0975b6bb0ec0d5a02d0c6d3b91595fcb0 data/ntal/loot_table/blocks/dense_shale
 5e90485e344ea691028dfb0f02faf55597e4109b data/ntal/loot_table/blocks/dense_shale_slab.json
 de96ad8a74ce802dbc9697db1c378910badb7b7a data/ntal/loot_table/blocks/dense_shale_stairs.json
 7f485ab35ada8a876539f14eed5f16fa951d2a99 data/ntal/loot_table/blocks/dense_shale_wall.json
-4a886c007dc25b624278ccad51a6d6ece7488806 data/ntal/loot_table/blocks/flowering_phoenix_tree_leaves.json
+f746c583f47e0044d73935426820a16d378b00f0 data/ntal/loot_table/blocks/flowering_phoenix_tree_leaves.json
 a762509ecd0272eb6e7c7589d16a6a5c083d3e97 data/ntal/loot_table/blocks/grimy_lead_ore.json
 f1fb5144c77a04f8fd7c2299931c5d0defdc2b1c data/ntal/loot_table/blocks/large_stemnquartz_bud.json
 08958efb26cd15c613dc023a5d2b5058bf59c4b9 data/ntal/loot_table/blocks/phoenix_sapling.json
@@ -37,7 +37,7 @@ f1fb5144c77a04f8fd7c2299931c5d0defdc2b1c data/ntal/loot_table/blocks/large_stemn
 9de35c31dd02d5c891802a17b58bb0d069f90c27 data/ntal/loot_table/blocks/phoenix_tree_fence.json
 73bd510ca01aa837339094b42611ccd191a077a0 data/ntal/loot_table/blocks/phoenix_tree_fence_gate.json
 2f34f73b3984a5874e90eedf2cf667e3cb1e5d33 data/ntal/loot_table/blocks/phoenix_tree_hanging_sign.json
-9661febe78f5fed157cbff87079efe514f29e2b0 data/ntal/loot_table/blocks/phoenix_tree_leaves.json
+5b86341b1f4f7a37f437e7739dc93c003e603581 data/ntal/loot_table/blocks/phoenix_tree_leaves.json
 00a2710a00f143853d99a84c7ec0b62e768c4613 data/ntal/loot_table/blocks/phoenix_tree_log.json
 115e3448067c508abf3397f09239934cd61a3dca data/ntal/loot_table/blocks/phoenix_tree_planks.json
 abcd1f310d7abc749c7ceef47973b3bd01cd5e57 data/ntal/loot_table/blocks/phoenix_tree_pressure_plate.json

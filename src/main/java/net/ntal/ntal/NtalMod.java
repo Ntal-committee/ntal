@@ -60,6 +60,7 @@ public class NtalMod {
         ModEffects.EFFECTS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
         ModParticles.PARTICLE_TYPES.register(modEventBus);
+        ModFeatures.FEATURES.register(modEventBus);
         NtalMod.addNetworkMessage(
                 EmptyWhipSweepPayload.TYPE,
                 EmptyWhipSweepPayload.STREAM_CODEC,

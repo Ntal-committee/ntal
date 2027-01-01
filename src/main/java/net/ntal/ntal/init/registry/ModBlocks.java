@@ -24,7 +24,6 @@ import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -222,7 +221,7 @@ public class ModBlocks {
     public static final DeferredBlock<LeavesBlock> FLOWERING_PHOENIX_TREE_LEAVES =
             BLOCKS.registerBlock("flowering_phoenix_tree_leaves", PhoenixTreeLeavesBlock::new, ModBlocks::leaves);
     public static final DeferredBlock<SaplingBlock> PHOENIX_SAPLING =
-            BLOCKS.registerBlock("phoenix_sapling", props -> new SaplingBlock(TreeGrower.OAK, props), ModBlocks::sapling);
+            BLOCKS.registerBlock("phoenix_sapling", props -> new SaplingBlock(ModTreeGrowers.PHOENIX_TREE_GROWER, props), ModBlocks::sapling);
     public static final DeferredBlock<DoorBlock> PHOENIX_TREE_DOOR =
             BLOCKS.registerBlock("phoenix_tree_door", props -> new DoorBlock(BlockSetType.OAK, props), ModBlocks::wood);
     public static final DeferredBlock<TrapDoorBlock> PHOENIX_TREE_TRAPDOOR =
