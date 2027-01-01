@@ -1,0 +1,10 @@
+{
+  "values": {
+    "ntal:phoenix_tree_log": {
+      "stripped_block": "ntal:stripped_phoenix_tree_log"
+    },
+    "ntal:phoenix_tree_wood": {
+      "stripped_block": "ntal:stripped_phoenix_tree_wood"
+    }
+  }
+}

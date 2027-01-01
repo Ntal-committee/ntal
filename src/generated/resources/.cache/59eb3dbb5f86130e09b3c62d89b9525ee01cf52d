@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-31T14:06:41.569304647	Loot Tables
+// 26.1.2	2027-01-01T15:51:02.311309481	Loot Tables
 7f98b067aed5713ae80231b4a1cfddbbb8a58301 data/ntal/loot_table/blocks/blood_silver_ore.json
 1db92e3dc493d7976c975e79d2a1894e97338681 data/ntal/loot_table/blocks/budding_stemnquartz.json
 a13a14789c802441bd94208728f81a8bf3e3c495 data/ntal/loot_table/blocks/chiseled_dense_shale_bircks.json
@@ -36,11 +36,18 @@ f1fb5144c77a04f8fd7c2299931c5d0defdc2b1c data/ntal/loot_table/blocks/large_stemn
 3d98d181dd4c2f13413af21bed4cabc407fdc4b7 data/ntal/loot_table/blocks/phoenix_tree_door.json
 9de35c31dd02d5c891802a17b58bb0d069f90c27 data/ntal/loot_table/blocks/phoenix_tree_fence.json
 73bd510ca01aa837339094b42611ccd191a077a0 data/ntal/loot_table/blocks/phoenix_tree_fence_gate.json
+2f34f73b3984a5874e90eedf2cf667e3cb1e5d33 data/ntal/loot_table/blocks/phoenix_tree_hanging_sign.json
 9661febe78f5fed157cbff87079efe514f29e2b0 data/ntal/loot_table/blocks/phoenix_tree_leaves.json
 00a2710a00f143853d99a84c7ec0b62e768c4613 data/ntal/loot_table/blocks/phoenix_tree_log.json
 115e3448067c508abf3397f09239934cd61a3dca data/ntal/loot_table/blocks/phoenix_tree_planks.json
 abcd1f310d7abc749c7ceef47973b3bd01cd5e57 data/ntal/loot_table/blocks/phoenix_tree_pressure_plate.json
+b6bbfa016785f18fb6a099e8ce245ba51fb7dcb1 data/ntal/loot_table/blocks/phoenix_tree_shelf.json
+8ccb333e3f13bb91f4807fc331b81f05c20509c3 data/ntal/loot_table/blocks/phoenix_tree_sign.json
+80bc3dbb3a07ea00fbe2abc87dbc49a91f4a31f7 data/ntal/loot_table/blocks/phoenix_tree_slab.json
+4c39272d2e9a03aedeee20b7425d0b749efb141a data/ntal/loot_table/blocks/phoenix_tree_stairs.json
 8143e39d8a3c6e5dbcccfdb34bf9efe3d7709e91 data/ntal/loot_table/blocks/phoenix_tree_trapdoor.json
+a50df43d2556cf8c70f7797e0b1b8e0e05effb1a data/ntal/loot_table/blocks/phoenix_tree_wall_hanging_sign.json
+c78dd9a107d9b46ed1ab6bafb3d713e5c47338e6 data/ntal/loot_table/blocks/phoenix_tree_wall_sign.json
 c3a3d0701164689accbde19b4369ed4e96589322 data/ntal/loot_table/blocks/phoenix_tree_wood.json
 f33e62cc7fe6b1aa49a6d9b281f6db4d224c33b3 data/ntal/loot_table/blocks/polished_dense_shale.json
 9aedd39f1630397e7a1181771512d5cae02a2f33 data/ntal/loot_table/blocks/polished_dense_shale_slab.json

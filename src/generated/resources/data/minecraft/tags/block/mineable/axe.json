@@ -1,0 +1,22 @@
+{
+  "values": [
+    "ntal:phoenix_tree_log",
+    "ntal:stripped_phoenix_tree_log",
+    "ntal:phoenix_tree_wood",
+    "ntal:stripped_phoenix_tree_wood",
+    "ntal:phoenix_tree_planks",
+    "ntal:phoenix_tree_stairs",
+    "ntal:phoenix_tree_slab",
+    "ntal:phoenix_tree_fence",
+    "ntal:phoenix_tree_fence_gate",
+    "ntal:phoenix_tree_door",
+    "ntal:phoenix_tree_trapdoor",
+    "ntal:phoenix_tree_pressure_plate",
+    "ntal:phoenix_tree_button",
+    "ntal:phoenix_tree_sign",
+    "ntal:phoenix_tree_wall_sign",
+    "ntal:phoenix_tree_hanging_sign",
+    "ntal:phoenix_tree_wall_hanging_sign",
+    "ntal:phoenix_tree_shelf"
+  ]
+}

@@ -87,6 +87,8 @@ public class NtalLanguageProvider implements DataProvider {
             json.addProperty("capability.ntal.effect.repair_on_block_break", "破坏方块时修复 %s 点耐久");
             json.addProperty("capability.ntal.effect.repair_on_hit_entity", "命中实体时修复 %s 点耐久");
             json.addProperty("capability.ntal.effect.repair_on_kill_entity", "击杀实体时修复 %s 点耐久");
+            json.addProperty("block.ntal.phoenix_tree_wall_sign", "墙上青桐告示牌");
+            json.addProperty("block.ntal.phoenix_tree_wall_hanging_sign", "墙上悬挂式青桐告示牌");
         } else {
             json.addProperty("creativetab.ntal.ntal_tab", "New Realm & Ancient Domain");
             json.addProperty("creativetab.ntal.items_tab", "New Realm & Ancient Domain · Items");
@@ -119,6 +121,8 @@ public class NtalLanguageProvider implements DataProvider {
             json.addProperty("capability.ntal.effect.repair_on_block_break", "Repairs %s durability when breaking blocks");
             json.addProperty("capability.ntal.effect.repair_on_hit_entity", "Repairs %s durability when hitting entities");
             json.addProperty("capability.ntal.effect.repair_on_kill_entity", "Repairs %s durability when killing entities");
+            json.addProperty("block.ntal.phoenix_tree_wall_sign", "Phoenix Tree Wall Sign");
+            json.addProperty("block.ntal.phoenix_tree_wall_hanging_sign", "Phoenix Tree Wall Hanging Sign");
         }
     }
 
@@ -253,6 +257,11 @@ public class NtalLanguageProvider implements DataProvider {
             case "phoenix_tree_fence_gate" -> "青桐栅栏门";
             case "phoenix_tree_button" -> "青桐按钮";
             case "phoenix_tree_pressure_plate" -> "青桐压力板";
+            case "phoenix_tree_stairs" -> "青桐木楼梯";
+            case "phoenix_tree_slab" -> "青桐木台阶";
+            case "phoenix_tree_sign" -> "青桐告示牌";
+            case "phoenix_tree_hanging_sign" -> "悬挂式青桐告示牌";
+            case "phoenix_tree_shelf" -> "青桐置物架";
             case "leather_whip" -> "皮鞭";
             case "stone_whip" -> "石鞭";
             case "iron_whip" -> "铁鞭";

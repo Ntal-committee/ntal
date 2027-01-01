@@ -27,6 +27,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCon
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.ntal.ntal.NtalMod;
+import net.ntal.ntal.init.registry.ModBlockItems;
 import net.ntal.ntal.init.registry.ModBlocks;
 import net.ntal.ntal.init.registry.ModItems;
 
@@ -89,6 +90,11 @@ public class NtalLootTableProvider extends LootTableProvider {
                         || path.equals("void_nettle_root")
                         || path.equals("void_nettle_stem")) {
                     this.add(block, noDrop());
+                } else if (path.equals("phoenix_tree_wall_sign")) {
+                    // 墙上告示牌没有对应物品，掉落普通告示牌
+                    this.add(block, this.createSingleItemTable(ModBlockItems.PHOENIX_TREE_SIGN.get()));
+                } else if (path.equals("phoenix_tree_wall_hanging_sign")) {
+                    this.add(block, this.createSingleItemTable(ModBlockItems.PHOENIX_TREE_HANGING_SIGN.get()));
                 } else {
                     this.dropSelf(block);
                 }

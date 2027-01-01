@@ -73,6 +73,16 @@ public class NtalModelProvider implements DataProvider {
                 flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/misc/phoenix_sapling")));
             } else if ("phoenix_tree_door".equals(id.getPath())) {
                 flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/block/phoenix_tree_door")));
+            } else if ("phoenix_tree_sign".equals(id.getPath())) {
+                flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/phoenix_tree_sign")));
+            } else if ("phoenix_tree_hanging_sign".equals(id.getPath())) {
+                flatItem(id, new Material(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/phoenix_tree_hanging_sign")));
+            } else if ("phoenix_tree_shelf".equals(id.getPath())) {
+                // 置物架物品用专用展示模型（与方块模型不同）
+                this.generatedClientItems.put(id, new ClientItem(
+                        ItemModelUtils.plainModel(Identifier.fromNamespaceAndPath(NtalMod.MODID, "block/phoenix_tree_shelf_inventory")),
+                        ClientItem.Properties.DEFAULT
+                ));
             } else if (isCrossBlockItem(id.getPath())) {
                 flatItem(id, crossBlockTexture(id.getPath()));
             } else if (item instanceof BlockItem) {

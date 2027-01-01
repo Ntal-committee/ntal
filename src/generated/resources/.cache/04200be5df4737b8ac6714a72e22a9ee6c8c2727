@@ -1,4 +1,4 @@
-// 26.1.2	2027-01-01T13:18:59.502394373	Ntal Item Models
+// 26.1.2	2027-01-01T15:51:02.313404481	Ntal Item Models
 7d78787c301d9e77372c943e7fdf7fb1db97f04c assets/ntal/items/active_raw_blood_sliver.json
 1175669e257c21720ea21599319be51cec3e3178 assets/ntal/items/ancient_beast_steak.json
 8980871a5fbc675a0b03be84dbda24d6384042a4 assets/ntal/items/blood_bottle.json
@@ -74,10 +74,15 @@ d1a36a6b1ecf2af0229171b44e9737ce798fdb82 assets/ntal/items/phoenix_tree_button.j
 3801d452bf41e9a1002be41b8df7ddbff88292bc assets/ntal/items/phoenix_tree_door.json
 e8cc8e46051ff197afdc89295e293ff752da3cb8 assets/ntal/items/phoenix_tree_fence.json
 264997589109bc0cb78af7bb1ec4ab100c7d8322 assets/ntal/items/phoenix_tree_fence_gate.json
+6aff297a421553dae3f535f3c4e414c820ef07b2 assets/ntal/items/phoenix_tree_hanging_sign.json
 8beebe942502f4e1e8ce048eb4e5e5ca0856f550 assets/ntal/items/phoenix_tree_leaves.json
 f6302c431cd505590d7dd006cd8c33bdb4321b7e assets/ntal/items/phoenix_tree_log.json
 831295d3c5448ffb7329fd627641a31564644b70 assets/ntal/items/phoenix_tree_planks.json
 3d8c2f58f73e791bf1b4102ed0346ace7ee2d483 assets/ntal/items/phoenix_tree_pressure_plate.json
+9cc2a042021c55629d829923951e4f10e7aaf376 assets/ntal/items/phoenix_tree_shelf.json
+36b96379e6125958fa7c0cca17e8cf00d09ae75f assets/ntal/items/phoenix_tree_sign.json
+8765082480b752608410bcd49c9a2f7445f797e0 assets/ntal/items/phoenix_tree_slab.json
+81a6e7bf69710acc2eb65f3ff988a26b56515c10 assets/ntal/items/phoenix_tree_stairs.json
 c902be7712315a116d9c2a9aabe407ef48bae7fe assets/ntal/items/phoenix_tree_trapdoor.json
 5353f8aa77dd046556bba064b3e5ffd32ef3a02c assets/ntal/items/phoenix_tree_wood.json
 7abe49209890eb7615287e58b1d0f815998c9df1 assets/ntal/items/polished_dense_shale.json
@@ -176,6 +181,8 @@ d90eeb3564e4e4ef798a27688973f3ec7c47099b assets/ntal/models/item/large_stemnquar
 088879dee539213f13fa63c3eee1207dc6bb9745 assets/ntal/models/item/phantom_rib.json
 ed9a156609e95ecc209cd176a6e3cd9404cf4721 assets/ntal/models/item/phoenix_sapling.json
 66c880d0f37d079a4e75d5db60e0b1aa1f83b9c7 assets/ntal/models/item/phoenix_tree_door.json
+b9015f773a269c46a9b6e59932c3d6e16e600836 assets/ntal/models/item/phoenix_tree_hanging_sign.json
+4a1777a788bbbedc4d2d609d1c65c118f99eb521 assets/ntal/models/item/phoenix_tree_sign.json
 47148179a07230b8ed62a16583769a5db43a9a93 assets/ntal/models/item/raw_blood_sliver.json
 df82a5b94b9efdc72877a9de7d38cf736c796855 assets/ntal/models/item/raw_grimy_lead.json
 23c10ce5a75625443af14fd8b5aa13d21e46f351 assets/ntal/models/item/silver_ingot.json

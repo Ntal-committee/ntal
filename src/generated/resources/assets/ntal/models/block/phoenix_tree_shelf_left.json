@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_left",
+  "textures": {
+    "all": "ntal:block/building/phoenix_tree_shelf",
+    "particle": "ntal:block/nature/stripped_phoenix_tree_log"
+  }
+}

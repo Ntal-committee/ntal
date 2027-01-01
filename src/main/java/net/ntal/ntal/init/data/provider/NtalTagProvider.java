@@ -13,6 +13,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.ntal.ntal.NtalMod;
+import net.ntal.ntal.init.registry.ModBlockItems;
 import net.ntal.ntal.init.registry.ModBlocks;
 import net.ntal.ntal.init.registry.ModItems;
 
@@ -44,6 +45,34 @@ public class NtalTagProvider implements DataProvider {
                 tag(TagKey.create(Registries.ITEM,
                         Identifier.fromNamespaceAndPath(NtalMod.MODID, "repairs_grimy_lead_tools")))
                         .add(ModItems.GRIMY_LEAD_INGOT.get());
+
+                // 青桐木系列标签
+                TagKey<Item> phoenixTreeLogs = TagKey.create(Registries.ITEM,
+                        Identifier.fromNamespaceAndPath(NtalMod.MODID, "phoenix_tree_logs"));
+                tag(phoenixTreeLogs).add(
+                        ModBlockItems.PHOENIX_TREE_LOG.get(),
+                        ModBlockItems.STRIPPED_PHOENIX_TREE_LOG.get(),
+                        ModBlockItems.PHOENIX_TREE_WOOD.get(),
+                        ModBlockItems.STRIPPED_PHOENIX_TREE_WOOD.get()
+                );
+                tag(ItemTags.LOGS_THAT_BURN).addTag(phoenixTreeLogs);
+                tag(ItemTags.PLANKS).add(ModBlockItems.PHOENIX_TREE_PLANKS.get());
+                tag(ItemTags.WOODEN_STAIRS).add(ModBlockItems.PHOENIX_TREE_STAIRS.get());
+                tag(ItemTags.WOODEN_SLABS).add(ModBlockItems.PHOENIX_TREE_SLAB.get());
+                tag(ItemTags.WOODEN_FENCES).add(ModBlockItems.PHOENIX_TREE_FENCE.get());
+                tag(ItemTags.FENCE_GATES).add(ModBlockItems.PHOENIX_TREE_FENCE_GATE.get());
+                tag(ItemTags.WOODEN_DOORS).add(ModBlockItems.PHOENIX_TREE_DOOR.get());
+                tag(ItemTags.WOODEN_TRAPDOORS).add(ModBlockItems.PHOENIX_TREE_TRAPDOOR.get());
+                tag(ItemTags.WOODEN_PRESSURE_PLATES).add(ModBlockItems.PHOENIX_TREE_PRESSURE_PLATE.get());
+                tag(ItemTags.WOODEN_BUTTONS).add(ModBlockItems.PHOENIX_TREE_BUTTON.get());
+                tag(ItemTags.SIGNS).add(ModBlockItems.PHOENIX_TREE_SIGN.get());
+                tag(ItemTags.HANGING_SIGNS).add(ModBlockItems.PHOENIX_TREE_HANGING_SIGN.get());
+                tag(ItemTags.WOODEN_SHELVES).add(ModBlockItems.PHOENIX_TREE_SHELF.get());
+                tag(ItemTags.LEAVES).add(
+                        ModBlockItems.PHOENIX_TREE_LEAVES.get(),
+                        ModBlockItems.FLOWERING_PHOENIX_TREE_LEAVES.get()
+                );
+                tag(ItemTags.SAPLINGS).add(ModBlockItems.PHOENIX_SAPLING.get());
 
                 TagKey<Item> bloodSilverWeapons = TagKey.create(
                         Registries.ITEM,
@@ -236,6 +265,57 @@ public class NtalTagProvider implements DataProvider {
                         .add(ModBlocks.CLIMBING_VINE_END_STONE.get());
                 tag(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("minecraft", "shears_mineable")))
                         .add(ModBlocks.VOID_NETTLE_ROOT.get(), ModBlocks.VOID_NETTLE_STEM.get());
+
+                // 青桐木系列标签
+                TagKey<Block> phoenixTreeLogs = TagKey.create(Registries.BLOCK,
+                        Identifier.fromNamespaceAndPath(NtalMod.MODID, "phoenix_tree_logs"));
+                tag(phoenixTreeLogs).add(
+                        ModBlocks.PHOENIX_TREE_LOG.get(),
+                        ModBlocks.STRIPPED_PHOENIX_TREE_LOG.get(),
+                        ModBlocks.PHOENIX_TREE_WOOD.get(),
+                        ModBlocks.STRIPPED_PHOENIX_TREE_WOOD.get()
+                );
+                tag(BlockTags.LOGS_THAT_BURN).addTag(phoenixTreeLogs);
+                tag(BlockTags.OVERWORLD_NATURAL_LOGS).add(ModBlocks.PHOENIX_TREE_LOG.get());
+                tag(BlockTags.PLANKS).add(ModBlocks.PHOENIX_TREE_PLANKS.get());
+                tag(BlockTags.WOODEN_STAIRS).add(ModBlocks.PHOENIX_TREE_STAIRS.get());
+                tag(BlockTags.WOODEN_SLABS).add(ModBlocks.PHOENIX_TREE_SLAB.get());
+                tag(BlockTags.WOODEN_FENCES).add(ModBlocks.PHOENIX_TREE_FENCE.get());
+                tag(BlockTags.FENCE_GATES).add(ModBlocks.PHOENIX_TREE_FENCE_GATE.get());
+                tag(BlockTags.WOODEN_DOORS).add(ModBlocks.PHOENIX_TREE_DOOR.get());
+                tag(BlockTags.WOODEN_TRAPDOORS).add(ModBlocks.PHOENIX_TREE_TRAPDOOR.get());
+                tag(BlockTags.WOODEN_PRESSURE_PLATES).add(ModBlocks.PHOENIX_TREE_PRESSURE_PLATE.get());
+                tag(BlockTags.WOODEN_BUTTONS).add(ModBlocks.PHOENIX_TREE_BUTTON.get());
+                tag(BlockTags.STANDING_SIGNS).add(ModBlocks.PHOENIX_TREE_SIGN.get());
+                tag(BlockTags.WALL_SIGNS).add(ModBlocks.PHOENIX_TREE_WALL_SIGN.get());
+                tag(BlockTags.CEILING_HANGING_SIGNS).add(ModBlocks.PHOENIX_TREE_HANGING_SIGN.get());
+                tag(BlockTags.WALL_HANGING_SIGNS).add(ModBlocks.PHOENIX_TREE_WALL_HANGING_SIGN.get());
+                tag(BlockTags.WOODEN_SHELVES).add(ModBlocks.PHOENIX_TREE_SHELF.get());
+                tag(BlockTags.LEAVES).add(
+                        ModBlocks.PHOENIX_TREE_LEAVES.get(),
+                        ModBlocks.FLOWERING_PHOENIX_TREE_LEAVES.get()
+                );
+                tag(BlockTags.SAPLINGS).add(ModBlocks.PHOENIX_SAPLING.get());
+                tag(BlockTags.MINEABLE_WITH_AXE).add(
+                        ModBlocks.PHOENIX_TREE_LOG.get(),
+                        ModBlocks.STRIPPED_PHOENIX_TREE_LOG.get(),
+                        ModBlocks.PHOENIX_TREE_WOOD.get(),
+                        ModBlocks.STRIPPED_PHOENIX_TREE_WOOD.get(),
+                        ModBlocks.PHOENIX_TREE_PLANKS.get(),
+                        ModBlocks.PHOENIX_TREE_STAIRS.get(),
+                        ModBlocks.PHOENIX_TREE_SLAB.get(),
+                        ModBlocks.PHOENIX_TREE_FENCE.get(),
+                        ModBlocks.PHOENIX_TREE_FENCE_GATE.get(),
+                        ModBlocks.PHOENIX_TREE_DOOR.get(),
+                        ModBlocks.PHOENIX_TREE_TRAPDOOR.get(),
+                        ModBlocks.PHOENIX_TREE_PRESSURE_PLATE.get(),
+                        ModBlocks.PHOENIX_TREE_BUTTON.get(),
+                        ModBlocks.PHOENIX_TREE_SIGN.get(),
+                        ModBlocks.PHOENIX_TREE_WALL_SIGN.get(),
+                        ModBlocks.PHOENIX_TREE_HANGING_SIGN.get(),
+                        ModBlocks.PHOENIX_TREE_WALL_HANGING_SIGN.get(),
+                        ModBlocks.PHOENIX_TREE_SHELF.get()
+                );
                 tag(BlockTags.MINEABLE_WITH_PICKAXE)
                         .add(
                                 ModBlocks.CLIMBING_VINE_END_STONE.get(),

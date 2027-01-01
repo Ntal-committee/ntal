@@ -3,6 +3,7 @@ package net.ntal.ntal.init.registry;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
@@ -10,13 +11,18 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.MagmaBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -229,6 +235,24 @@ public class ModBlocks {
             BLOCKS.registerBlock("phoenix_tree_button", props -> new ButtonBlock(BlockSetType.OAK, 30, props), ModBlocks::wood);
     public static final DeferredBlock<PressurePlateBlock> PHOENIX_TREE_PRESSURE_PLATE =
             BLOCKS.registerBlock("phoenix_tree_pressure_plate", props -> new PressurePlateBlock(BlockSetType.OAK, props), ModBlocks::wood);
+    public static final DeferredBlock<StairBlock> PHOENIX_TREE_STAIRS =
+            stairs("phoenix_tree_stairs", PHOENIX_TREE_PLANKS, ModBlocks::wood);
+    public static final DeferredBlock<SlabBlock> PHOENIX_TREE_SLAB =
+            slab("phoenix_tree_slab", ModBlocks::wood);
+    public static final DeferredBlock<StandingSignBlock> PHOENIX_TREE_SIGN =
+            BLOCKS.registerBlock("phoenix_tree_sign",
+                    props -> new StandingSignBlock(ModWoodTypes.PHOENIX_TREE, props), ModBlocks::woodSign);
+    public static final DeferredBlock<WallSignBlock> PHOENIX_TREE_WALL_SIGN =
+            BLOCKS.registerBlock("phoenix_tree_wall_sign",
+                    props -> new WallSignBlock(ModWoodTypes.PHOENIX_TREE, props), ModBlocks::woodSign);
+    public static final DeferredBlock<CeilingHangingSignBlock> PHOENIX_TREE_HANGING_SIGN =
+            BLOCKS.registerBlock("phoenix_tree_hanging_sign",
+                    props -> new CeilingHangingSignBlock(ModWoodTypes.PHOENIX_TREE, props), ModBlocks::hangingSign);
+    public static final DeferredBlock<WallHangingSignBlock> PHOENIX_TREE_WALL_HANGING_SIGN =
+            BLOCKS.registerBlock("phoenix_tree_wall_hanging_sign",
+                    props -> new WallHangingSignBlock(ModWoodTypes.PHOENIX_TREE, props), ModBlocks::hangingSign);
+    public static final DeferredBlock<ShelfBlock> PHOENIX_TREE_SHELF =
+            BLOCKS.registerBlock("phoenix_tree_shelf", ShelfBlock::new, ModBlocks::shelf);
 
     public static final DeferredBlock<StairBlock> SHALE_STAIRS =
             stairs("shale_stairs", SHALE, () -> stone(1.5F, 6.0F));
@@ -311,6 +335,35 @@ public class ModBlocks {
                 .mapColor(MapColor.WOOD)
                 .strength(2.0F)
                 .sound(SoundType.WOOD);
+    }
+
+    private static BlockBehaviour.Properties woodSign() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .forceSolidOn()
+                .instrument(NoteBlockInstrument.BASS)
+                .noCollision()
+                .strength(1.0F)
+                .ignitedByLava();
+    }
+
+    private static BlockBehaviour.Properties hangingSign() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .forceSolidOn()
+                .instrument(NoteBlockInstrument.BASS)
+                .noCollision()
+                .strength(1.0F)
+                .ignitedByLava();
+    }
+
+    private static BlockBehaviour.Properties shelf() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .instrument(NoteBlockInstrument.BASS)
+                .sound(SoundType.SHELF)
+                .ignitedByLava()
+                .strength(2.0F, 3.0F);
     }
 
     private static BlockBehaviour.Properties leaves() {

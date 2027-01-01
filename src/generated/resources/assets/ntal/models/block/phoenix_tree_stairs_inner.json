@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "ntal:block/building/phoenix_tree_planks",
+    "side": "ntal:block/building/phoenix_tree_planks",
+    "top": "ntal:block/building/phoenix_tree_planks"
+  }
+}

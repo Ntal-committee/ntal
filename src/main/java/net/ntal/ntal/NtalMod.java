@@ -12,6 +12,7 @@ import net.neoforged.neoforge.network.handling.IPayloadHandler;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.fml.util.thread.SidedThreadGroups;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.common.Mod;
@@ -19,6 +20,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.bus.api.IEventBus;
 
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.server.TickTask;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.codec.StreamCodec;
@@ -53,6 +55,7 @@ public class NtalMod {
         ModItems.ITEMS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModBlockItems.BLOCK_ITEMS.register(modEventBus);
+        modEventBus.addListener(this::addBlockEntityTypes);
         ModCreativeTabs.CREATIVE_TABS.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
@@ -63,6 +66,20 @@ public class NtalMod {
                 EmptyWhipSweepPayload::handle
         );
 	}
+
+    /**
+     * 青桐告示牌 / 悬挂告示牌 / 置物架沿用原版方块实体类型。
+     */
+    private void addBlockEntityTypes(BlockEntityTypeAddBlocksEvent event) {
+        event.modify(BlockEntityType.SIGN,
+                ModBlocks.PHOENIX_TREE_SIGN.get(),
+                ModBlocks.PHOENIX_TREE_WALL_SIGN.get());
+        event.modify(BlockEntityType.HANGING_SIGN,
+                ModBlocks.PHOENIX_TREE_HANGING_SIGN.get(),
+                ModBlocks.PHOENIX_TREE_WALL_HANGING_SIGN.get());
+        event.modify(BlockEntityType.SHELF,
+                ModBlocks.PHOENIX_TREE_SHELF.get());
+    }
 
 	private static boolean networkingRegistered = false;
 	private static final Map<CustomPacketPayload.Type<?>, NetworkMessage<?>> MESSAGES = new HashMap<>();

@@ -1,7 +1,9 @@
 package net.ntal.ntal.init.registry;
 
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SignItem;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -102,6 +104,15 @@ public class ModBlockItems {
     public static final DeferredItem<BlockItem> PHOENIX_TREE_FENCE_GATE = item("phoenix_tree_fence_gate", ModBlocks.PHOENIX_TREE_FENCE_GATE);
     public static final DeferredItem<BlockItem> PHOENIX_TREE_BUTTON = item("phoenix_tree_button", ModBlocks.PHOENIX_TREE_BUTTON);
     public static final DeferredItem<BlockItem> PHOENIX_TREE_PRESSURE_PLATE = item("phoenix_tree_pressure_plate", ModBlocks.PHOENIX_TREE_PRESSURE_PLATE);
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_STAIRS = item("phoenix_tree_stairs", ModBlocks.PHOENIX_TREE_STAIRS);
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_SLAB = item("phoenix_tree_slab", ModBlocks.PHOENIX_TREE_SLAB);
+    public static final DeferredItem<SignItem> PHOENIX_TREE_SIGN =
+            BLOCK_ITEMS.registerItem("phoenix_tree_sign", props ->
+                    new SignItem(ModBlocks.PHOENIX_TREE_SIGN.get(), ModBlocks.PHOENIX_TREE_WALL_SIGN.get(), props));
+    public static final DeferredItem<HangingSignItem> PHOENIX_TREE_HANGING_SIGN =
+            BLOCK_ITEMS.registerItem("phoenix_tree_hanging_sign", props ->
+                    new HangingSignItem(ModBlocks.PHOENIX_TREE_HANGING_SIGN.get(), ModBlocks.PHOENIX_TREE_WALL_HANGING_SIGN.get(), props));
+    public static final DeferredItem<BlockItem> PHOENIX_TREE_SHELF = item("phoenix_tree_shelf", ModBlocks.PHOENIX_TREE_SHELF);
 
     public static final DeferredItem<BlockItem> SHALE_STAIRS = item("shale_stairs", ModBlocks.SHALE_STAIRS);
     public static final DeferredItem<BlockItem> SHALE_SLAB = item("shale_slab", ModBlocks.SHALE_SLAB);

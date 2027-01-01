@@ -89,6 +89,13 @@ public class NtalBlockStateProvider implements DataProvider {
         } else if (path.equals("phoenix_tree_pressure_plate")) {
             saveModel(output, futures, path, pressurePlateModel(false));
             saveModel(output, futures, path + "_down", pressurePlateModel(true));
+        } else if (path.equals("phoenix_tree_shelf")) {
+            saveModel(output, futures, path + "_unpowered", shelfModel("unpowered"));
+            saveModel(output, futures, path + "_unconnected", shelfModel("unconnected"));
+            saveModel(output, futures, path + "_left", shelfModel("left"));
+            saveModel(output, futures, path + "_center", shelfModel("center"));
+            saveModel(output, futures, path + "_right", shelfModel("right"));
+            saveModel(output, futures, path + "_inventory", shelfModel("inventory"));
         }
         if (path.equals("phoenix_tree_log") || path.equals("stripped_phoenix_tree_log")) {
             saveModel(output, futures, path + "_horizontal", logHorizontalModel(path));
@@ -116,6 +123,15 @@ public class NtalBlockStateProvider implements DataProvider {
         }
         if (path.equals("phoenix_sapling")) {
             return simpleVariant(model);
+        }
+        if (path.equals("phoenix_tree_shelf")) {
+            return shelfVariants();
+        }
+        if (path.equals("phoenix_tree_wall_sign")) {
+            return simpleVariant(Identifier.fromNamespaceAndPath(NtalMod.MODID, "block/phoenix_tree_sign"));
+        }
+        if (path.equals("phoenix_tree_wall_hanging_sign")) {
+            return simpleVariant(Identifier.fromNamespaceAndPath(NtalMod.MODID, "block/phoenix_tree_hanging_sign"));
         }
         if (path.equals("phoenix_tree_door")) {
             return doorVariants();
@@ -429,7 +445,7 @@ public class NtalBlockStateProvider implements DataProvider {
         String base = stripVariant(path);
         JsonObject variants = new JsonObject();
         variants.add("type=bottom", variantModel(base + "_slab"));
-        variants.add("type=double", variantModel(base));
+        variants.add("type=double", variantModel(base.equals("phoenix_tree") ? "phoenix_tree_planks" : base));
         variants.add("type=top", variantModel(base + "_slab_top"));
         JsonObject root = new JsonObject();
         root.add("variants", variants);
@@ -480,7 +496,16 @@ public class NtalBlockStateProvider implements DataProvider {
             return logModel("phoenix_tree_log", "phoenix_tree_log_top");
         }
         if (path.equals("stripped_phoenix_tree_log")) {
-            return logModel("stripped_phoenix_tree_log", "stripped_phoenix_tree_log");
+            return logModel("stripped_phoenix_tree_log", "stripped_phoenix_tree_log_top");
+        }
+        if (path.equals("phoenix_tree_sign") || path.equals("phoenix_tree_wall_sign")) {
+            return particleModel("phoenix_tree_planks");
+        }
+        if (path.equals("phoenix_tree_hanging_sign") || path.equals("phoenix_tree_wall_hanging_sign")) {
+            return particleModel("stripped_phoenix_tree_log");
+        }
+        if (path.equals("phoenix_tree_shelf")) {
+            return shelfModel("shelf");
         }
         if (path.equals("phoenix_tree_wood")) {
             return logModel("phoenix_tree_log", "phoenix_tree_log");
@@ -561,7 +586,8 @@ public class NtalBlockStateProvider implements DataProvider {
         JsonObject textures = new JsonObject();
         textures.addProperty("side", textureFor(path).toString());
         textures.addProperty("end", textureFor(path.equals("phoenix_tree_log")
-                ? "phoenix_tree_log_top" : path).toString());
+                ? "phoenix_tree_log_top"
+                : path.equals("stripped_phoenix_tree_log") ? "stripped_phoenix_tree_log_top" : path).toString());
         root.add("textures", textures);
         return root;
     }
@@ -730,6 +756,10 @@ public class NtalBlockStateProvider implements DataProvider {
 
     private static Identifier textureFor(String path) {
         String base = stripVariant(path);
+        if (base.equals("phoenix_tree")) {
+            // 楼梯、台阶等使用 phoenix_tree_<suffix> 命名，实际贴图取木板
+            return Identifier.fromNamespaceAndPath(NtalMod.MODID, "block/building/phoenix_tree_planks");
+        }
         String folder;
         if (base.startsWith("climbing_vine")
                 || base.equals("shale")
@@ -742,7 +772,8 @@ public class NtalBlockStateProvider implements DataProvider {
             folder = "block/nature/";
         } else if (base.equals("phoenix_tree_log")
                 || base.equals("phoenix_tree_log_top")
-                || base.equals("stripped_phoenix_tree_log")) {
+                || base.equals("stripped_phoenix_tree_log")
+                || base.equals("stripped_phoenix_tree_log_top")) {
             folder = "block/nature/";
         } else if (base.equals("phoenix_tree_leaves")
                 || base.equals("flowering_phoenix_tree_leaves")) {
@@ -752,7 +783,8 @@ public class NtalBlockStateProvider implements DataProvider {
         } else if (base.equals("phoenix_tree_planks")
                 || base.equals("phoenix_tree_door_top")
                 || base.equals("phoenix_tree_door_button")
-                || base.equals("phoenix_tree_pressure_plate")) {
+                || base.equals("phoenix_tree_pressure_plate")
+                || base.equals("phoenix_tree_shelf")) {
             folder = "block/building/";
         } else if (base.startsWith("void_nettle")) {
             folder = "block/plants/";
@@ -791,6 +823,75 @@ public class NtalBlockStateProvider implements DataProvider {
             }
         }
         return path;
+    }
+
+    private static JsonObject particleModel(String texturePath) {
+        JsonObject root = new JsonObject();
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", textureFor(texturePath).toString());
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject shelfModel(String variant) {
+        JsonObject root = new JsonObject();
+        String parent = variant.equals("shelf") ? "template_shelf_body" : "template_shelf_" + variant;
+        root.addProperty("parent", "minecraft:block/" + parent);
+        JsonObject textures = new JsonObject();
+        textures.addProperty("all", textureFor("phoenix_tree_shelf").toString());
+        textures.addProperty("particle", textureFor("stripped_phoenix_tree_log").toString());
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject shelfVariants() {
+        JsonArray multipart = new JsonArray();
+        String[] facings = {"north", "east", "south", "west"};
+        int[] y = {0, 90, 180, 270};
+        for (int i = 0; i < facings.length; i++) {
+            multipart.add(shelfPart("phoenix_tree_shelf", y[i], shelfWhen(facings[i], null, null)));
+            multipart.add(shelfPart("phoenix_tree_shelf_unpowered", y[i], shelfWhen(facings[i], "false", null)));
+            for (String chain : new String[]{"unconnected", "left", "center", "right"}) {
+                multipart.add(shelfPart("phoenix_tree_shelf_" + chain, y[i], shelfWhen(facings[i], "true", chain)));
+            }
+        }
+        JsonObject root = new JsonObject();
+        root.add("multipart", multipart);
+        return root;
+    }
+
+    private static JsonObject shelfPart(String model, int y, JsonObject when) {
+        JsonObject part = new JsonObject();
+        JsonObject apply = new JsonObject();
+        apply.addProperty("model", Identifier.fromNamespaceAndPath(NtalMod.MODID, "block/" + model).toString());
+        if (y != 0) apply.addProperty("y", y);
+        part.add("apply", apply);
+        part.add("when", when);
+        return part;
+    }
+
+    private static JsonObject shelfWhen(String facing, String powered, String sideChain) {
+        JsonObject when = new JsonObject();
+        if (powered == null && sideChain == null) {
+            when.addProperty("facing", facing);
+            return when;
+        }
+        JsonArray all = new JsonArray();
+        JsonObject facingObj = new JsonObject();
+        facingObj.addProperty("facing", facing);
+        all.add(facingObj);
+        if (powered != null) {
+            JsonObject poweredObj = new JsonObject();
+            poweredObj.addProperty("powered", powered);
+            all.add(poweredObj);
+        }
+        if (sideChain != null) {
+            JsonObject chainObj = new JsonObject();
+            chainObj.addProperty("side_chain", sideChain);
+            all.add(chainObj);
+        }
+        when.add("AND", all);
+        return when;
     }
 
     private static JsonObject cubeAllModel(Identifier model) {

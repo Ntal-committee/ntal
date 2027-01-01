@@ -1,11 +1,15 @@
 package net.ntal.ntal.init.data.provider.recipe;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import net.ntal.ntal.NtalMod;
 import net.ntal.ntal.init.registry.ModBlockItems;
 import net.ntal.ntal.init.registry.ModBlocks;
 import net.ntal.ntal.init.registry.ModItems;
@@ -147,6 +151,121 @@ final class NtalCraftingRecipes {
         toughnessBillet(provider);
         slagBlock(provider);
         buildingBlocks(provider);
+        phoenixTree(provider);
+    }
+
+    // ==================== 青桐木系列（与原版木种一一对应） ====================
+
+    private static void phoenixTree(NtalRecipeProvider provider) {
+        Item log = ModBlockItems.PHOENIX_TREE_LOG.get();
+        Item strippedLog = ModBlockItems.STRIPPED_PHOENIX_TREE_LOG.get();
+        Item wood = ModBlockItems.PHOENIX_TREE_WOOD.get();
+        Item strippedWood = ModBlockItems.STRIPPED_PHOENIX_TREE_WOOD.get();
+        Item planks = ModBlockItems.PHOENIX_TREE_PLANKS.get();
+
+        TagKey<Item> phoenixLogs = TagKey.create(Registries.ITEM,
+                Identifier.fromNamespaceAndPath(NtalMod.MODID, "phoenix_tree_logs"));
+
+        // 木板：任意青桐原木/木头/去皮版本 → 4 木板
+        ShapelessRecipeBuilder.shapeless(provider.items(), RecipeCategory.BUILDING_BLOCKS, planks, 4)
+                .group("planks")
+                .requires(phoenixLogs)
+                .unlockedBy("has_phoenix_tree_logs", provider.hasItem(log))
+                .save(provider.output(), NtalRecipeProvider.key("phoenix_tree_planks"));
+
+        // 木头：4 原木 → 3 木头；4 去皮原木 → 3 去皮木头
+        barkRecipe(provider, log, wood, "phoenix_tree_wood");
+        barkRecipe(provider, strippedLog, strippedWood, "stripped_phoenix_tree_wood");
+
+        provider.stairs("phoenix_tree_stairs", ModBlockItems.PHOENIX_TREE_STAIRS.get(), planks);
+        provider.slab("phoenix_tree_slab", ModBlockItems.PHOENIX_TREE_SLAB.get(), planks);
+
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.MISC, ModBlockItems.PHOENIX_TREE_FENCE.get(), 3)
+                .group("wooden_fence")
+                .pattern("W#W")
+                .pattern("W#W")
+                .define('W', planks)
+                .define('#', Items.STICK)
+                .unlockedBy("has_phoenix_tree_planks", provider.hasItem(planks))
+                .save(provider.output(), NtalRecipeProvider.key("phoenix_tree_fence"));
+
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.REDSTONE, ModBlockItems.PHOENIX_TREE_FENCE_GATE.get())
+                .group("wooden_fence_gate")
+                .pattern("#W#")
+                .pattern("#W#")
+                .define('W', planks)
+                .define('#', Items.STICK)
+                .unlockedBy("has_phoenix_tree_planks", provider.hasItem(planks))
+                .save(provider.output(), NtalRecipeProvider.key("phoenix_tree_fence_gate"));
+
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.REDSTONE, ModBlockItems.PHOENIX_TREE_DOOR.get(), 3)
+                .group("wooden_door")
+                .pattern("##")
+                .pattern("##")
+                .pattern("##")
+                .define('#', planks)
+                .unlockedBy("has_phoenix_tree_planks", provider.hasItem(planks))
+                .save(provider.output(), NtalRecipeProvider.key("phoenix_tree_door"));
+
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.REDSTONE, ModBlockItems.PHOENIX_TREE_TRAPDOOR.get(), 2)
+                .group("wooden_trapdoor")
+                .pattern("###")
+                .pattern("###")
+                .define('#', planks)
+                .unlockedBy("has_phoenix_tree_planks", provider.hasItem(planks))
+                .save(provider.output(), NtalRecipeProvider.key("phoenix_tree_trapdoor"));
+
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.REDSTONE, ModBlockItems.PHOENIX_TREE_PRESSURE_PLATE.get())
+                .group("wooden_pressure_plate")
+                .pattern("##")
+                .define('#', planks)
+                .unlockedBy("has_phoenix_tree_planks", provider.hasItem(planks))
+                .save(provider.output(), NtalRecipeProvider.key("phoenix_tree_pressure_plate"));
+
+        ShapelessRecipeBuilder.shapeless(provider.items(), RecipeCategory.REDSTONE, ModBlockItems.PHOENIX_TREE_BUTTON.get())
+                .group("wooden_button")
+                .requires(planks)
+                .unlockedBy("has_phoenix_tree_planks", provider.hasItem(planks))
+                .save(provider.output(), NtalRecipeProvider.key("phoenix_tree_button"));
+
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.MISC, ModBlockItems.PHOENIX_TREE_SIGN.get(), 3)
+                .group("wooden_sign")
+                .pattern("###")
+                .pattern("###")
+                .pattern(" X ")
+                .define('#', planks)
+                .define('X', Items.STICK)
+                .unlockedBy("has_phoenix_tree_planks", provider.hasItem(planks))
+                .save(provider.output(), NtalRecipeProvider.key("phoenix_tree_sign"));
+
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.MISC, ModBlockItems.PHOENIX_TREE_HANGING_SIGN.get(), 6)
+                .group("hanging_sign")
+                .pattern("X X")
+                .pattern("###")
+                .pattern("###")
+                .define('#', strippedLog)
+                .define('X', Items.IRON_CHAIN)
+                .unlockedBy("has_phoenix_tree_logs", provider.hasItem(log))
+                .save(provider.output(), NtalRecipeProvider.key("phoenix_tree_hanging_sign"));
+
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.MISC, ModBlockItems.PHOENIX_TREE_SHELF.get(), 6)
+                .group("shelf")
+                .pattern("###")
+                .pattern("   ")
+                .pattern("###")
+                .define('#', strippedLog)
+                .unlockedBy("has_phoenix_tree_logs", provider.hasItem(log))
+                .save(provider.output(), NtalRecipeProvider.key("phoenix_tree_shelf"));
+    }
+
+    private static void barkRecipe(NtalRecipeProvider provider, Item input, Item result, String name) {
+        ShapedRecipeBuilder.shaped(provider.items(), RecipeCategory.BUILDING_BLOCKS, result, 3)
+                .group("bark")
+                .pattern("##")
+                .pattern("##")
+                .define('#', input)
+                .unlockedBy("has_" + name, provider.hasItem(input))
+                .save(provider.output(), NtalRecipeProvider.key(name));
     }
 
     private static void toughnessBillet(NtalRecipeProvider provider) {

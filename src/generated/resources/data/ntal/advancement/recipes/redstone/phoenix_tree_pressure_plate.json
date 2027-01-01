@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_phoenix_tree_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ntal:phoenix_tree_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ntal:phoenix_tree_pressure_plate"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_phoenix_tree_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ntal:phoenix_tree_pressure_plate"
+    ]
+  }
+}
