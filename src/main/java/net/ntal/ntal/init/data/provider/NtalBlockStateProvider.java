@@ -522,7 +522,8 @@ public class NtalBlockStateProvider implements DataProvider {
             return root;
         }
         if (path.equals("phoenix_sapling")) {
-            return crossModel(Identifier.fromNamespaceAndPath(NtalMod.MODID, "item/misc/phoenix_sapling"));
+            // 方块模型只能引用 block/ 下的贴图（否则会被方块图集拒绝）
+            return crossModel(textureFor("phoenix_sapling"));
         }
         if (path.equals("phoenix_tree_door")) {
             return doorInventoryModel();
@@ -773,13 +774,15 @@ public class NtalBlockStateProvider implements DataProvider {
         } else if (base.equals("phoenix_tree_log")
                 || base.equals("phoenix_tree_log_top")
                 || base.equals("stripped_phoenix_tree_log")
-                || base.equals("stripped_phoenix_tree_log_top")) {
+                || base.equals("stripped_phoenix_tree_log_top")
+                || base.equals("phoenix_sapling")) {
             folder = "block/nature/";
         } else if (base.equals("phoenix_tree_leaves")
                 || base.equals("flowering_phoenix_tree_leaves")) {
             folder = "block/nature/";
         } else if (base.equals("phoenix_tree_door")) {
-            folder = "item/block/";
+            // 方块门模型需要 block/ 下的贴图；物品贴图仍使用 item/block/phoenix_tree_door
+            folder = "block/building/";
         } else if (base.equals("phoenix_tree_planks")
                 || base.equals("phoenix_tree_door_top")
                 || base.equals("phoenix_tree_door_button")

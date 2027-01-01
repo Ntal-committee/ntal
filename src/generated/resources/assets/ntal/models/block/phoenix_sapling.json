@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "ntal:item/misc/phoenix_sapling"
+    "cross": "ntal:block/nature/phoenix_sapling"
   }
 }
